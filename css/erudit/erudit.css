@@ -257,6 +257,7 @@ body.nav-open { overflow: hidden; }
   background: linear-gradient(180deg, var(--blue), var(--blue-2));
 }
 
+.erudit-card--winter .erudit-card__icon img { width: 88%; aspect-ratio: 1; object-fit: contain; }
 .erudit-card--logic::before { background: linear-gradient(180deg, var(--green), var(--sun)); }
 .erudit-card--literature::before { background: linear-gradient(180deg, var(--coral), var(--orange)); }
 

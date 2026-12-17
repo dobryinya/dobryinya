@@ -1,0 +1,39 @@
+h1{font-size:min(9vw,14vh)}
+h1 span{font-size:.81em}
+#hero{position:absolute;height:min(107%,74vw);left:73%;top:51%;translate:-50% -50%;filter:drop-shadow(0 12px 10px #23255440);transform-origin:50% 86%;pointer-events:none}
+main[data-screen=play] #hero{left:24%;height:min(105%,65vw)}
+#round{position:absolute;right:5%;width:48%;top:50%;translate:0 -50%;text-align:center}
+.turn{font-size:1.18em;text-shadow:0 2px 5px #192951;overflow-wrap:anywhere}
+.trail{display:flex;gap:.55em;margin:.9em auto 1.35em;justify-content:center}
+.trail i{width:.72em;aspect-ratio:1;border-radius:50%;background:#fff6;box-shadow:0 2px 4px #1c335d55}
+.trail .hit{background:#ffe176}
+.trail .miss{background:#a02f44}
+.trail .current{background:white;outline:2px solid white;outline-offset:3px}
+.bubble{position:relative;background:#fff9e9;color:#233558;text-align:left;border-radius:1.7em;padding:1.7em 2em;margin-bottom:1.3em;box-shadow:0 .23em #e0c69d,0 10px 28px #1a315631}
+.bubble:before{content:'';position:absolute;left:-1.4em;top:37%;border-block:1em solid transparent;border-right:1.55em solid #fff9e9}
+.bubble small{color:#a32f43}
+.bubble h2{font-size:1.58em;line-height:1.18;margin:.4em 0 0}
+.bubble b{display:block;margin:1em 0 .38em}
+.bubble p{font-weight:500;line-height:1.45;font-size:1.1em}
+.right{color:#176249}.wrong{color:#a32f43}
+#round button{font-size:1.18em;min-width:39%}
+#believe{background:#166856;box-shadow:0 4px #0d463d}
+#doubt{background:#ac3044;color:white;box-shadow:0 4px #772441}
+#panel .score{margin:1em auto;text-shadow:0 2px 5px #14234d}
+@media(max-aspect-ratio:11/10){
+  h1{font-size:min(16vw,10vh)}
+  #hero{height:min(65%,126vw);left:52%;top:68%}
+  main[data-screen=play]{display:flex;flex-direction:column;align-items:center;padding:70px 0 0;min-height:max(770px,100dvh);height:auto}
+  main[data-screen=play] #hero{position:static;translate:none;height:min(42vh,75vw);margin:-2.3em 0 0}
+  #round{position:relative;right:auto;top:auto;translate:none;width:94%;padding-bottom:16px}
+  .turn{font-size:1em}
+  .bubble{padding:1.15em 1.35em;margin-bottom:1em}
+  .bubble:before{left:47%;top:-1.8em;border:1em solid transparent;border-bottom-color:#fff9e9}
+  .bubble h2{font-size:1.24em}
+  .bubble p{font-size:1em}
+  #round button{font-size:1.04em}
+}
+@media(max-height:560px) and (min-aspect-ratio:11/10){
+  #round{font-size:14px}
+  .bubble{padding:1.2em}
+}

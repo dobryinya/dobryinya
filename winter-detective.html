@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Новогодний детектив · Уроки с Добрыней</title>
+<link rel="stylesheet" href="winter-tree.css">
+<link rel="stylesheet" href="winter-detective.css">
+<body>
+<main>
+  <canvas aria-hidden="true"></canvas>
+  <header>
+    <button id="settings" aria-label="Настройки" aria-expanded="false" aria-controls="controls">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg>
+    </button>
+    <nav id="controls" hidden>
+      <button id="music">Музыка</button>
+      <button id="sound">Звуки</button>
+      <button id="full">На весь экран</button>
+      <button id="help">Как играть</button>
+      <a href="erudit.html" class="catalog">В Эрудит</a>
+    </nav>
+    <a href="erudit.html" class="catalog">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+      В Эрудит
+    </a>
+    <button id="restart" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 .6 6"/></svg>
+      Начать заново
+    </button>
+  </header>
+  <img id="owl" class="intro" src="images/erudit/wintergame/detective/owl.webp" alt="Сова с лупой">
+  <section id="panel"></section>
+  <section id="case" hidden>
+    <div id="heading"><h2></h2><strong id="count"></strong></div>
+    <div id="viewport">
+    <div id="frame">
+      <canvas id="picture" width="1672" height="941" tabindex="0" aria-label="Найдите нелепости. Стрелки перемещают указатель, Enter выбирает предмет."></canvas>
+      <canvas hidden id="lens" width="420" height="420"></canvas>
+      <div id="cursor" hidden></div>
+      <div id="target" hidden></div>
+    </div>
+    </div>
+    <div id="tools">
+      <div id="status"><div id="teamscore"></div><div id="message" role="status"></div></div>
+      <button id="expand">Крупнее</button>
+      <button id="zoom" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg>Лупа</button>
+      <button id="hint">Подсказка</button>
+      <button id="compare" hidden>Как было</button>
+      <button id="next" class="primary" hidden>Дальше</button>
+    </div>
+  </section>
+</main>
+<dialog aria-labelledby="title"></dialog>
+<script src="js/wintergame/cases.js"></script>
+<script src="js/wintergame/detective.js"></script>
+</body></html>

@@ -1,0 +1,57 @@
+#owl{position:absolute;width:min(48vw,83vh);left:72%;top:50%;transform:translate(-50%,-50%);filter:drop-shadow(0 10px 12px #24204655);animation:float 5s ease-in-out infinite}
+@keyframes float{50%{translate:0 -1.4%}}
+h1{font-size:min(7.6vw,13vh)}
+h1 span{font-size:.76em;line-height:1.2}
+#panel .score{margin:1em auto;overflow-wrap:anywhere}
+main:has(#case:not([hidden])){background:#182c4d;min-height:0}
+main:has(#case:not([hidden])) header{top:12px;left:1.6%}
+main:has(#case:not([hidden]))>canvas{display:none}
+#case{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#heading,#tools{display:flex;align-items:center;gap:1em;padding:0 2%;min-height:max(66px,3.8em)}
+#heading{justify-content:flex-end;padding-left:16em}
+#heading h2{font-size:1.3em;letter-spacing:-.02em;text-align:right}
+#count{color:#ffda89;white-space:nowrap}
+#frame{position:relative;align-self:center;justify-self:center;width:100%;aspect-ratio:1672/941;overflow:hidden}
+#picture{pointer-events:auto;touch-action:none;width:100%;height:100%;cursor:crosshair;outline-offset:-5px}
+#tools{min-height:4.3em;gap:.7em;padding-block:.4em}
+#tools button{background:#fff4d8;color:#233654;border-radius:.8em;padding:.65em 1.1em;white-space:nowrap;min-height:42px}
+#tools .primary{background:#b73548;color:white;margin:0}
+#status{margin-right:auto;overflow-wrap:anywhere}
+#teamscore{color:#ffdb81;font-size:.9em}
+#zoom{display:flex;align-items:center;gap:.45em}
+#zoom svg{width:1.15em;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round}
+#zoom:after{display:none}
+#tools #zoom[aria-pressed=true]{background:#ffcc67;box-shadow:inset 0 0 0 3px #e39a46}
+#lens{width:clamp(105px,19vw,245px);aspect-ratio:1;inset:auto;border-radius:50%;border:5px solid #ffc66b;box-shadow:0 0 0 2px #58362b,0 6px 22px #13244c88;z-index:2}
+#target,#cursor,.ping{pointer-events:none;position:absolute;border-radius:50%;translate:-50% -50%;border:3px solid white;box-shadow:0 0 0 2px #422a36,0 0 12px #ffce54}
+#cursor{width:20px;height:20px}
+#target{border-color:#ffda5d;animation:blink .75s infinite alternate}
+@keyframes blink{to{scale:1.14}}
+.ping{width:7%;aspect-ratio:1;border-color:#ffdf83;box-shadow:0 0 22px #ffc24a,inset 0 0 20px #fff}
+.ping.miss{border-color:white;box-shadow:none;width:3%}
+@media(max-aspect-ratio:11/10){
+  h1{font-size:min(12.6vw,8.3vh)}
+  #owl{width:min(88vw,54vh);left:51%;top:65%}
+  #heading{padding:68px 0 8px;justify-content:center;gap:.6em}
+  #heading h2{font-size:1.08em}
+  #case{display:flex;flex-direction:column;justify-content:center;gap:.8em}
+  #tools{justify-content:center;flex-wrap:wrap;text-align:center}
+  #status{width:100%;min-height:3em}
+}
+@media(max-height:520px) and (min-aspect-ratio:11/10){
+  main{min-height:0}
+  #heading,#tools{font-size:14px;min-height:48px;gap:.5em;padding-block:2px}
+  main:has(#case:not([hidden])) header{top:3px;font-size:14px}
+  #heading h2{font-size:1em}
+  #tools button{padding:.45em .75em}
+}
+#viewport{min-height:0;display:grid;align-items:center;overflow:hidden}
+#expand{display:none}
+@media(max-aspect-ratio:11/10){
+  main:has(#case:not([hidden])){background:linear-gradient(#102649bb,#102649ed),url(images/erudit/wintergame/shared/winter-background.webp) center/cover}
+  #viewport{width:100%;display:block;overflow-x:auto;overflow-y:hidden;scrollbar-color:#ffda89 #102649;scrollbar-width:thin}
+  #viewport.large #picture{touch-action:pan-x}
+  #tools #expand{display:block}
+  #tools button{padding:.55em .69em;font-size:.91em}
+  #heading{padding-top:54px}
+}

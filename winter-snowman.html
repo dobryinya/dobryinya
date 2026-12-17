@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Снеговик хвастается · Уроки с Добрыней</title>
+<link rel="stylesheet" href="winter-tree.css">
+<link rel="stylesheet" href="winter-snowman.css">
+<body>
+<main data-game="snowman" data-track="4">
+  <canvas aria-hidden="true"></canvas>
+  <header>
+    <button id="settings" aria-label="Настройки" aria-expanded="false" aria-controls="controls">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg>
+    </button>
+    <nav id="controls" hidden>
+      <button id="music">Музыка</button>
+      <button id="sound">Звуки</button>
+      <button id="full">На весь экран</button>
+      <button id="help">Как играть</button>
+      <a href="erudit.html" class="catalog">В Эрудит</a>
+    </nav>
+    <a href="erudit.html" class="catalog">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+      В Эрудит
+    </a>
+    <button id="restart" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 .6 6"/></svg>
+      Начать заново
+    </button>
+  </header>
+
+  <img id="hero" alt="Снеговик" src="images/erudit/wintergame/snowman/talking.webp"><section id="round" hidden></section>
+  <section id="panel"></section>
+</main>
+<dialog aria-labelledby="title"></dialog>
+<script src="js/wintergame/winter-ui.js"></script>
+<script src="js/wintergame/snowman.js"></script>
+</body></html>
