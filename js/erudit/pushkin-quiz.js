@@ -69,8 +69,6 @@
 
       modalRestart: '#pushkin-modal-restart',
 
-      burger: '#nav-burger',
-      navigation: '.top-nav'
     },
 
     classes: {
@@ -81,8 +79,6 @@
       wrongOption: 'is-wrong',
       dimmedOption: 'is-dimmed',
 
-      navigationOpen: 'is-open',
-      bodyNavigationOpen: 'nav-open',
       bodyModalOpen: 'modal-open'
     },
 
@@ -1332,31 +1328,6 @@
   }
 
   /* =========================================================
-     НАВИГАЦИЯ
-  ========================================================= */
-
-  function toggleNavigation() {
-    if (!DOM.navigation || !DOM.burger) {
-      return;
-    }
-
-    const isOpen =
-      DOM.navigation.classList.toggle(
-        CONFIG.classes.navigationOpen
-      );
-
-    DOM.burger.setAttribute(
-      'aria-expanded',
-      String(isOpen)
-    );
-
-    document.body.classList.toggle(
-      CONFIG.classes.bodyNavigationOpen,
-      isOpen
-    );
-  }
-
-  /* =========================================================
      СОБЫТИЯ
   ========================================================= */
 
@@ -1380,8 +1351,4 @@
     nextQuestion
   );
 
-  DOM.burger?.addEventListener(
-    'click',
-    toggleNavigation
-  );
 })();

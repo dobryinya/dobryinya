@@ -485,6 +485,17 @@ function finish(){
   animate($('.speech'),[{opacity:0,transform:'scale(.7)'},{opacity:1,transform:'none'}],420,{delay:1450,fill:'backwards'});
 }
 
+function validProgress(s) {
+  const used = s.used ?? [];
+  return validTeams(s.teams) && validPoints(s.points) && inRange(s.index, 10) &&
+    inRange(s.total, s.index + 1) && typeof s.read === 'boolean' && typeof s.missed === 'boolean' &&
+    Array.isArray(s.letters) && s.letters.length === 9 &&
+    s.letters.every(l => inRange(l?.i, residents.length) && l.text >= 2 && inRange(l.text, residents[l.i].length)) &&
+    new Set(s.letters.map(l => l.i)).size === 9 &&
+    uniqueIds(used, 9) && used.every((id, i) => secretWord[id] === secretWord[i]);
+}
+if (saved && (saved.finished || !validProgress(saved))) saved = null;
+
 intro();
 
 const canvas=$('canvas'), ctx=canvas.getContext('2d');

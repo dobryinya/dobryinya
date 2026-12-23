@@ -475,7 +475,10 @@ function startTraining() {
   renderQuestion();
 }
 
+let nextQuestionTimer;
+
 function resetRun() {
+  clearTimeout(nextQuestionTimer);
   state.index = 0;
 
   state.correct = 0;
@@ -767,10 +770,8 @@ function handleCorrect(question) {
 
   updateHud();
 
-  setTimeout(() => {
-    state.index++;
-    renderQuestion();
-  }, CONFIG.timing.nextQuestionMs);
+  state.index++;
+  nextQuestionTimer = setTimeout(renderQuestion, CONFIG.timing.nextQuestionMs);
 }
 
 function handleWrong(question) {
@@ -913,6 +914,7 @@ function renderProgress() {
 }
 
 function finishTraining() {
+  clearTimeout(nextQuestionTimer);
   if (state.finished) {
     return;
   }
@@ -1059,6 +1061,7 @@ function renderReview() {
 }
 
 function startMistakeReview() {
+  clearTimeout(nextQuestionTimer);
   if (!state.mistakes.size) {
     return;
   }

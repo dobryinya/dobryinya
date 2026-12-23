@@ -112,4 +112,11 @@ function finish(){
   play('finale');
 }
 setup('<p>Снеговик расскажет 12 историй. Поднимите руки, если верите ему, и скрестите их, если заметили выдумку. Затем выберите ответ на экране.</p><p>За верный ответ — одно очко. В командной игре у каждой команды по шесть ходов. Дальше переходите после обсуждения.</p>',intro);
+function validProgress(s) {
+  return validTeams(s.teams) && uniqueIds(s.deck, tales.length) && s.deck.length === 12 &&
+    inRange(s.index, 12) && Array.isArray(s.answers) &&
+    [s.index, s.index + 1].includes(s.answers.length) && s.answers.every(a => typeof a === 'boolean');
+}
+if (saved && (saved.finished || !validProgress(saved))) saved = null;
+
 intro();

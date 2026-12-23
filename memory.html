@@ -10,41 +10,27 @@
   <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="/images/fav.png">
   <link rel="stylesheet" href="css/biggame/games.css">
+  <link rel="stylesheet" href="css/core/launch.css">
 </head>
 <body class="memory-page-body">
   <div class="page-bg"></div>
 
-  <nav class="top-nav" aria-label="Основная навигация">
-    <div class="top-nav__inner">
-      <a class="top-nav__brand" href="index.html">Уроки с Добрыней</a>
-
-      <button class="top-nav__burger" id="nav-burger" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Открыть меню">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-
-      <div class="top-nav__menu" id="nav-menu"><div class="top-nav__menu" id="nav-menu"><div class="top-nav__menu" id="nav-menu">
-        <a class="top-nav__link" href="tropa.html">Тропа Добра</a>
-        <a class="top-nav__link" href="biggame.html">Большая игра с народами России</a>
-        <a class="top-nav__link is-active" href="erudit.html">Добрыня-эрудит</a>
-        <a class="top-nav__link" href="reflexes.html">Мастерская рефлексии</a>
-      </div>
-    </div>
-  </nav>
+  <script src="js/core/navigation.js"></script>
 
   <main class="game-page memory-page">
-    <section class="card game-card memory-start" id="memory-start">
+    <section class="launch card game-card memory-start" id="memory-start">
       <img class="memory-start__icon" src="/images/memory/tail.png" alt="Карточка игры Кладовая ремёсел" draggable="false">
       <p class="game-label">Игра народов Центральной России</p>
       <h1>Кладовая ремёсел</h1>
       <p class="memory-start__text">
         Запомни расположение карточек и найди пары предметов из кладовой народных ремёсел.
       </p>
-      <button class="btn btn--primary memory-btn" id="memory-start-btn" type="button">Начать игру</button>
+      <div class="launch-actions">
+        <button class="btn btn--primary memory-btn" id="memory-start-btn" type="button">Начать игру</button>
       <button class="btn btn--ghost" type="button" data-help-open>
         Как играть
       </button>
+      </div>
     </section>
 
     <section class="card game-card memory-shell" id="memory-shell" hidden>

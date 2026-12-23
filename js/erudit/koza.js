@@ -161,14 +161,10 @@
       modalText: '#koza-modal-text',
       modalRestart: '#koza-modal-restart',
 
-      burger: '#nav-burger',
-      navigation: '.top-nav'
     },
 
     classes: {
       selectedItem: 'is-selected',
-      navigationOpen: 'is-open',
-      bodyNavigationOpen: 'nav-open',
       bodyModalOpen: 'modal-open'
     },
 
@@ -207,8 +203,6 @@
     modalText: query(CONFIG.selectors.modalText),
     modalRestart: query(CONFIG.selectors.modalRestart),
 
-    burger: query(CONFIG.selectors.burger, false),
-    navigation: query(CONFIG.selectors.navigation, false),
 
     itemButtons: Object.fromEntries(
       ITEM_IDS.map(itemId => [
@@ -593,30 +587,6 @@
   }
 
   /* =========================================================
-     НАВИГАЦИЯ
-  ========================================================= */
-
-  function toggleNavigation() {
-    if (!DOM.navigation || !DOM.burger) {
-      return;
-    }
-
-    const isOpen = DOM.navigation.classList.toggle(
-      CONFIG.classes.navigationOpen
-    );
-
-    DOM.burger.setAttribute(
-      'aria-expanded',
-      String(isOpen)
-    );
-
-    document.body.classList.toggle(
-      CONFIG.classes.bodyNavigationOpen,
-      isOpen
-    );
-  }
-
-  /* =========================================================
      ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
   ========================================================= */
 
@@ -702,8 +672,4 @@
     crossRiver
   );
 
-  DOM.burger?.addEventListener(
-    'click',
-    toggleNavigation
-  );
 })();

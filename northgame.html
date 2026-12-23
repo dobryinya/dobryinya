@@ -10,42 +10,27 @@
   <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="/images/fav.png">
   <link rel="stylesheet" href="css/biggame/games.css">
+  <link rel="stylesheet" href="css/core/launch.css">
 </head>
 <body>
   <div class="page-bg"></div>
 
-  <nav class="top-nav" aria-label="Основная навигация">
-    <div class="top-nav__inner">
-      <a class="top-nav__brand" href="index.html">Уроки с Добрыней</a>
-
-      <button class="top-nav__burger" id="nav-burger" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Открыть меню">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-
-      <div class="top-nav__menu" id="nav-menu"><div class="top-nav__menu" id="nav-menu"><div class="top-nav__menu" id="nav-menu">
-        <a class="top-nav__link" href="tropa.html">Тропа Добра</a>
-        <a class="top-nav__link" href="biggame.html">Большая игра с народами России</a>
-        <a class="top-nav__link is-active" href="erudit.html">Добрыня-эрудит</a>
-        <a class="top-nav__link" href="reflexes.html">Мастерская рефлексии</a>
-      </div>
-    </div>
-  </nav>
+  <script src="js/core/navigation.js"></script>
 
   <main class="game-page">
-    <section class="card card--northgame game-start" id="game-start">
+    <section class="launch card card--northgame game-start" id="game-start">
       
       <img class="game-icon" src="/images/iconnorthgame.png" alt="Иконка игры Поймай оленя" loading="eager">
       <p class="game-label">Игра народов Европейского Севера</p>
       <h1>Поймай оленя</h1>
       <p class="game-lead">За 30 секунд поймай как можно больше оленей. Нажимай по бегущим оленям, а после попадания на поле появится новый.</p>
-      <button class="btn btn--primary game-start__btn" id="game-start-btn" type="button">Начать игру</button>
+      <div class="launch-actions">
+        <button class="btn btn--primary game-start__btn" id="game-start-btn" type="button">Начать игру</button>
       <!-- как играть -->
       <button class="btn btn--ghost" type="button" data-help-open>
         Как играть
       </button>
-      
+      </div>
     </section>
 
     <section class="card card--northgame game-shell" id="game-shell" hidden>

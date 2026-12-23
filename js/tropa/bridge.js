@@ -12,19 +12,6 @@
       language: "ru"
     },
 
-    navigation: {
-      ariaLabel: "Основная навигация",
-      brand: {
-        label: "Уроки с Добрыней",
-        href: "index.html"
-      },
-      links: [
-        { label: "Тропа Добра", href: "tropa.html" },
-        { label: "Большая игра с народами России", href: "biggame.html" },
-        { label: "Добрыня-эрудит", href: "erudit.html", active: true }
-      ]
-    },
-
     assets: {
       basePath: "/images/tropa/bridge/",
       icon: "icon.png",
@@ -222,7 +209,6 @@
   function init() {
     cacheNodes();
     applyPageConfig();
-    buildNavigation();
     applyTexts();
     setImages();
     buildBridgePieces();
@@ -231,8 +217,6 @@
   }
 
   function cacheNodes() {
-    nodes.brand = document.querySelector("#bridgeBrand");
-    nodes.navMenu = document.querySelector("#nav-menu");
     nodes.start = document.querySelector("#bridgeStart");
     nodes.game = document.querySelector("#bridgeGame");
     nodes.result = document.querySelector("#bridgeResult");
@@ -276,23 +260,8 @@
     document.title = CONFIG.page.title;
     const meta = document.querySelector('meta[name="description"]');
     if (meta) meta.content = CONFIG.page.description;
-    const nav = document.querySelector(".top-nav");
-    if (nav) nav.setAttribute("aria-label", CONFIG.navigation.ariaLabel);
   }
 
-  function buildNavigation() {
-    nodes.brand.textContent = CONFIG.navigation.brand.label;
-    nodes.brand.href = CONFIG.navigation.brand.href;
-    nodes.navMenu.innerHTML = "";
-
-    CONFIG.navigation.links.forEach(function (link) {
-      const anchor = document.createElement("a");
-      anchor.className = "top-nav__link" + (link.active ? " is-active" : "");
-      anchor.href = link.href;
-      anchor.textContent = link.label;
-      nodes.navMenu.appendChild(anchor);
-    });
-  }
 
   function applyTexts() {
     const t = CONFIG.texts;

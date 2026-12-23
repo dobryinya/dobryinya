@@ -199,7 +199,7 @@ function intro(){
   game=null;
   paint();
   panel.innerHTML=`<h1>Ёлочка<span>с секретом</span></h1>
-  ${saved?.answers.length && saved.answers.length<15?'<button class="primary" id="resume">Продолжить</button><button class="secondary" id="new">Новая игра</button>':'<button class="primary" id="solo">Весь класс</button><button class="secondary" id="teams">Две команды</button>'}`;
+  ${saved?'<button class="primary" id="resume">Продолжить</button><button class="secondary" id="new">Новая игра</button>':'<button class="primary" id="solo">Весь класс</button><button class="secondary" id="teams">Две команды</button>'}`;
   if($('#resume')){
     $('#resume').onclick=()=>start(saved);
     $('#new').onclick=()=>confirmReset();
@@ -231,6 +231,7 @@ function start(state){
   game=state;
   save();
   updateSound();
+  if (game.answers.length === 15) return finale();
   play('bauble');
   board();
 }
@@ -320,7 +321,7 @@ function finale(){
       $('.score').textContent=game.teams[0]+' '+score(0)+' : '+score(1)+' '+game.teams[1]+(score(0)===score(1)?' · Ничья!':'');
     }
 
-    $('#again').onclick=intro;
+    $('#again').onclick=()=>{ game=null; save(); intro(); };
   };
   $('#panel button').onclick=finish;
   pending=setTimeout(finish,reduced?400:3350);
@@ -328,6 +329,13 @@ function finale(){
 document.addEventListener('click',e=>{
   if(e.target.closest('button:not(.toy):not(.answers button):not(#sound):not(#music)'))play('click');
 });
+function validProgress(s) {
+  return validTeams(s.teams) && Array.isArray(s.answers) && s.answers.length <= 15 &&
+    s.answers.every(a => inRange(a?.i, 15) && typeof a.ok === 'boolean') &&
+    new Set(s.answers.map(a => a.i)).size === s.answers.length;
+}
+if (saved && (saved.finished || !validProgress(saved))) saved = null;
+
 intro();
 
 const canvas=$('canvas'), ctx=canvas.getContext('2d');

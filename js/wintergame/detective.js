@@ -436,4 +436,13 @@ function finish(){
   $('#again').onclick=intro;
   play('finale');
 }
+function validProgress(s) {
+  if (!inRange(s.level, cases.length)) return false;
+  const count = cases[s.level].items.length;
+  return validTeams(s.teams) && validPoints(s.points) && inRange(s.turn, 2) &&
+    uniqueIds(s.found, count) && Array.isArray(s.helped) &&
+    (s.hint == null || (inRange(s.hint.index, count) && [1, 2, 3].includes(s.hint.step)));
+}
+if (saved && (saved.finished || !validProgress(saved))) saved = null;
+
 intro();

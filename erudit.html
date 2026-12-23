@@ -10,6 +10,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="/images/fav.png">
   <link rel="stylesheet" href="css/erudit/erudit.css">
+  <link rel="stylesheet" href="css/erudit/catalog.css">
+  <script defer src="js/erudit/catalog.js"></script>
 </head>
 <body class="erudit-body">
   <!-- Yandex.Metrika counter -->
@@ -27,272 +29,179 @@
 <!-- /Yandex.Metrika counter -->
   <div class="page-bg"></div>
 
-  <nav class="top-nav" aria-label="Основная навигация">
-    <div class="top-nav__inner">
-      <a class="top-nav__brand" href="index.html">Уроки с Добрыней</a>
+  <script src="js/core/navigation.js"></script>
 
-      <button class="top-nav__burger" id="nav-burger" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Открыть меню">
-        <span></span><span></span><span></span><span></span>
-      </button>
-
-      <div class="top-nav__menu" id="nav-menu"><div class="top-nav__menu" id="nav-menu">
-        <a class="top-nav__link" href="tropa.html">Тропа Добра</a>
-        <a class="top-nav__link" href="biggame.html">Большая игра с народами России</a>
-        <a class="top-nav__link is-active" href="erudit.html">Добрыня-эрудит</a>
-        <a class="top-nav__link" href="reflexes.html">Мастерская рефлексии</a>
-      </div>
-    </div>
-  </nav>
-
-  <main class="erudit-page">
-    <header class="erudit-hero">
-      <p class="erudit-hero__badge">Интерактивные тренажёры</p>
+  <main class="catalog">
+    <header class="catalog-title">
+      <img src="images/fav.png" alt="" width="68" height="68">
       <h1>Добрыня-эрудит</h1>
-      <p>Выбирай любую игру или тренажёр, развивай память, логику, внимание и мышление вместе с Добрыней.</p>
+      <label class="catalog-search" hidden>
+        <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+        </svg>
+        <input type="search" aria-label="Поиск по играм" placeholder="Найти игру или тему" maxlength="80">
+      </label>
     </header>
+    <div class="catalog-filters" role="group" aria-label="Темы игр" hidden>
+      <button type="button" data-filter="all" aria-pressed="true">Все игры</button>
+    </div>
+    <div class="catalog-status" role="status"></div>
+    <div class="catalog-empty" hidden>
+      <p>Попробуй другую тему или сократи запрос.</p>
+      <button type="button">Показать все игры</button>
+    </div>
 
-
-    <section class="erudit-catalog" aria-labelledby="erudit-catalog-title">
-      <div class="erudit-catalog__head">
-        <div>
-          <p class="erudit-catalog__label">Игры и тренажёры</p>
-          <h2 id="erudit-catalog-title">Выбери задание</h2>
-        </div>
-        <p>Выбирай направление и тренируйся в удобном темпе. Все задания доступны сразу.</p>
-      </div>
-
-      <div class="erudit-groups">
-        <section class="erudit-group erudit-group--winter" aria-labelledby="erudit-winter-title">
-          <div class="erudit-group__head">
-            <div class="erudit-group__icon" aria-hidden="true">❄</div>
-            <div>
-              <p class="erudit-group__eyebrow">Зимние игры</p>
-              <h3 id="erudit-winter-title">Новогоднее приключение</h3>
-              <p>Вспоминайте зимние сказки, разгадывайте загадки и готовьтесь к празднику вместе с Добрыней.</p>
-            </div>
-          </div>
-
-          <div class="erudit-list">
-            <article class="erudit-card erudit-card--winter">
-              <div class="erudit-card__icon">
-                <img src="images/erudit/wintergame/tree/bauble-red.webp" alt="" loading="lazy">
-              </div>
-              <div class="erudit-card__content">
-                <p class="erudit-card__type">Викторина</p>
-                <h3>Ёлочка с секретом</h3>
-                <p>В 15 ёлочных шарах спрятаны вопросы. Отвечайте всем классом или разделитесь на две команды, чтобы зажечь огоньки на ёлке.</p>
-              </div>
-              <a class="erudit-card__button" href="winter-tree.html">Начать</a>
-            </article>
-
-            <article class="erudit-card erudit-card--winter">
-              <div class="erudit-card__icon">
-                <img src="images/erudit/wintergame/mail/envelope-closed.webp" alt="" loading="lazy">
-              </div>
-              <div class="erudit-card__content">
-                <p class="erudit-card__type">Загадки</p>
-                <h3>Почта Деда Мороза</h3>
-                <p>Угадайте по письмам, кому пишет Дед Мороз. Доставьте девять писем лесным жителям и соберите секретное слово из марок.</p>
-              </div>
-              <a class="erudit-card__button" href="winter-mail.html">Начать</a>
-            </article>
-
-            <article class="erudit-card erudit-card--winter">
-              <div class="erudit-card__icon">
-                <img src="images/erudit/wintergame/detective/owl.webp" alt="" loading="lazy">
-              </div>
-              <div class="erudit-card__content">
-                <p class="erudit-card__type">Поиск предметов</p>
-                <h3>Новогодний детектив</h3>
-                <p>Найдите 22 нелепости в доме Деда Мороза, зимнем лесу и деревне. Исправьте каждую картинку вместе с совой.</p>
-              </div>
-              <a class="erudit-card__button" href="winter-detective.html">Начать</a>
-            </article>
-
-            <article class="erudit-card erudit-card--winter">
-              <div class="erudit-card__icon">
-                <img src="images/erudit/wintergame/snowman/talking.webp" alt="" loading="lazy">
-              </div>
-              <div class="erudit-card__content">
-                <p class="erudit-card__type">Правда или выдумка</p>
-                <h3>Снеговик хвастается</h3>
-                <p>Снеговик уверяет, что знает о зиме всё. Прочитайте его истории и решите, когда ему можно верить.</p>
-              </div>
-              <a class="erudit-card__button" href="winter-snowman.html">Начать</a>
-            </article>
-
-            <article class="erudit-card erudit-card--winter">
-              <div class="erudit-card__icon">
-                <img src="images/erudit/wintergame/tree/gifts.webp" alt="" loading="lazy">
-              </div>
-              <div class="erudit-card__content">
-                <p class="erudit-card__type">Финал приключения</p>
-                <h3>Операция «Новый год»</h3>
-                <p>Соберите снежинку, уложите подарки в сани и зажгите звёздный путь для Деда Мороза.</p>
-              </div>
-              <a class="erudit-card__button" href="winter-finale.html">Начать</a>
-            </article>
-          </div>
-        </section>
-
-        <section class="erudit-group erudit-group--math" aria-labelledby="erudit-math-title">
-          <div class="erudit-group__head">
-            <div class="erudit-group__icon" aria-hidden="true">123</div>
-            <div>
-              <p class="erudit-group__eyebrow">Математика</p>
-              <h3 id="erudit-math-title">Счёт и вычисления</h3>
-              <p>Тренируй устный счёт, порядок действий, компоненты и решение практических задач.</p>
-            </div>
-          </div>
-
-          <div class="erudit-list">
-            <article class="erudit-card erudit-card--math">
-              <div class="erudit-card__icon" aria-hidden="true"><span>×</span></div>
-              <div class="erudit-card__content">
-                <p class="erudit-card__type">Математика</p>
-                <h3>Таблица умножения</h3>
-                <p>Решай примеры, закрепляй таблицу умножения и старайся отвечать точно и без ошибок.</p>
-              </div>
-              <a class="erudit-card__button" href="multiplication.html">Начать</a>
-            </article>
-
-            <article class="erudit-card erudit-card--math">
-              <div class="erudit-card__icon" aria-hidden="true"><span>+</span></div>
-              <div class="erudit-card__content">
-                <p class="erudit-card__type">Математика</p>
-                <h3>Компоненты сложения и вычитания</h3>
-                <p>Находи неизвестные слагаемые, уменьшаемое, вычитаемое и разность.</p>
-              </div>
-              <a class="erudit-card__button" href="components.html">Начать</a>
-            </article>
-
-            <article class="erudit-card erudit-card--math">
-              <div class="erudit-card__icon" aria-hidden="true"><span>÷</span></div>
-              <div class="erudit-card__content">
-                <p class="erudit-card__type">Математика</p>
-                <h3>Компоненты умножения и деления</h3>
-                <p>Закрепляй связь между множителями, произведением, делимым, делителем и частным.</p>
-              </div>
-              <a class="erudit-card__button" href="multiplication_division.html">Начать</a>
-            </article>
-
-            <article class="erudit-card erudit-card--math">
-              <div class="erudit-card__icon" aria-hidden="true"><span>₽</span></div>
-              <div class="erudit-card__content">
-                <p class="erudit-card__type">Практические задачи</p>
-                <h3>Математический магазин</h3>
-                <p>Считай стоимость покупок, находи сдачу и проверяй решение задач из повседневной жизни.</p>
-              </div>
-              <a class="erudit-card__button" href="vpr-shop.html">Начать</a>
-            </article>
-
-            <article class="erudit-card erudit-card--math">
-              <div class="erudit-card__icon" aria-hidden="true"><span>□</span></div>
-              <div class="erudit-card__content">
-                <p class="erudit-card__type">Геометрия</p>
-                <h3>Площадь и периметр</h3>
-                <p>Читай условие, считай клетки и находи площадь или периметр прямоугольников и фигур.</p>
-              </div>
-              <a class="erudit-card__button" href="area-perimeter.html">Начать</a>
-            </article>
-
-            <article class="erudit-card erudit-card--math">
-              <div class="erudit-card__icon" aria-hidden="true"><span>()</span></div>
-              <div class="erudit-card__content">
-                <p class="erudit-card__type">Вычисления</p>
-                <h3>Найди значение выражения</h3>
-                <p>Вычисляй значения выражений со скобками, умножением, делением, сложением и вычитанием.</p>
-              </div>
-              <a class="erudit-card__button" href="expressions.html">Начать</a>
-            </article>
-
-            <article class="erudit-card erudit-card--math">
-              <div class="erudit-card__icon" aria-hidden="true"><span>↓</span></div>
-              <div class="erudit-card__content">
-                <p class="erudit-card__type">Устный счёт</p>
-                <h3>Цепочка действий</h3>
-                <p>Выполняй действия одно за другим, удерживай промежуточный результат и считай в уме.</p>
-              </div>
-              <a class="erudit-card__button" href="mental-chain.html">Начать</a>
-            </article>
-
-            <article class="erudit-card erudit-card--math">
-              <div class="erudit-card__icon" aria-hidden="true">
-                <span>⚖</span>
-              </div>
-            
-              <div class="erudit-card__content">
-                <p class="erudit-card__type">Величины</p>
-                <h3>Меры длины и массы</h3>
-                <p>
-                  Переводи единицы длины и массы, решай задания с метрами,
-                  сантиметрами, килограммами и граммами и уравновешивай весы.
-                </p>
-              </div>
-            
-              <a class="erudit-card__button" href="measures.html">Начать</a>
-            </article>
-          </div>
-        </section>
-
-        <section class="erudit-group erudit-group--logic" aria-labelledby="erudit-logic-title">
-          <div class="erudit-group__head">
-            <div class="erudit-group__icon" aria-hidden="true">?</div>
-            <div>
-              <p class="erudit-group__eyebrow">Логика и мышление</p>
-              <h3 id="erudit-logic-title">Задачи на рассуждение</h3>
-              <p>Ищи закономерности, строй последовательность действий и проверяй свои догадки.</p>
-            </div>
-          </div>
-
-          <div class="erudit-list">
-            <article class="erudit-card erudit-card--logic">
-              <div class="erudit-card__icon" aria-hidden="true"><span>?</span></div>
-              <div class="erudit-card__content">
-                <p class="erudit-card__type">Логическая задача</p>
-                <h3>Умная переправа</h3>
-                <p>Перевези всех на другой берег, соблюдая условия задачи и продумывая каждый следующий шаг.</p>
-              </div>
-              <a class="erudit-card__button" href="river-puzzle.html">Начать</a>
-            </article>
-
-            <article class="erudit-card erudit-card--logic">
-              <div class="erudit-card__icon" aria-hidden="true"><span>🧩</span></div>
-              <div class="erudit-card__content">
-                <p class="erudit-card__type">Математическая логика</p>
-                <h3>Математический ребус</h3>
-                <p>Определи значения картинок по равенствам и разгадай ребус шаг за шагом.</p>
-              </div>
-              <a class="erudit-card__button" href="math-rebus.html">Начать</a>
-            </article>
-          </div>
-        </section>
-
-        <section class="erudit-group erudit-group--literature" aria-labelledby="erudit-literature-title">
-          <div class="erudit-group__head">
-            <div class="erudit-group__icon" aria-hidden="true">А</div>
-            <div>
-              <p class="erudit-group__eyebrow">Литература и память</p>
-              <h3 id="erudit-literature-title">Слово и текст</h3>
-              <p>Вспоминай знакомые произведения, тренируй память и внимание к тексту.</p>
-            </div>
-          </div>
-
-          <div class="erudit-list">
-            <article class="erudit-card erudit-card--literature">
-              <div class="erudit-card__icon" aria-hidden="true"><span>А</span></div>
-              <div class="erudit-card__content">
-                <p class="erudit-card__type">Литературная игра</p>
-                <h3>Лукоморье</h3>
-                <p>Продолжай строки известного произведения А. С. Пушкина, вспоминай текст и тренируй память.</p>
-              </div>
-              <a class="erudit-card__button" href="pushkin-quiz.html">Начать</a>
-            </article>
-          </div>
-        </section>
-      </div>
+    <section class="subject subject--winter" aria-labelledby="erudit-winter-title" data-topic="winter" data-label="Зимние игры">
+      <h2 id="erudit-winter-title">Новогоднее приключение</h2>
+      <ul class="activities">
+        <li data-keywords="викторина сказки команды">
+          <a class="activity" href="winter-tree.html">
+            <span class="activity-art" aria-hidden="true"><img src="images/erudit/wintergame/tree/bauble-red.webp" alt=""></span>
+            <h3>Ёлочка с секретом</h3>
+            <p>Зажги ёлку, ответив на 15 вопросов о зиме.</p>
+            <span class="activity-start">Играть</span>
+          </a>
+        </li>
+        <li data-keywords="загадки почтальон">
+          <a class="activity" href="winter-mail.html">
+            <span class="activity-art" aria-hidden="true"><img src="images/erudit/wintergame/mail/envelope-closed.webp" alt=""></span>
+            <h3>Почта Деда Мороза</h3>
+            <p>Разнеси девять писем и собери слово из марок.</p>
+            <span class="activity-start">Играть</span>
+          </a>
+        </li>
+        <li data-keywords="поиск предметов внимание сова">
+          <a class="activity" href="winter-detective.html">
+            <span class="activity-art" aria-hidden="true"><img src="images/erudit/wintergame/detective/owl.webp" alt=""></span>
+            <h3>Новогодний детектив</h3>
+            <p>Найди 22 нелепости на трёх зимних картинках.</p>
+            <span class="activity-start">Играть</span>
+          </a>
+        </li>
+        <li data-keywords="правда или выдумка верю">
+          <a class="activity" href="winter-snowman.html">
+            <span class="activity-art" aria-hidden="true"><img src="images/erudit/wintergame/snowman/talking.webp" alt=""></span>
+            <h3>Снеговик хвастается</h3>
+            <p>Реши, в каких историях снеговик приврал.</p>
+            <span class="activity-start">Играть</span>
+          </a>
+        </li>
+        <li data-keywords="финал приключения созвездия">
+          <a class="activity" href="winter-finale.html">
+            <span class="activity-art" aria-hidden="true"><img src="images/erudit/wintergame/tree/gifts.webp" alt=""></span>
+            <h3>Операция «Новый год»</h3>
+            <p>Уложи подарки и проложи путь для саней.</p>
+            <span class="activity-start">Играть</span>
+          </a>
+        </li>
+      </ul>
     </section>
 
+    <section class="subject subject--math" aria-labelledby="erudit-math-title" data-topic="math" data-label="Математика">
+      <h2 id="erudit-math-title">Математика</h2>
+      <ul class="activities">
+        <li data-keywords="табличные примеры">
+          <a class="activity" href="multiplication.html">
+            <span class="activity-art" aria-hidden="true">×</span>
+            <h3>Таблица умножения</h3>
+            <p>Выбери числа и потренируйся их умножать.</p>
+            <span class="activity-start">Играть</span>
+          </a>
+        </li>
+        <li data-keywords="слагаемое сумма разность уменьшаемое вычитаемое">
+          <a class="activity" href="components.html">
+            <span class="activity-art" aria-hidden="true">+ −</span>
+            <h3>Компоненты сложения и вычитания</h3>
+            <p>Найди пропущенное число в примере.</p>
+            <span class="activity-start">Играть</span>
+          </a>
+        </li>
+        <li data-keywords="частное произведение">
+          <a class="activity" href="multiplication_division.html">
+            <span class="activity-art" aria-hidden="true">× ÷</span>
+            <h3>Компоненты умножения и деления</h3>
+            <p>Найди множитель, делимое или делитель.</p>
+            <span class="activity-start">Играть</span>
+          </a>
+        </li>
+        <li data-keywords="впр рубли задачи деньги">
+          <a class="activity" href="vpr-shop.html">
+            <span class="activity-art" aria-hidden="true"><img src="images/erudit/vpr-shop/apple.png" alt="" loading="lazy"></span>
+            <h3>Математический магазин</h3>
+            <p>Посчитай стоимость покупок и проверь сдачу.</p>
+            <span class="activity-start">Играть</span>
+          </a>
+        </li>
+        <li data-keywords="геометрия прямоугольник">
+          <a class="activity" href="area-perimeter.html">
+            <span class="activity-art" aria-hidden="true"><img src="images/erudit/vpr-shop/ruler.png" alt="" loading="lazy"></span>
+            <h3>Площадь и периметр</h3>
+            <p>Считай клетки и измеряй стороны фигур.</p>
+            <span class="activity-start">Играть</span>
+          </a>
+        </li>
+        <li data-keywords="скобки вычисления порядок действий">
+          <a class="activity" href="expressions.html">
+            <span class="activity-art" aria-hidden="true">( )</span>
+            <h3>Найди значение выражения</h3>
+            <p>Расставь действия по порядку и реши пример.</p>
+            <span class="activity-start">Играть</span>
+          </a>
+        </li>
+        <li data-keywords="устный счет">
+          <a class="activity" href="mental-chain.html">
+            <span class="activity-art" aria-hidden="true">1→3</span>
+            <h3>Цепочка действий</h3>
+            <p>Выполни несколько действий в уме подряд.</p>
+            <span class="activity-start">Играть</span>
+          </a>
+        </li>
+        <li data-keywords="величины кг граммы метры">
+          <a class="activity" href="measures.html">
+            <span class="activity-art" aria-hidden="true"><img src="images/erudit/measures/scales-balanced.png" alt="" loading="lazy"></span>
+            <h3>Меры длины и массы</h3>
+            <p>Переведи единицы измерения и уравновесь весы.</p>
+            <span class="activity-start">Играть</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="subject subject--logic" aria-labelledby="erudit-logic-title" data-topic="logic" data-label="Логика">
+      <h2 id="erudit-logic-title">Логические задачи</h2>
+      <ul class="activities">
+        <li data-keywords="лодка логическая задача">
+          <a class="activity" href="river-puzzle.html">
+            <span class="activity-art" aria-hidden="true"><img src="images/erudit/koza/koza.png" alt="" loading="lazy"></span>
+            <h3>Умная переправа</h3>
+            <p>Перевези волка, козу и капусту через реку.</p>
+            <span class="activity-start">Играть</span>
+          </a>
+        </li>
+        <li data-keywords="равенства математика">
+          <a class="activity" href="math-rebus.html">
+            <span class="activity-art" aria-hidden="true"><img src="images/erudit/vpr-shop/blocks.png" alt="" loading="lazy"></span>
+            <h3>Математический ребус</h3>
+            <p>Вычисли, какие числа спрятаны за картинками.</p>
+            <span class="activity-start">Играть</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="subject subject--literature" aria-labelledby="erudit-literature-title" data-topic="literature" data-label="Литература">
+      <h2 id="erudit-literature-title">Литература</h2>
+      <ul class="activities">
+        <li data-keywords="александр сергеевич стихи викторина память">
+          <a class="activity" href="pushkin-quiz.html">
+            <span class="activity-art" aria-hidden="true"><img src="images/erudit/vpr-shop/notebook.png" alt="" loading="lazy"></span>
+            <h3>Лукоморье</h3>
+            <p>Продолжи строки из поэмы Пушкина «Руслан и Людмила».</p>
+            <span class="activity-start">Играть</span>
+          </a>
+        </li>
+      </ul>
+    </section>
   </main>
 
   <footer class="footer">
@@ -300,36 +209,7 @@
   </footer>
 
   <script>
-    (function () {
-      "use strict";
-      const nav = document.querySelector(".top-nav");
-      const burger = document.getElementById("nav-burger");
-      const menu = document.getElementById("nav-menu");
-      const year = document.getElementById("year");
-
-      if (year) year.textContent = new Date().getFullYear();
-
-      burger?.addEventListener("click", function () {
-        const isOpen = nav.classList.toggle("is-open");
-        burger.setAttribute("aria-expanded", String(isOpen));
-        burger.setAttribute("aria-label", isOpen ? "Закрыть меню" : "Открыть меню");
-        document.body.classList.toggle("nav-open", isOpen);
-      });
-
-      menu?.addEventListener("click", function (event) {
-        if (!event.target.closest("a")) return;
-        nav.classList.remove("is-open");
-        document.body.classList.remove("nav-open");
-        burger?.setAttribute("aria-expanded", "false");
-      });
-
-      document.addEventListener("keydown", function (event) {
-        if (event.key !== "Escape") return;
-        nav.classList.remove("is-open");
-        document.body.classList.remove("nav-open");
-        burger?.setAttribute("aria-expanded", "false");
-      });
-    })();
+    document.getElementById('year')?.replaceChildren(String(new Date().getFullYear()));
   </script>
 </body>
 </html>

@@ -10,35 +10,25 @@
   <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="/images/fav.png">
   <link rel="stylesheet" href="css/biggame/games.css">
+  <link rel="stylesheet" href="css/core/launch.css">
 </head>
 <body>
   <div class="page-bg"></div>
 
-  <nav class="top-nav" aria-label="Основная навигация">
-    <div class="top-nav__inner">
-      <a class="top-nav__brand" href="index.html">Уроки с Добрыней</a>
-      <button class="top-nav__burger" id="nav-burger" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Открыть меню">
-        <span></span><span></span><span></span>
-      </button>
-      <div class="top-nav__menu" id="nav-menu"><div class="top-nav__menu" id="nav-menu"><div class="top-nav__menu" id="nav-menu">
-        <a class="top-nav__link" href="tropa.html">Тропа Добра</a>
-        <a class="top-nav__link" href="biggame.html">Большая игра с народами России</a>
-        <a class="top-nav__link is-active" href="erudit.html">Добрыня-эрудит</a>
-        <a class="top-nav__link" href="reflexes.html">Мастерская рефлексии</a>
-      </div>
-    </div>
-  </nav>
+  <script src="js/core/navigation.js"></script>
 
   <main class="game-page kuresh-page">
-    <section class="card game-start kuresh-start" id="kuresh-start">
+    <section class="launch card game-start kuresh-start" id="kuresh-start">
       <img class="game-start__icon" src="/images/fighter1.png" alt="Куреш" draggable="false">
       <p class="game-start__label">Игра народов Урала</p>
       <h1>Куреш: выведи из равновесия</h1>
       <p>Кликай по игровому полю после удара гонга, чтобы тянуть сильнее соперника. Бот будет сопротивляться и делать рывки.</p>
-      <button class="btn btn--primary" id="kuresh-start-btn" type="button">Начать игру</button>
+      <div class="launch-actions">
+        <button class="btn btn--primary" id="kuresh-start-btn" type="button">Начать игру</button>
       <button class="btn btn--ghost" type="button" data-help-open>
         Как играть
       </button>
+      </div>
     </section>
 
     <section class="card kuresh-shell" id="kuresh-shell" hidden>

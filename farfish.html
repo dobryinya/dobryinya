@@ -10,42 +10,27 @@
   <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="/images/fav.png">
   <link rel="stylesheet" href="css/biggame/games.css">
+  <link rel="stylesheet" href="css/core/launch.css">
 </head>
 <body class="farfish-page-body">
   <div class="page-bg"></div>
 
-  <nav class="top-nav" aria-label="Основная навигация">
-    <div class="top-nav__inner">
-      <a class="top-nav__brand" href="index.html">Уроки с Добрыней</a>
-
-      <button class="top-nav__burger" id="nav-burger" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Открыть меню">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-
-      <div class="top-nav__menu" id="nav-menu"><div class="top-nav__menu" id="nav-menu"><div class="top-nav__menu" id="nav-menu">
-        <a class="top-nav__link" href="tropa.html">Тропа Добра</a>
-        <a class="top-nav__link" href="biggame.html">Большая игра с народами России</a>
-        <a class="top-nav__link is-active" href="erudit.html">Добрыня-эрудит</a>
-        <a class="top-nav__link" href="reflexes.html">Мастерская рефлексии</a>
-      </div>
-    </div>
-  </nav>
+  <script src="js/core/navigation.js"></script>
 
   <main class="game-page farfish-page">
-    <section class="card game-card farfish-start" id="farfish-start">
+    <section class="launch card game-card farfish-start" id="farfish-start">
       <img class="farfish-start__icon" src="/images/farfish/icon.png" alt="Иконка игры Большой улов" draggable="false">
       <p class="game-label">Игра народов Дальнего Востока</p>
       <h1>Большой улов</h1>
       <p class="farfish-start__text">
         Рыба выпадает из сачков сверху. Беги по пристани и лови её в корзину, пока улов не уплыл обратно в море.
       </p>
-      <button class="btn btn--primary farfish-btn" id="farfish-start-btn" type="button">Начать игру</button>
+      <div class="launch-actions">
+        <button class="btn btn--primary farfish-btn" id="farfish-start-btn" type="button">Начать игру</button>
       <button class="btn btn--ghost" type="button" data-help-open>
         Как играть
       </button>
-    
+      </div>
     </section>
 
     <section class="card game-card farfish-shell" id="farfish-shell" hidden>

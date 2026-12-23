@@ -1,0 +1,48 @@
+/* Общие размеры для всех разделов, включая страницы со своими стилями игр. */
+.top-nav .top-nav__inner {
+  width: min(1100px, 100%);
+  min-height: 68px;
+  padding: 10px 20px;
+  gap: 12px;
+  border-radius: 20px;
+  background: rgba(255,255,255,.96);
+  box-shadow: 0 6px 22px #24436e17;
+}
+.top-nav .top-nav__brand { font-size: 22px; line-height: 1.2; margin: 0; padding: 0; background: none; }
+.top-nav .top-nav__link {
+  font-size: 15px;
+  white-space: nowrap;
+  line-height: 1.35;
+  padding: 11px 14px;
+  border-radius: 13px;
+}
+.top-nav .top-nav__link.is-active, .top-nav .top-nav__brand[aria-current] {
+  background: #e2f1ff;
+  color: #115baf;
+  transform: none;
+}
+.top-nav .top-nav__brand[aria-current] { padding: 8px; margin: -8px; border-radius: 12px; }
+.top-nav a:focus-visible, .top-nav button:focus-visible { outline: 3px solid #2969be; outline-offset: 2px; }
+@media (max-width: 1000px) {
+  .top-nav .top-nav__inner { min-height: 60px; padding: 8px 10px 8px 16px; border-radius: 16px; }
+  .top-nav .top-nav__brand { font-size: clamp(15px, 3vw, 21px); }
+  .top-nav .top-nav__burger { display: flex; flex-shrink: 0; }
+  .top-nav .top-nav__menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    display: none;
+    width: min(285px, calc(100vw - 32px));
+    max-height: calc(100dvh - 100px);
+    overflow: auto;
+    padding: 10px;
+    background: white;
+    box-shadow: 0 12px 30px #24436e26;
+    border-radius: 16px;
+  }
+  .top-nav.is-open .top-nav__menu { display: grid; gap: 4px; }
+}
+@media (min-width: 1001px) {
+  .top-nav .top-nav__burger { display: none; }
+  .top-nav .top-nav__menu { display: flex; gap: 4px; }
+}

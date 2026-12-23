@@ -12,6 +12,7 @@ section[id],header[id]{scroll-margin-top:110px}
 .top-nav{position:fixed;top:12px;left:0;right:0;z-index:1000;display:flex;justify-content:center;padding:0 16px;pointer-events:none;transition:transform .25s ease,opacity .25s ease}
 .top-nav__inner{position:relative;width:min(1060px,100%);min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:10px 18px;border:1px solid rgba(62,132,200,.28);border-radius:20px;background:linear-gradient(100deg,rgba(255,255,255,.94),rgba(225,248,255,.92),rgba(255,239,215,.92));backdrop-filter:blur(8px);box-shadow:0 12px 28px rgba(51,78,108,.16);pointer-events:auto}
 .top-nav__brand{color:#1f71d1;font-family:"Comfortaa","Onest",sans-serif;font-size:clamp(16px,2.3vw,24px);font-weight:700;text-decoration:none;white-space:nowrap}
+.top-nav__brand[aria-current="page"]{background:linear-gradient(120deg,rgba(54,198,255,.24),rgba(255,227,107,.28));border-radius:12px;padding:8px;margin:-8px}
 .top-nav__menu{display:flex;align-items:center;gap:6px}
 .top-nav__link{padding:10px 12px;border-radius:12px;color:#21517f;font-size:14px;font-weight:700;text-decoration:none;transition:background .2s ease,color .2s ease,transform .2s ease}
 .top-nav__link:hover,.top-nav__link.is-active{color:#114c92;background:linear-gradient(120deg,rgba(54,198,255,.24),rgba(255,227,107,.28));transform:translateY(-1px)}

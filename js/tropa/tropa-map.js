@@ -14,9 +14,6 @@
     },
 
     selectors: {
-      nav: ".top-nav",
-      navBurger: "#nav-burger",
-      navMenu: "#nav-menu",
       mapImage: ".tropa-map",
       stationPoint: ".station-point",
       modal: "#stationModal",
@@ -30,7 +27,6 @@
     },
 
     classes: {
-      navOpen: "nav-open",
       modalOpen: "modal-open",
       isOpen: "is-open",
       noPulse: "station-point--no-pulse"
@@ -140,7 +136,6 @@
 
   function init() {
     initYear();
-    initNavigation();
     initMap();
     initStationLinks();
     initModalClose();
@@ -152,26 +147,6 @@
     if (year) year.textContent = new Date().getFullYear();
   }
 
-  function initNavigation() {
-    const nav = $(TROPA_CONFIG.selectors.nav);
-    const burger = $(TROPA_CONFIG.selectors.navBurger);
-    const menu = $(TROPA_CONFIG.selectors.navMenu);
-
-    if (!nav || !burger || !menu) return;
-
-    burger.addEventListener("click", () => {
-      const isOpen = nav.classList.toggle(TROPA_CONFIG.classes.isOpen);
-      document.body.classList.toggle(TROPA_CONFIG.classes.navOpen, isOpen);
-      burger.setAttribute("aria-expanded", String(isOpen));
-    });
-
-    menu.addEventListener("click", (event) => {
-      if (!event.target.closest("a")) return;
-      nav.classList.remove(TROPA_CONFIG.classes.isOpen);
-      document.body.classList.remove(TROPA_CONFIG.classes.navOpen);
-      burger.setAttribute("aria-expanded", "false");
-    });
-  }
 
   function initMap() {
     const mapImage = $(TROPA_CONFIG.selectors.mapImage);

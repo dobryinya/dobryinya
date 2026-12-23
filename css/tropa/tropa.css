@@ -120,6 +120,7 @@ body.modal-open {
   transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
+.top-nav__link.is-active,
 .top-nav__link:hover {
   background: linear-gradient(120deg, rgba(54, 198, 255, 0.24), rgba(255, 227, 107, 0.28));
   color: #114c92;

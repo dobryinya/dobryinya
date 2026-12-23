@@ -232,7 +232,10 @@ function startTraining() {
   renderQuestion();
 }
 
+let nextQuestionTimer;
+
 function resetRun() {
+  clearTimeout(nextQuestionTimer);
   state.index = 0;
   state.correct = 0;
   state.attempts = 0;
@@ -408,7 +411,9 @@ function handleCorrect(q) {
   disableAnswers();
   recordStat(q.type, true);
   updateHud();
-  setTimeout(() => { state.index++; renderQuestion(); }, CONFIG.timing.nextQuestionMs);
+  // Засчитываем ответ сразу, откладываем только смену экрана.
+  state.index++;
+  nextQuestionTimer = setTimeout(renderQuestion, CONFIG.timing.nextQuestionMs);
 }
 
 function handleWrong(q) {
@@ -473,6 +478,7 @@ function renderProgress() {
 }
 
 function finishTraining() {
+  clearTimeout(nextQuestionTimer);
   if (state.finished) return;
   state.finished = true;
   const accuracy = state.attempts ? Math.round((state.correct / state.attempts) * 100) : 0;
@@ -512,6 +518,7 @@ function renderReview() {
 }
 
 function startMistakeReview() {
+  clearTimeout(nextQuestionTimer);
   if (!state.mistakes.size) return;
   const questions = [...state.mistakes.values()].map(item => ({
     operation: item.operation, type: item.type, a: item.a, b: item.b, result: item.result, answer: item.answer

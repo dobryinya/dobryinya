@@ -124,70 +124,6 @@
     return String(minutes).padStart(2, "0") + ":" + String(rest).padStart(2, "0");
   }
 
-  function initNavigation() {
-    const navEl = document.querySelector(".top-nav");
-    const burgerEl = document.getElementById("nav-burger");
-    const menuEl = document.getElementById("nav-menu");
-
-    if (!(navEl instanceof HTMLElement) || !(burgerEl instanceof HTMLButtonElement) || !(menuEl instanceof HTMLElement)) {
-      return;
-    }
-
-    function isMobile() {
-      return window.matchMedia("(max-width: 700px)").matches;
-    }
-
-    function closeMenu() {
-      navEl.classList.remove("is-open");
-      document.body.classList.remove("nav-open");
-      burgerEl.setAttribute("aria-expanded", "false");
-      burgerEl.setAttribute("aria-label", "Открыть меню");
-    }
-
-    function openMenu() {
-      navEl.classList.add("is-open");
-      document.body.classList.add("nav-open");
-      burgerEl.setAttribute("aria-expanded", "true");
-      burgerEl.setAttribute("aria-label", "Закрыть меню");
-    }
-
-    burgerEl.addEventListener("click", function() {
-      if (navEl.classList.contains("is-open")) {
-        closeMenu();
-      } else {
-        openMenu();
-      }
-    });
-
-    menuEl.addEventListener("click", function(event) {
-      const target = event.target;
-      if (target instanceof HTMLElement && target.closest(".top-nav__link") && isMobile()) {
-        closeMenu();
-      }
-    });
-
-    document.addEventListener("click", function(event) {
-      if (!isMobile() || !navEl.classList.contains("is-open")) {
-        return;
-      }
-
-      if (event.target instanceof Node && !navEl.contains(event.target)) {
-        closeMenu();
-      }
-    });
-
-    document.addEventListener("keydown", function(event) {
-      if (event.key === "Escape") {
-        closeMenu();
-      }
-    });
-
-    window.addEventListener("resize", function() {
-      if (!isMobile()) {
-        closeMenu();
-      }
-    });
-  }
 
   function initYear() {
     const yearEl = document.getElementById("year");
@@ -935,7 +871,6 @@
   }
 
   function init() {
-    initNavigation();
     initYear();
     preloadImages();
     bindEvents();

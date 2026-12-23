@@ -10,41 +10,27 @@
   <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="/images/fav.png">
   <link rel="stylesheet" href="css/biggame/games.css">
+  <link rel="stylesheet" href="css/core/launch.css">
 </head>
 <body class="ruhie-page-body">
   <div class="page-bg"></div>
 
-  <nav class="top-nav" aria-label="Основная навигация">
-    <div class="top-nav__inner">
-      <a class="top-nav__brand" href="index.html">Уроки с Добрыней</a>
-
-      <button class="top-nav__burger" id="nav-burger" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Открыть меню">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-
-      <div class="top-nav__menu" id="nav-menu"><div class="top-nav__menu" id="nav-menu"><div class="top-nav__menu" id="nav-menu">
-        <a class="top-nav__link" href="tropa.html">Тропа Добра</a>
-        <a class="top-nav__link" href="biggame.html">Большая игра с народами России</a>
-        <a class="top-nav__link is-active" href="erudit.html">Добрыня-эрудит</a>
-        <a class="top-nav__link" href="reflexes.html">Мастерская рефлексии</a>
-      </div>
-    </div>
-  </nav>
+  <script src="js/core/navigation.js"></script>
 
   <main class="game-page ruhie-page">
-    <section class="card game-card ruhie-start" id="ruhie-start">
+    <section class="launch card game-card ruhie-start" id="ruhie-start">
       <img class="ruhie-start__icon" src="/images/ruha1.png" alt="Рюха" draggable="false">
       <p class="game-label">Игра народов Северо-Запада</p>
       <h1>Рюхи</h1>
       <p class="ruhie-start__text">
       Натяни руку с дубиной, отпусти ее и сбей как можно больше рюх за 5 попыток.
       </p>
-      <button class="btn btn--primary ruhie-btn" id="ruhie-start-btn" type="button">Начать игру</button>
+      <div class="launch-actions">
+        <button class="btn btn--primary ruhie-btn" id="ruhie-start-btn" type="button">Начать игру</button>
       <button class="btn btn--ghost" type="button" data-help-open>
         Как играть
       </button>
+      </div>
     </section>
 
     <section class="card game-card ruhie-shell" id="ruhie-shell" hidden>

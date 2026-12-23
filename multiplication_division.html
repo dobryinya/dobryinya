@@ -15,20 +15,7 @@
 <body class="erudit-body multiplication-division-page">
   <div class="page-bg"></div>
 
-  <nav class="top-nav" aria-label="Основная навигация">
-    <div class="top-nav__inner">
-      <a class="top-nav__brand" href="index.html">Уроки с Добрыней</a>
-      <button class="top-nav__burger" id="nav-burger" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Открыть меню">
-        <span></span><span></span><span></span>
-      </button>
-      <div class="top-nav__menu" id="nav-menu"><div class="top-nav__menu" id="nav-menu"><div class="top-nav__menu" id="nav-menu">
-        <a class="top-nav__link" href="tropa.html">Тропа Добра</a>
-        <a class="top-nav__link" href="biggame.html">Большая игра с народами России</a>
-        <a class="top-nav__link is-active" href="erudit.html">Добрыня-эрудит</a>
-        <a class="top-nav__link" href="reflexes.html">Мастерская рефлексии</a>
-      </div>
-    </div>
-  </nav>
+  <script src="js/core/navigation.js"></script>
 
   <main class="trainer-page">
     <section class="trainer-shell" aria-live="polite">
@@ -144,24 +131,7 @@
 
   <script src="js/erudit/multiplication_division.js"></script>
   <script>
-    (function () {
-      const nav = document.querySelector('.top-nav');
-      const burger = document.getElementById('nav-burger');
-      const menu = document.getElementById('nav-menu');
-      const year = document.getElementById('year');
-      if (year) year.textContent = new Date().getFullYear();
-      burger?.addEventListener('click', function () {
-        const open = nav.classList.toggle('is-open');
-        burger.setAttribute('aria-expanded', String(open));
-        document.body.classList.toggle('nav-open', open);
-      });
-      menu?.addEventListener('click', function (event) {
-        if (!event.target.closest('a')) return;
-        nav.classList.remove('is-open');
-        document.body.classList.remove('nav-open');
-        burger?.setAttribute('aria-expanded', 'false');
-      });
-    })();
+    document.getElementById('year')?.replaceChildren(String(new Date().getFullYear()));
   </script>
 </body>
 </html>

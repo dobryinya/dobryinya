@@ -373,85 +373,6 @@ function initAuthorPhoto() {
   }
 }
 
-function initNavigation() {
-  const navEl = document.querySelector(".top-nav");
-  const burgerEl = document.getElementById("nav-burger");
-  const menuEl = document.getElementById("nav-menu");
-
-  if (
-    !(navEl instanceof HTMLElement) ||
-    !(burgerEl instanceof HTMLButtonElement) ||
-    !(menuEl instanceof HTMLElement)
-  ) {
-    return;
-  }
-
-  function isMobile() {
-    return window.matchMedia("(max-width: 700px)").matches;
-  }
-
-  function closeMenu() {
-    navEl.classList.remove("is-open");
-    document.body.classList.remove("nav-open");
-    burgerEl.setAttribute("aria-expanded", "false");
-    burgerEl.setAttribute("aria-label", "Открыть меню");
-  }
-
-  function openMenu() {
-    navEl.classList.add("is-open");
-    document.body.classList.add("nav-open");
-    burgerEl.setAttribute("aria-expanded", "true");
-    burgerEl.setAttribute("aria-label", "Закрыть меню");
-  }
-
-  function toggleMenu() {
-    const opened = navEl.classList.contains("is-open");
-
-    if (opened) {
-      closeMenu();
-    } else {
-      openMenu();
-    }
-  }
-
-  burgerEl.addEventListener("click", toggleMenu);
-
-  menuEl.addEventListener("click", function(event) {
-    const target = event.target;
-
-    if (!(target instanceof HTMLElement)) {
-      return;
-    }
-
-    const link = target.closest(".top-nav__link");
-
-    if (link && isMobile()) {
-      closeMenu();
-    }
-  });
-
-  document.addEventListener("click", function(event) {
-    if (!isMobile() || !navEl.classList.contains("is-open")) {
-      return;
-    }
-
-    if (event.target instanceof Node && !navEl.contains(event.target)) {
-      closeMenu();
-    }
-  });
-
-  document.addEventListener("keydown", function(event) {
-    if (event.key === "Escape") {
-      closeMenu();
-    }
-  });
-
-  window.addEventListener("resize", function() {
-    if (!isMobile()) {
-      closeMenu();
-    }
-  });
-}
 
 function initCardsCarousel() {
   const carouselEl = document.getElementById("cards-carousel");
@@ -1243,7 +1164,6 @@ function initViktorinePage() {
 }
 
 function initSite() {
-  initNavigation();
   initYear();
   setupRevealAnimation();
 

@@ -389,4 +389,19 @@ function finish(){
   };
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)voice.pause()});
+function validProgress(s) {
+  if (!['ice','pack','stars','flight'].includes(s.stage) || !inRange(s.round, 4)) return false;
+  return Array.isArray(s.rings) && s.rings.length === 3 && s.rings.every(Number.isSafeInteger) &&
+    Array.isArray(s.paths) && s.paths.length >= s.round && s.paths.length <= 3 &&
+    s.paths.every((path, i) => uniqueIds(path, 5) && path.length === i + 3) &&
+    Array.isArray(s.placed) && s.placed.every((box, i) => {
+      if (!inRange(box?.id, sizes.length) || !Number.isInteger(box.x) || !Number.isInteger(box.y)) return false;
+      const [w,h] = sizes[box.id];
+      const previous = s.placed.slice(0, i);
+      return ((box.w === w && box.h === h) || (box.w === h && box.h === w)) &&
+        !previous.some(other => other.id === box.id) && fits(box, previous);
+    });
+}
+if (saved && (saved.finished || !validProgress(saved))) saved = null;
+
 intro();
