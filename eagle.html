@@ -4,22 +4,26 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Полёт орла — Уроки с Добрыней</title>
-  <meta name="description" content="Мини-игра Полёт орла для проекта Уроки с Добрыней.">
+  <meta name="description" content="Проведите орла через горные ущелья Кавказа. Задание на реакцию из раздела о народах Северного Кавказа.">
+  <link rel="canonical" href="https://xn--90afejibyddpgiv5j.xn--p1ai/eagle.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="/images/fav.png">
-  <link rel="stylesheet" href="css/biggame/games.css">
-  <link rel="stylesheet" href="css/core/launch.css">
+  <link rel="stylesheet" href="shared/css/games.css">
+  <link rel="stylesheet" href="sections/biggame/games/eagle/style.css">
+  <link rel="stylesheet" href="shared/css/launch.css">
+  <link rel="stylesheet" href="shared/css/navigation.css">
+  <link rel="stylesheet" href="shared/css/play.css">
 </head>
 <body class="eagle-page-body">
   <div class="page-bg"></div>
 
-  <script src="js/core/navigation.js"></script>
+  <script defer src="shared/js/navigation.js"></script>
 
   <main class="game-page eagle-page">
     <section class="launch card game-card eagle-start" id="eagle-start">
-      <img class="eagle-start__icon" src="/images/eagle/win.png" alt="Горный орёл" draggable="false">
+      <img class="eagle-start__icon" src="/images/eagle/win.webp" alt="Горный орёл" draggable="false">
       <p class="game-label">Игра народов Северного Кавказа</p>
       <h1>Полёт горного орла</h1>
       <p class="eagle-start__text">
@@ -56,7 +60,7 @@
         <div class="eagle-bg eagle-bg--two" id="eagle-bg-two"></div>
         <div class="eagle-bg eagle-bg--three" id="eagle-bg-three"></div>
         <div class="eagle-gates" id="eagle-gates"></div>
-        <img class="eagle-bird" id="eagle-bird" src="/images/eagle/eagle1.png" alt="Летящий орёл" draggable="false">
+        <img class="eagle-bird" id="eagle-bird" src="/images/eagle/eagle1.webp" alt="Летящий орёл" draggable="false">
         <div class="eagle-overlay" id="eagle-overlay" hidden></div>
       </div>
 
@@ -109,47 +113,14 @@
         </div>
       </div>
     </div>
-    <div class="game-help-modal" data-help-modal hidden>
-  <div class="game-help-modal__backdrop" data-help-close></div>
-
-  <div class="game-help-modal__window" role="dialog" aria-modal="true" aria-labelledby="game-help-title">
-    <button class="game-help-modal__close" type="button" data-help-close aria-label="Закрыть">×</button>
-
-    <h2 id="game-help-title">Как играть</h2>
-
-    <div class="game-help-modal__content">
-      <p>
-        Помоги рыбаку Дальнего Востока поймать рыбу, которая выпадает из сачков сверху.
-      </p>
-
-      <ul>
-        <li>Нажми <strong>«Начать игру»</strong>.</li>
-        <li>Передвигай рыбака влево и вправо стрелками <strong>← →</strong> или клавишами <strong>A/D</strong>.</li>
-        <li>На телефоне используй кнопки управления снизу.</li>
-        <li>Смотри на сачки сверху: когда в сачке появляется рыба, она скоро упадёт вниз.</li>
-        <li>Подставляй корзину под падающую рыбу, чтобы поймать её.</li>
-        <li>Если несколько рыб упадут мимо — игра закончится.</li>
-        <li>Поймай нужное количество рыбы до окончания времени.</li>
-      </ul>
-
-      <p>
-        Следи за сачками и быстро меняй позицию рыбака, чтобы собрать большой улов!
-      </p>
-    </div>
-
-    <div class="game-help-actions">
-      <button class="btn btn--primary" type="button" data-help-close>
-        Понятно
-      </button>
-    </div>
-  </div>
-</div>
   </main>
 
   <footer class="footer">
     <p>© <span id="year"></span> Уроки с Добрыней</p>
   </footer>
-  <script src="js/core/game-ui.js"></script>
-  <script src="js/biggame/eagle.js"></script>
+  <script defer src="shared/js/game-ui.js"></script>
+  <script defer src="sections/biggame/shared/audio.js"></script>
+  <script defer src="sections/biggame/shared/mechanics.js"></script>
+  <script defer src="sections/biggame/games/eagle/main.js"></script>
 </body>
 </html>

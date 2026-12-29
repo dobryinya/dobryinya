@@ -5,25 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Интерактивная рефлексия «Батарейка энергии» для учеников начальной школы.">
   <title>Батарейка энергии — Уроки с Добрыней</title>
+  <link rel="canonical" href="https://xn--90afejibyddpgiv5j.xn--p1ai/energy-battery.html">
   <link rel="icon" type="image/png" href="/images/fav.png">
-  <link rel="stylesheet" href="/css/reflexes/energy-battery.css">
-  <script defer src="/js/reflexes/energy-battery.js"></script>
+  <link rel="stylesheet" href="sections/reflexes/games/energy-battery/style.css">
+  <link rel="stylesheet" href="sections/reflexes/shared/game.css">
+  <script defer src="sections/reflexes/shared/results.js"></script>
+  <script defer src="sections/reflexes/games/energy-battery/main.js"></script>
+  <script defer src="sections/reflexes/shared/fullscreen.js"></script>
 </head>
 <body class="energy-body">
   <header class="page-bar">
-    <a class="back-link" href="/reflexes.html">← Мастерская рефлексии</a>
-    <div class="page-controls" aria-label="Настройки звука">
-      <button id="sound-toggle" class="control-button" type="button" aria-pressed="true">🔊 Звуки</button>
-      <button id="music-toggle" class="control-button" type="button" aria-pressed="false" hidden>♫ Музыка</button>
+    <a href="/reflexes.html">← Мастерская<span> рефлексии</span></a>
+    <div class="page-controls" aria-label="Управление">
+      <button id="sound-toggle" type="button" aria-pressed="true">🔊 Звуки</button>
+      <button id="music-toggle" type="button" aria-pressed="false" hidden>♫ Музыка</button>
     </div>
   </header>
 
   <main class="page-main">
-    <header class="intro">
-      <span class="eyebrow">Рефлексия самочувствия</span>
-      <h1>Батарейка энергии</h1>
-      <p>На сколько ты заряжен после урока?</p>
-    </header>
+    <div class="board-title"><h1>Батарейка энергии</h1></div>
 
     <section class="energy-workspace" aria-label="Оценка уровня энергии">
       <section class="energy-scene" id="energy-scene" data-level="empty" aria-label="Общий заряд класса">

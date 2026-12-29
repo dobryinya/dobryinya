@@ -3,26 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Общая классная рефлексия «Гора достижений» проекта «Уроки с Добрыней».">
   <title>Гора достижений — Уроки с Добрыней</title>
+  <meta name="description" content="Отметьте вместе с учениками, как они справились с заданиями урока. Посмотрите общий результат класса на интерактивной доске.">
+  <link rel="canonical" href="https://xn--90afejibyddpgiv5j.xn--p1ai/achievement-mountain.html">
   <link rel="icon" type="image/png" href="/images/fav.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/reflexes/achievement-mountain.css">
-  <script defer src="/js/reflexes/achievement-mountain.js"></script>
+  <link rel="stylesheet" href="sections/reflexes/games/achievement-mountain/style.css">
+  <link rel="stylesheet" href="sections/reflexes/shared/game.css">
+  <script defer src="sections/reflexes/shared/results.js"></script>
+  <script defer src="sections/reflexes/games/achievement-mountain/main.js"></script>
+  <script defer src="sections/reflexes/shared/fullscreen.js"></script>
 </head>
 <body>
   <header class="page-bar">
-    <a class="back-link" href="/reflexes.html">← Мастерская рефлексии</a>
-    <button id="sound-toggle" class="control-button" type="button" aria-pressed="true">🔊 Звуки</button>
+    <a href="/reflexes.html">← Мастерская<span> рефлексии</span></a>
+    <button id="sound-toggle" type="button" aria-pressed="true">🔊 Звуки</button>
   </header>
   <main class="page-main">
-    <header class="intro">
-      <span class="eyebrow">Общая рефлексия класса</span>
-      <h1>Гора достижений</h1>
-      <p>Каждый шаг важен. Вместе поднимаемся к вершине!</p>
-    </header>
+    <div class="board-title"><h1>Гора достижений</h1></div>
     <section class="mountain-experience" aria-label="Общее восхождение класса">
       <div class="mountain-stage" id="mountain-stage">
         <div class="mountain-glow" aria-hidden="true"></div>
@@ -45,17 +45,17 @@
         </div>
         <div class="stage-options" id="stage-options">
           <button class="stage-option" type="button" data-stage-choice="tried">
-            <span class="stage-option__art stage-option__art--tried"><img src="/images/reflexes/achievement-mountain/flag-tried.png" alt=""></span>
+            <span class="stage-option__art stage-option__art--tried"><img src="/images/reflexes/achievement-mountain/flag-tried.webp" alt=""></span>
             <span class="stage-option__copy"><strong>Я попробовал</strong><small>Включился в работу и сделал первый шаг.</small></span>
             <span class="stage-option__arrow" aria-hidden="true">＋</span>
           </button>
           <button class="stage-option" type="button" data-stage-choice="managed">
-            <span class="stage-option__art stage-option__art--managed"><img src="/images/reflexes/achievement-mountain/flag-managed.png" alt=""></span>
+            <span class="stage-option__art stage-option__art--managed"><img src="/images/reflexes/achievement-mountain/flag-managed.webp" alt=""></span>
             <span class="stage-option__copy"><strong>Я справился</strong><small>Разобрался с заданием и довёл его до результата.</small></span>
             <span class="stage-option__arrow" aria-hidden="true">＋</span>
           </button>
           <button class="stage-option" type="button" data-stage-choice="teach">
-            <span class="stage-option__art stage-option__art--teach"><img src="/images/reflexes/achievement-mountain/flag-teach.png" alt=""></span>
+            <span class="stage-option__art stage-option__art--teach"><img src="/images/reflexes/achievement-mountain/flag-teach.webp" alt=""></span>
             <span class="stage-option__copy"><strong>Я могу научить другого</strong><small>Понимаю способ решения и могу его объяснить.</small></span>
             <span class="stage-option__arrow" aria-hidden="true">＋</span>
           </button>

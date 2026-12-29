@@ -3,15 +3,32 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Уроки с Добрыней</title>
-  <meta name="description" content="Воспитательный 2D-мультпроект о добре, справедливости и нравственном выборе для школьников.">
+  <title>Уроки с Добрыней — мультфильмы и задания для начальной школы</title>
+  <meta name="description" content="Смотрите мультфильмы о дружбе и нравственном выборе, скачивайте рабочие тетради и методические рекомендации. Задания для уроков и классных часов в начальной школе.">
   <link rel="canonical" href="https://xn--90afejibyddpgiv5j.xn--p1ai/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Уроки с Добрыней">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Уроки с Добрыней — мультфильмы и задания для начальной школы">
+  <meta property="og:description" content="Смотрите мультфильмы о дружбе и нравственном выборе, скачивайте рабочие тетради и методические рекомендации. Задания для уроков и классных часов в начальной школе.">
+  <meta property="og:url" content="https://xn--90afejibyddpgiv5j.xn--p1ai/">
+  <meta property="og:image" content="https://xn--90afejibyddpgiv5j.xn--p1ai/images/fhero.webp">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Уроки с Добрыней",
+    "url": "https://xn--90afejibyddpgiv5j.xn--p1ai/",
+    "inLanguage": "ru"
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="/images/fav.png">
 
-  <link rel="stylesheet" href="css/core/site.css">
+  <link rel="stylesheet" href="shared/css/site.css">
+  <link rel="stylesheet" href="shared/css/navigation.css">
 </head>
 <body>
   <!-- Yandex.Metrika counter -->
@@ -29,13 +46,26 @@
 <!-- /Yandex.Metrika counter -->
   <div class="page-bg"></div>
 
-  <script src="js/core/navigation.js"></script>
+  <script defer src="shared/js/navigation.js"></script>
+  <noscript>
+    <nav aria-label="Навигация без JavaScript">
+      <ul>
+        <li><a href="tropa.html">Тропа Добра</a></li>
+        <li><a href="biggame.html">Народы России</a></li>
+        <li><a href="erudit.html">Добрыня-эрудит</a></li>
+        <li><a href="reflexes.html">Мастерская рефлексии</a></li>
+      </ul>
+    </nav>
+  </noscript>
 
 
 
   <header class="hero" id="top">
     <h1 class="visually-hidden">Уроки с Добрыней</h1>
-    <img class="fhero" src="/images/fhero.jpg" alt="Уроки с Добрыней — образовательный проект для школьников">
+    <picture>
+      <source srcset="/images/fhero.webp" type="image/webp">
+      <img class="fhero" width="1600" height="983" fetchpriority="high" src="/images/fhero.jpg" alt="Уроки с Добрыней — образовательный проект для школьников">
+    </picture>
     <div class="hero__actions">
       <a class="btn btn--primary" href="#episodes">Смотреть серии</a>
       <a class="btn btn--ghost" href="#about">О проекте</a>
@@ -85,23 +115,23 @@
         <div class="cards-carousel__viewport">
           <div class="cards-grid" id="cards-grid">
             <article class="project-card">
-              <img class="project-card__image" src="/images/cards/1.jpg" alt="Карточка проекта Уроки с Добрыней" loading="lazy">
+              <img class="project-card__image" src="/images/cards/1.webp" alt="Карточка проекта Уроки с Добрыней" loading="lazy">
             </article>
 
             <article class="project-card">
-              <img class="project-card__image" src="/images/cards/2.jpg" alt="Карточка о принципе Добрыня не решает сам" loading="lazy">
+              <img class="project-card__image" src="/images/cards/2.webp" alt="Карточка о принципе Добрыня не решает сам" loading="lazy">
             </article>
 
             <article class="project-card">
-              <img class="project-card__image" src="/images/cards/3.jpg" alt="Карточка о дидактическом конструкторе проекта" loading="lazy">
+              <img class="project-card__image" src="/images/cards/3.webp" alt="Карточка о дидактическом конструкторе проекта" loading="lazy">
             </article>
 
             <article class="project-card">
-              <img class="project-card__image" src="/images/cards/4.jpg" alt="Карточка о рабочей тетради для школьников" loading="lazy">
+              <img class="project-card__image" src="/images/cards/4.webp" alt="Карточка о рабочей тетради для школьников" loading="lazy">
             </article>
 
             <article class="project-card">
-              <img class="project-card__image" src="/images/cards/5.jpg" alt="Карточка о творческом продолжении историй с Добрыней" loading="lazy">
+              <img class="project-card__image" src="/images/cards/5.webp" alt="Карточка о творческом продолжении историй с Добрыней" loading="lazy">
             </article>
           </div>
         </div>
@@ -152,7 +182,7 @@
         <div class="igroteka-carousel__viewport">
           <ul class="igroteka-carousel__track" id="igroteka-track">
             <li class="igroteka-slide">
-              <img class="igroteka-slide__image" src="/images/cards/igroteka/1.jpg" alt="Баннер Игротека Добрыни" loading="lazy">
+              <img class="igroteka-slide__image" src="/images/cards/igroteka/1.webp" alt="Баннер Игротека Добрыни" loading="lazy">
             </li>
 
             <li class="igroteka-slide">
@@ -220,7 +250,7 @@
     
     <section class="card card--author" id="author">
       <div class="author__photo">
-        <img class="author__image" src="/images/me.jpg" alt="Автор проекта" loading="lazy">
+        <img class="author__image" src="/images/me.webp" alt="Автор проекта" loading="lazy">
         <div class="author__photo-placeholder">Фото автора</div>
       </div>
       <div class="author__content">
@@ -262,6 +292,6 @@
     </div>
   </div>
 
-  <script src="js/core/site.js"></script>
+  <script defer src="shared/js/site.js"></script>
 </body>
 </html>

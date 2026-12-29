@@ -1,0 +1,272 @@
+/* =========================================================
+   СЕКЦИЯ PDF — ТРОПА ДОБРА
+========================================================= */
+
+.tropa-pdf-section {
+  width: 100%;
+}
+
+.tropa-pdf-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding: clamp(24px, 4vw, 38px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(circle at 88% 16%, rgba(255, 227, 107, 0.42), transparent 38%),
+    radial-gradient(circle at 10% 88%, rgba(54, 198, 255, 0.26), transparent 42%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(246, 253, 255, 0.9));
+  box-shadow: var(--shadow);
+}
+
+.tropa-pdf-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 6px;
+  background: linear-gradient(
+    90deg,
+    var(--blue),
+    var(--blue-2),
+    var(--green),
+    var(--sun),
+    var(--coral)
+  );
+}
+
+.tropa-pdf-card__content {
+  max-width: 680px;
+}
+
+.tropa-pdf-card__label {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--peach), #fff2d5);
+  color: #5f5867;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.tropa-pdf-card h2 {
+  margin: 0;
+  font-family: 'Comfortaa', 'Onest', sans-serif;
+  color: #2b6ab8;
+  font-size: clamp(28px, 3.2vw, 42px);
+  line-height: 1.15;
+}
+
+.tropa-pdf-card__content > p:last-child {
+  margin: 14px 0 0;
+  color: #365877;
+  font-size: clamp(17px, 2vw, 20px);
+}
+
+.tropa-pdf-card__actions {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+/* =========================================================
+   КНОПКИ
+========================================================= */
+
+.btn {
+  min-height: 52px;
+  padding: 13px 22px;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Onest', 'Segoe UI', sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.15;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:focus-visible {
+  outline: 4px solid rgba(47, 141, 246, 0.28);
+  outline-offset: 3px;
+}
+
+.btn--primary {
+  color: #ffffff;
+  background: linear-gradient(130deg, var(--blue), var(--blue-2), #58e4b5);
+  box-shadow: 0 10px 22px rgba(47, 141, 246, 0.35);
+}
+
+.btn--secondary {
+  color: #ffffff;
+  background: linear-gradient(130deg, #ff9f32, #ffbd59, #ffe36b);
+  box-shadow: 0 10px 22px rgba(255, 159, 50, 0.3);
+}
+
+.btn--ghost {
+  color: #205992;
+  border-color: rgba(47, 141, 246, 0.32);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(220, 247, 255, 0.9));
+  box-shadow: 0 8px 18px rgba(37, 91, 143, 0.12);
+}
+
+/* =========================================================
+   PDF-ПОПАП
+========================================================= */
+
+.pdf-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: grid;
+  place-items: center;
+  padding: 14px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.22s ease,
+    visibility 0.22s ease;
+}
+
+.pdf-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.pdf-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 35, 63, 0.56);
+  backdrop-filter: blur(3px);
+}
+
+.pdf-modal__dialog {
+  position: relative;
+  z-index: 1;
+  width: min(980px, 100%);
+  max-height: calc(100vh - 28px);
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid rgba(47, 141, 246, 0.35);
+  border-radius: 20px;
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.98), rgba(236, 250, 255, 0.96));
+  box-shadow: 0 24px 50px rgba(14, 38, 66, 0.32);
+  transform: translateY(12px) scale(0.98);
+  transition: transform 0.24s ease;
+}
+
+.pdf-modal.is-open .pdf-modal__dialog {
+  transform: translateY(0) scale(1);
+}
+
+.pdf-modal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pdf-modal__title {
+  margin: 0;
+  font-family: 'Comfortaa', 'Onest', sans-serif;
+  font-size: clamp(19px, 2vw, 24px);
+  color: #1f4f7e;
+}
+
+.pdf-modal__close {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid rgba(47, 141, 246, 0.34);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.84);
+  color: #1f4f7e;
+  font-size: 19px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.pdf-modal__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pdf-modal__frame {
+  width: 100%;
+  min-height: min(68vh, 760px);
+  border: 1px solid rgba(47, 141, 246, 0.28);
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.pdf-modal__note {
+  margin: 0;
+  color: #365a7d;
+  font-size: 14px;
+}
+
+/* =========================================================
+   АДАПТИВ
+========================================================= */
+
+@media (max-width: 760px) {
+  .tropa-pdf-card {
+    display: grid;
+  }
+
+  .tropa-pdf-card__actions {
+    justify-content: stretch;
+  }
+
+  .tropa-pdf-card__actions .btn {
+    width: 100%;
+  }
+
+  .pdf-modal {
+    padding: 0;
+  }
+
+  .pdf-modal__dialog {
+    width: 100%;
+    min-height: 100dvh;
+    max-height: 100dvh;
+    border: 0;
+    border-radius: 0;
+    padding: 10px;
+  }
+
+  .pdf-modal__actions .btn {
+    width: 100%;
+  }
+
+  .pdf-modal__frame {
+    min-height: calc(100dvh - 250px);
+    border-radius: 10px;
+  }
+}

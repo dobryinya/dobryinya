@@ -4,22 +4,26 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Кладовая стойбища — Уроки с Добрыней</title>
-  <meta name="description" content="Логическая мини-игра Кладовая стойбища для проекта Уроки с Добрыней.">
+  <meta name="description" content="Разложите припасы в кладовой по правилам хранения. Логическая задача из раздела о народах Восточной Сибири.">
+  <link rel="canonical" href="https://xn--90afejibyddpgiv5j.xn--p1ai/kladovka.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="/images/fav.png">
-  <link rel="stylesheet" href="css/biggame/games.css">
-  <link rel="stylesheet" href="css/core/launch.css">
+  <link rel="stylesheet" href="shared/css/games.css">
+  <link rel="stylesheet" href="sections/biggame/games/kladovka/style.css">
+  <link rel="stylesheet" href="shared/css/launch.css">
+  <link rel="stylesheet" href="shared/css/navigation.css">
+  <link rel="stylesheet" href="shared/css/play.css">
 </head>
 <body class="kladovka-page-body">
   <div class="page-bg"></div>
 
-  <script src="js/core/navigation.js"></script>
+  <script defer src="shared/js/navigation.js"></script>
 
   <main class="game-page kladovka-page">
     <section class="launch card game-card kladovka-start" id="kladovka-start">
-      <img class="kladovka-start__icon" src="/images/kladovka/box.png" alt="Иконка игры Кладовая стойбища" draggable="false">
+      <img class="kladovka-start__icon" src="/images/kladovka/box.webp" alt="Иконка игры Кладовая стойбища" draggable="false">
       <p class="game-label">Игра народов Восточной Сибири</p>
       <h1>Кладовая стойбища</h1>
       <p class="kladovka-start__text">
@@ -51,7 +55,7 @@
       <div class="kladovka-layout">
         <div class="kladovka-field-wrap">
           <div class="kladovka-field" id="kladovka-field" aria-label="Игровое поле Кладовая стойбища">
-            <img class="kladovka-bg" src="/images/kladovka/bg.png" alt="Пустая деревянная кладовая" draggable="false">
+            <img class="kladovka-bg" src="/images/kladovka/bg.webp" alt="Пустая деревянная кладовая" draggable="false">
             <div class="kladovka-grid" id="kladovka-grid" aria-label="Сетка кладовой"></div>
             <div class="kladovka-message" id="kladovka-message" hidden></div>
           </div>
@@ -133,7 +137,8 @@
   <footer class="footer">
     <p>© <span id="year"></span> Уроки с Добрыней</p>
   </footer>
-  <script src="js/core/game-ui.js"></script>
-  <script src="js/biggame/kladovka.js"></script>
+  <script defer src="shared/js/game-ui.js"></script>
+  <script defer src="sections/biggame/shared/audio.js"></script>
+  <script defer src="sections/biggame/games/kladovka/main.js"></script>
 </body>
 </html>

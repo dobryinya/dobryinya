@@ -4,18 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Умная переправа — Добрыня-эрудит</title>
+  <link rel="canonical" href="https://xn--90afejibyddpgiv5j.xn--p1ai/river-puzzle.html">
   <meta name="description" content="Логическая игра Умная переправа проекта Уроки с Добрыней.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="/images/fav.png">
-  <link rel="stylesheet" href="css/biggame/games.css">
-  <link rel="stylesheet" href="css/erudit/river-puzzle.css">
+  <link rel="stylesheet" href="shared/css/games.css">
+  <link rel="stylesheet" href="sections/erudit/games/river-puzzle/style.css">
+  <link rel="stylesheet" href="shared/css/navigation.css">
+  <link rel="stylesheet" href="shared/css/play.css">
 </head>
 <body>
   <div class="page-bg"></div>
 
-  <script src="js/core/navigation.js"></script>
+  <script defer src="shared/js/navigation.js"></script>
 
   <main class="game-page koza-page">
     <section class="card koza-intro" id="koza-intro">
@@ -51,25 +54,25 @@
 
         <div class="koza-scene__sky" aria-hidden="true">
           <div class="koza-scene__sky-track">
-            <img src="/images/erudit/koza/bgsky.png" alt="">
-            <img src="/images/erudit/koza/bgsky.png" alt="">
+            <img src="/images/erudit/koza/bgsky.webp" alt="">
+            <img src="/images/erudit/koza/bgsky.webp" alt="">
           </div>
         </div>
 
-        <img class="koza-scene__main" src="/images/erudit/koza/bgmain.png" alt="Горная долина с рекой">
+        <img class="koza-scene__main" src="/images/erudit/koza/bgmain.webp" alt="Горная долина с рекой">
 
         <button class="koza-character koza-character--wolf" type="button" data-item="wolf" aria-label="Выбрать волка">
-          <img src="/images/erudit/koza/wolf.png" alt="Волк">
+          <img src="/images/erudit/koza/wolf.webp" alt="Волк">
         </button>
         <button class="koza-character koza-character--goat" type="button" data-item="goat" aria-label="Выбрать козу">
-          <img src="/images/erudit/koza/koza.png" alt="Коза">
+          <img src="/images/erudit/koza/koza.webp" alt="Коза">
         </button>
         <button class="koza-character koza-character--cabbage" type="button" data-item="cabbage" aria-label="Выбрать капусту">
-          <img src="/images/erudit/koza/kapusta.png" alt="Капуста">
+          <img src="/images/erudit/koza/kapusta.webp" alt="Капуста">
         </button>
 
         <button class="koza-boat" id="koza-boat" type="button" aria-label="Лодка">
-          <img id="koza-boat-image" src="/images/erudit/koza/boat.png" alt="Добрыня в лодке">
+          <img id="koza-boat-image" src="/images/erudit/koza/boat.webp" alt="Добрыня в лодке">
         </button>
 
         <div class="koza-bank-label koza-bank-label--left">Левый берег</div>
@@ -96,6 +99,6 @@
     </section>
   </div>
 
-  <script src="js/erudit/koza.js"></script>
+  <script defer src="sections/erudit/games/river-puzzle/main.js"></script>
 </body>
 </html>

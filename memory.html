@@ -4,22 +4,26 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Кладовая ремёсел — Уроки с Добрыней</title>
-  <meta name="description" content="Мини-игра Кладовая ремёсел для проекта Уроки с Добрыней.">
+  <meta name="description" content="Запомните расположение карточек и найдите пары предметов народных ремёсел Центральной России. Задание на зрительную память.">
+  <link rel="canonical" href="https://xn--90afejibyddpgiv5j.xn--p1ai/memory.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="/images/fav.png">
-  <link rel="stylesheet" href="css/biggame/games.css">
-  <link rel="stylesheet" href="css/core/launch.css">
+  <link rel="stylesheet" href="shared/css/games.css">
+  <link rel="stylesheet" href="sections/biggame/games/memory/style.css">
+  <link rel="stylesheet" href="shared/css/launch.css">
+  <link rel="stylesheet" href="shared/css/navigation.css">
+  <link rel="stylesheet" href="shared/css/play.css">
 </head>
 <body class="memory-page-body">
   <div class="page-bg"></div>
 
-  <script src="js/core/navigation.js"></script>
+  <script defer src="shared/js/navigation.js"></script>
 
   <main class="game-page memory-page">
     <section class="launch card game-card memory-start" id="memory-start">
-      <img class="memory-start__icon" src="/images/memory/tail.png" alt="Карточка игры Кладовая ремёсел" draggable="false">
+      <img class="memory-start__icon" src="/images/memory/tail.webp" alt="Карточка игры Кладовая ремёсел" draggable="false">
       <p class="game-label">Игра народов Центральной России</p>
       <h1>Кладовая ремёсел</h1>
       <p class="memory-start__text">
@@ -58,7 +62,7 @@
         </div>
       </div>
 
-      <p class="memory-hint" id="memory-hint">Сначала карточки откроются на 2 секунды. Постарайся запомнить пары.</p>
+      <p class="memory-hint" id="memory-hint">Запомни пары, пока карточки открыты.</p>
 
       <div class="memory-actions">
         <button class="btn btn--ghost" id="memory-restart-btn" type="button">Начать заново</button>
@@ -140,7 +144,7 @@
   <footer class="footer">
     <p>© <span id="year"></span> Уроки с Добрыней</p>
   </footer>
-  <script src="js/core/game-ui.js"></script>
-  <script src="js/biggame/memory.js"></script>
+  <script defer src="shared/js/game-ui.js"></script>
+  <script defer src="sections/biggame/games/memory/main.js"></script>
 </body>
 </html>

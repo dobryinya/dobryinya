@@ -3,47 +3,82 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Большая карта народов — Уроки с Добрыней</title>
-  <meta name="description" content="Интерактивная карта народов России с видео, тезисами и переходами к играм проекта Уроки с Добрыней.">
+  <title>Народы России — интерактивная карта для школьников</title>
+  <meta name="description" content="Изучайте народы России по интерактивной карте. Выберите регион, посмотрите видео о традициях и выполните задание вместе с Добрыней.">
+  <link rel="canonical" href="https://xn--90afejibyddpgiv5j.xn--p1ai/biggame.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Уроки с Добрыней">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Народы России — интерактивная карта для школьников">
+  <meta property="og:description" content="Изучайте народы России по интерактивной карте. Выберите регион, посмотрите видео о традициях и выполните задание вместе с Добрыней.">
+  <meta property="og:url" content="https://xn--90afejibyddpgiv5j.xn--p1ai/biggame.html">
+  <meta property="og:image" content="https://xn--90afejibyddpgiv5j.xn--p1ai/images/fhero.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="/images/fav.png">
-  <link rel="stylesheet" href="css/core/site.css">
+  <link rel="stylesheet" href="shared/css/site.css">
+  <link rel="stylesheet" href="sections/biggame/catalog/style.css">
+  <link rel="stylesheet" href="shared/css/map-view.css">
+  <script defer src="shared/js/map-view.js"></script>
+  <link rel="stylesheet" href="shared/css/navigation.css">
 </head>
 <body class="biggame-body">
   <div class="page-bg"></div>
 
-  <script src="js/core/navigation.js"></script>
+  <script defer src="shared/js/navigation.js"></script>
+  <noscript>
+    <nav aria-label="Навигация без JavaScript">
+      <ul>
+        <li><a href="eagle.html">Полёт орла</a></li>
+        <li><a href="farfish.html">Большой улов</a></li>
+        <li><a href="kladovka.html">Кладовая стойбища</a></li>
+        <li><a href="kuresh.html">Куреш</a></li>
+        <li><a href="memory.html">Кладовая ремёсел</a></li>
+        <li><a href="northgame.html">Поймай оленя</a></li>
+        <li><a href="ruhie.html">Рюхи</a></li>
+        <li><a href="sabantuy.html">Сабантуй</a></li>
+        <li><a href="taiga.html">Таёжный путь</a></li>
+      </ul>
+    </nav>
+  </noscript>
 
   <main class="biggame-page" aria-label="Интерактивная карта народов России">
     <section class="biggame-map-card" aria-labelledby="biggame-title">
       <div class="biggame-map-head">
-        
         <h1 id="biggame-title">Большая игра с народами России</h1>
-        <p>Нажми на регион на карте</p>
-      </div>
-
-      <div class="biggame-map" id="biggame-map">
-        <div class="biggame-map__inner">
-          <img class="biggame-map__image" src="/images/gamez/bg.png" alt="Карта народов России" draggable="false">
-          <div class="biggame-map__markers" id="biggame-markers" aria-label="Регионы на карте"></div>
-          <button
-            class="biggame-start-button"
-            id="biggame-start-button"
-            type="button"
-            aria-label="Смотреть начало игры"
-          >
-            <span class="biggame-start-button__icon">▶</span>
-
-            <span class="biggame-start-button__text">
-              <strong>Начало игры</strong>
-              <small>Посмотреть вступительное видео</small>
-            </span>
-          </button>
-          
+        <p>Выбери регион на карте или в списке</p>
+        <div class="map-switch" role="group" aria-label="Вид каталога" hidden>
+          <button type="button" aria-pressed="true" data-view="map">Карта</button>
+          <button type="button" aria-pressed="false" data-view="list">Список</button>
         </div>
       </div>
+      <div class="map-list" hidden></div>
+
+      <div data-map class="biggame-map" id="biggame-map">
+        <p class="map-hint">Проведи по карте влево, чтобы увидеть другие регионы</p>
+        <div class="biggame-map__inner">
+          <img class="biggame-map__image"
+               src="/images/gamez/bg-1440.webp"
+               srcset="/images/gamez/bg-1440.webp 1440w, /images/gamez/bg-2880.webp 2880w, /images/gamez/bg.webp 5120w"
+               sizes="(max-width: 1023px) 1120px, (min-width: 1920px) 1920px, 100vw"
+               width="5120" height="2880" fetchpriority="high" alt="Карта народов России" draggable="false">
+          <div class="biggame-map__markers" id="biggame-markers" aria-label="Регионы на карте"></div>
+        </div>
+      </div>
+      <button
+        class="biggame-start-button"
+        id="biggame-start-button"
+        type="button"
+        aria-label="Смотреть начало игры"
+      >
+        <span class="biggame-start-button__icon">▶</span>
+
+        <span class="biggame-start-button__text">
+          <strong>Начало игры</strong>
+          <small>Посмотреть вступительное видео</small>
+        </span>
+      </button>
     </section>
   </main>
 
@@ -80,7 +115,7 @@
         </a>
         
         <div style="display: none;" class="biggame-popup__photo-wrap">
-          <img class="biggame-popup__photo" id="biggame-popup-photo" src="" alt="" draggable="false">
+          <img class="biggame-popup__photo" id="biggame-popup-photo" loading="lazy" alt="" draggable="false">
         </div>
       </div>
       
@@ -93,7 +128,7 @@
     </article>
   </div>
 
-  <script src="js/core/site.js"></script>
-  <script src="js/biggame/index.js"></script>
+  <script defer src="shared/js/site.js"></script>
+  <script defer src="sections/biggame/catalog/main.js"></script>
 </body>
 </html>

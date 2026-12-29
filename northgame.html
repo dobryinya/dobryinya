@@ -4,23 +4,26 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Поймай оленя — Уроки с Добрыней</title>
-  <meta name="description" content="Мини-игра Поймай оленя для проекта Уроки с Добрыней.">
+  <meta name="description" content="Поймайте как можно больше оленей за 30 секунд. Игра на внимание из раздела о народах Европейского Севера.">
+  <link rel="canonical" href="https://xn--90afejibyddpgiv5j.xn--p1ai/northgame.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="/images/fav.png">
-  <link rel="stylesheet" href="css/biggame/games.css">
-  <link rel="stylesheet" href="css/core/launch.css">
+  <link rel="stylesheet" href="shared/css/games.css">
+  <link rel="stylesheet" href="shared/css/launch.css">
+  <link rel="stylesheet" href="shared/css/navigation.css">
+  <link rel="stylesheet" href="shared/css/play.css">
 </head>
 <body>
   <div class="page-bg"></div>
 
-  <script src="js/core/navigation.js"></script>
+  <script defer src="shared/js/navigation.js"></script>
 
   <main class="game-page">
     <section class="launch card card--northgame game-start" id="game-start">
       
-      <img class="game-icon" src="/images/iconnorthgame.png" alt="Иконка игры Поймай оленя" loading="eager">
+      <img class="game-icon" src="/images/iconnorthgame.webp" alt="Иконка игры Поймай оленя" loading="eager">
       <p class="game-label">Игра народов Европейского Севера</p>
       <h1>Поймай оленя</h1>
       <p class="game-lead">За 30 секунд поймай как можно больше оленей. Нажимай по бегущим оленям, а после попадания на поле появится новый.</p>
@@ -118,7 +121,7 @@
   <footer class="footer">
     <p>© <span id="year"></span> Уроки с Добрыней</p>
   </footer>
-  <script src="js/core/game-ui.js"></script>
-  <script src="js/biggame/northgame.js"></script>
+  <script defer src="shared/js/game-ui.js"></script>
+  <script defer src="sections/biggame/games/northgame/main.js"></script>
 </body>
 </html>

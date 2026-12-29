@@ -1,0 +1,171 @@
+/* Размеры поля учитывают шапку, счётчики и нижние кнопки. */
+@media (min-width: 761px) and (min-height: 560px) {
+  main:has(> .is-active:is([class*="--game"], .balloons-game, .puppy-screen--select, .puppy-screen--path)) {
+    margin-block: 0;
+  }
+
+  main > .is-active:is([class*="--game"], .balloons-game, .puppy-screen--select, .puppy-screen--path) {
+    padding: 14px;
+    gap: 8px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  main .is-active [class*="-hud__item"] {
+    padding: 5px 10px;
+    min-height: 0;
+  }
+
+  main .is-active [class*="-hud__item"] strong {
+    margin: 0;
+    font-size: 17px;
+  }
+
+  main :is(.tower-field, .granny-field, .dishes-field, .puppy-select-field, .puppy-path-field) {
+    width: min(100%, (100dvh - 264px) * 16 / 9);
+    min-height: 0;
+    margin-inline: auto;
+  }
+
+  main :is(.puppy-select-field, .puppy-path-field) {
+    width: min(100%, (100dvh - 306px) * 16 / 9);
+  }
+
+  main .tower-moving-block {
+    width: clamp(140px, 26dvh, 230px);
+  }
+
+  main .tower-field {
+    width: min(100%, (100dvh - 212px) * 16 / 9);
+  }
+
+  main :is(.dishes-game-hint, .balloons-game-hint) {
+    margin: 0;
+    padding: 6px;
+    font-size: 16px;
+  }
+
+  main .balloons-field {
+    --tube-width: min(122px, (100dvh - 322px) / 5.64);
+    min-height: 0;
+    padding: 24px 12px 12px;
+    gap: 24px 8px;
+  }
+
+  main .is-active.bridge-screen--game {
+    grid-template-columns: minmax(0, 1.9fr) minmax(280px, 1fr);
+    align-items: center;
+  }
+
+  .bridge-screen .bridge-hud {
+    grid-column: 1 / -1;
+  }
+
+  .bridge-screen .bridge-question-panel {
+    padding: 14px;
+  }
+
+  .bridge-screen .bridge-choices {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .bridge-screen .bridge-question-panel h2 {
+    margin: 6px 0;
+    font-size: 22px;
+  }
+
+  .bridge-screen .bridge-choice {
+    min-height: 56px;
+    padding: 8px;
+    font-size: 16px;
+  }
+
+  main :is(.backpack-panel-head, .puppy-panel-head) {
+    margin-bottom: 0;
+    align-items: center;
+    flex-wrap: nowrap;
+  }
+
+  main :is(.backpack-panel-head, .puppy-panel-head) h2 {
+    margin: 0;
+    font-size: 23px;
+  }
+
+  main :is(.backpack-panel-head, .puppy-panel-head) p {
+    margin: 0;
+    font-size: 16px;
+  }
+
+  .puppy-panel-head .puppy-badge,
+  .backpack-panel-head .backpack-badge {
+    display: none;
+  }
+
+  main .puppy-counter {
+    padding-block: 4px;
+  }
+
+  main .backpack-screen--game.is-active {
+    display: grid;
+  }
+
+  main .backpack-field {
+    min-height: min(610px, 100dvh - 306px);
+  }
+
+  main .backpack-bag-zone {
+    top: 34%;
+    width: min(320px, 32dvh);
+  }
+
+  main .backpack-cards {
+    bottom: 10px;
+    left: 2%;
+    right: 2%;
+    gap: 8px;
+  }
+
+  main .backpack-deed-card {
+    min-height: 80px;
+    padding: 8px;
+    font-size: clamp(14px, 1.25vw, 18px);
+  }
+
+  main .backpack-actions--center {
+    margin-top: 0;
+  }
+
+  main :is(.wordsearch-board-wrap, .vase-puzzle-wrap) {
+    min-height: 0;
+    padding: 10px;
+  }
+
+  main .wordsearch-game-area,
+  main .vase-game-area {
+    grid-template-columns: minmax(0, 1fr) min(32%, 330px);
+    gap: 10px;
+  }
+
+  main .wordsearch-board {
+    --cell-size: min(62px, 5vw, (100dvh - 284px) / 10);
+    gap: 4px;
+  }
+
+  main .wordsearch-cell {
+    font-size: min(29px, var(--cell-size) * 0.6);
+  }
+
+  main .vase-puzzle {
+    --piece-size: min(165px, 16vw, (100dvh - 276px) / 3);
+  }
+
+  main .vase-tray {
+    --piece-size: min(88px, 7.5vw, 11dvh);
+    gap: 6px;
+  }
+
+  main .vase-tray-wrap {
+    padding: 10px;
+  }
+}

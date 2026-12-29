@@ -3,19 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Компоненты действий — Добрыня-эрудит</title>
+  <title>Компоненты сложения и вычитания — Добрыня-эрудит</title>
+  <link rel="canonical" href="https://xn--90afejibyddpgiv5j.xn--p1ai/components.html">
   <meta name="description" content="Тренажёр компонентов сложения и вычитания: слагаемое, сумма, уменьшаемое, вычитаемое, разность.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="/images/fav.png">
-  <link rel="stylesheet" href="css/erudit/erudit.css">
-  <link rel="stylesheet" href="css/erudit/components.css">
+  <link rel="stylesheet" href="shared/css/base.css">
+  <link rel="stylesheet" href="sections/erudit/shared/style.css">
+  <link rel="stylesheet" href="sections/erudit/shared/components.css">
+  <link rel="stylesheet" href="sections/erudit/shared/trainer-layout.css">
+  <link rel="stylesheet" href="shared/css/navigation.css">
 </head>
 <body class="erudit-body components-page">
   <div class="page-bg"></div>
 
-  <script src="js/core/navigation.js"></script>
+  <script defer src="shared/js/navigation.js"></script>
 
   <main class="trainer-page">
     <section class="trainer-shell" aria-live="polite">
@@ -29,7 +33,7 @@
           
         </header>
 
-        <div class="settings-grid">
+        <div class="settings-grid quick-settings">
           <section class="setting-card setting-card--wide">
             <div class="setting-card__head">
               <div><span class="setting-number">1</span><h2>Какое действие тренируем?</h2></div>
@@ -37,42 +41,47 @@
             <div class="component-action-picker" data-role="operation-picker"></div>
           </section>
 
-          <section class="setting-card setting-card--wide">
-            <div class="setting-card__head">
-              <div><span class="setting-number">2</span><h2>Что нужно находить?</h2></div>
-              <button class="text-button" type="button" data-action="select-all-components">Выбрать всё</button>
-            </div>
-            <div class="component-picker" data-role="component-picker"></div>
-          </section>
-
-          <section class="setting-card">
-            <div class="setting-card__head">
-              <div><span class="setting-number">3</span><h2>Числа до</h2></div>
-            </div>
-            <div class="choice-grid component-range-picker" data-role="range-picker"></div>
-          </section>
-
           <section class="setting-card setting-card--count">
             <div class="setting-card__head">
-              <div><span class="setting-number">4</span><h2>Количество примеров</h2></div>
+              <div><span class="setting-number">2</span><h2>Количество примеров</h2></div>
             </div>
             <div class="choice-grid choice-grid--count" data-role="count-picker"></div>
           </section>
-
-          <section class="setting-card setting-card--mode">
-            <div class="setting-card__head">
-              <div><span class="setting-number">5</span><h2>Формат ответа</h2></div>
-            </div>
-            <div class="mode-picker" data-role="mode-picker"></div>
-          </section>
-
-          <section class="setting-card">
-            <div class="setting-card__head">
-              <div><span class="setting-number">6</span><h2>Порядок</h2></div>
-            </div>
-            <div class="choice-grid choice-grid--order" data-role="order-picker"></div>
-          </section>
         </div>
+
+        <details class="advanced-settings">
+          <summary>Дополнительные настройки</summary>
+          <div class="settings-grid">
+            <section class="setting-card setting-card--wide">
+              <div class="setting-card__head">
+                <div><span class="setting-number">3</span><h2>Что нужно находить?</h2></div>
+                <button class="text-button" type="button" data-action="select-all-components">Выбрать всё</button>
+              </div>
+              <div class="component-picker" data-role="component-picker"></div>
+            </section>
+
+            <section class="setting-card">
+              <div class="setting-card__head">
+                <div><span class="setting-number">4</span><h2>Числа до</h2></div>
+              </div>
+              <div class="choice-grid component-range-picker" data-role="range-picker"></div>
+            </section>
+
+            <section class="setting-card setting-card--mode">
+              <div class="setting-card__head">
+                <div><span class="setting-number">5</span><h2>Формат ответа</h2></div>
+              </div>
+              <div class="mode-picker" data-role="mode-picker"></div>
+            </section>
+
+            <section class="setting-card">
+              <div class="setting-card__head">
+                <div><span class="setting-number">6</span><h2>Порядок</h2></div>
+              </div>
+              <div class="choice-grid choice-grid--order" data-role="order-picker"></div>
+            </section>
+          </div>
+        </details>
 
         <div class="settings-footer">
           <p class="selection-summary" data-role="selection-summary"></p>
@@ -130,7 +139,9 @@
 
   <footer class="footer"><p>© <span id="year"></span> Уроки с Добрыней</p></footer>
 
-  <script src="js/erudit/components.js"></script>
+  <script defer src="sections/erudit/shared/random.js"></script>
+  <script defer src="sections/erudit/shared/answers.js"></script>
+  <script defer src="sections/erudit/games/components/main.js"></script>
   <script>
     document.getElementById('year')?.replaceChildren(String(new Date().getFullYear()));
   </script>

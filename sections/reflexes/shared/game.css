@@ -1,0 +1,394 @@
+.page-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  width: min(1220px, 100%);
+  margin: 8px auto 16px;
+  padding: 6px 10px;
+  gap: 6px;
+  border-radius: 18px;
+  background: #ffffffed;
+  border: 1px solid #b6dafa;
+  box-shadow: 0 6px 16px #32668b14;
+  position: relative;
+  z-index: 4;
+}
+
+.page-bar a {
+  display: block;
+  line-height: 44px;
+  text-decoration: none;
+  color: #2263a2;
+  font-weight: 800;
+}
+
+.page-controls {
+  display: flex;
+  gap: 6px;
+}
+
+.page-bar button,
+.show-results,
+.class-display button {
+  min-height: 44px;
+  border: 1px solid #b6dafa;
+  border-radius: 13px;
+  padding: 8px 12px;
+  background: #f1faff;
+  color: #2263a2;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.page-bar button[aria-pressed='true'] {
+  background: #e2f8ed;
+  border-color: #8acfa6;
+}
+
+.show-results {
+  width: 100%;
+  margin-top: 12px;
+  color: white;
+  background: #1768b5;
+}
+
+.class-display {
+  padding: clamp(16px, 4vw, 56px);
+  width: min(1100px, 95vw);
+  max-height: 95dvh;
+  margin: auto;
+  border: none;
+  border-radius: 24px;
+  color: #18354f;
+  font-size: clamp(17px, 3.2vw, 44px);
+}
+
+.class-display::backdrop {
+  background: #0c2849bf;
+}
+
+.class-display h2 {
+  margin: 0 0 0.6em;
+  font-size: 1.15em;
+  color: #1c5994;
+}
+
+.class-display p {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0.3em 0;
+  margin: 0;
+  border-top: 1px solid #cce2f7;
+}
+
+.class-display strong {
+  text-align: right;
+  color: #1565b1;
+}
+
+.class-display button {
+  margin-top: 14px;
+  font-size: clamp(16px, 1.6vw, 22px);
+}
+
+.board-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.page-bar a {
+  margin-right: auto;
+}
+
+.page-bar .fullscreen-toggle {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  width: 48px;
+  background: #145fa9;
+  color: white;
+}
+
+body {
+  padding: 0;
+  margin: 0;
+}
+
+body > footer,
+main aside .panel-kicker,
+main aside .note,
+main aside .panel-heading p {
+  display: none;
+}
+
+main aside .panel-heading h2,
+main aside.panel h2 {
+  font-size: clamp(22px, 2vw, 36px);
+  line-height: 1.15;
+  margin: 0;
+}
+
+@media (min-width: 900px) and (min-height: 600px) {
+  body {
+    --edge: clamp(8px, 1.2vh, 22px);
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: var(--edge);
+    padding: var(--edge);
+    height: 100dvh;
+  }
+
+  body > .page-bar,
+  body > main {
+    width: min(100%, 185vh);
+    max-width: none;
+    min-height: 0;
+    padding: 0;
+    margin: 0 auto;
+  }
+
+  body > .page-bar {
+    padding: 4px 6px 4px 16px;
+    font-size: clamp(16px, 1.8vh, 26px);
+  }
+
+  body main > section[aria-label] {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(410px, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: var(--edge);
+    height: 100%;
+    min-height: 0;
+    align-items: stretch;
+    margin: 0;
+  }
+
+  body main > section[aria-label] > :first-child,
+  body main > section[aria-label] > aside {
+    min-height: 0;
+    max-height: none;
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    align-self: stretch;
+  }
+
+  body main > section[aria-label] > aside {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(6px, 1vh, 16px);
+    justify-content: center;
+    justify-content: safe center;
+    padding: clamp(10px, 1.8vh, 30px);
+    overflow: auto;
+  }
+
+  body main section[aria-label] > aside > * {
+    margin-block: 0;
+    flex-shrink: 0;
+  }
+
+  main aside :is(.achievement-list, .stage-options, .choices, .mood-choices) {
+    gap: 0.9vh;
+  }
+
+  main aside :is(.achievement-card, .stage-option, .mood-card) {
+    grid-template-columns: 7vh minmax(0, 1fr) 28px;
+    gap: 12px;
+    min-height: clamp(60px, 10vh, 150px);
+    padding: 0.7vh 12px;
+  }
+
+  main aside :is(.achievement-art, .stage-option__art, .mood-art) {
+    width: 7vh;
+    height: 7vh;
+  }
+
+  main aside :is(.achievement-art, .stage-option__art, .mood-art) img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  main aside :is(.achievement-copy, .stage-option__copy, .mood-copy) strong {
+    font-size: clamp(17px, 2.4vh, 32px);
+  }
+
+  main aside :is(.achievement-copy, .stage-option__copy, .mood-copy) small {
+    font-size: clamp(14px, 1.8vh, 24px);
+    line-height: 1.15;
+  }
+
+  main aside :is(.choices button, .stats, .class-progress, .class-results, .slider-card, .feedback, .reflection-question) {
+    padding: 1vh 12px;
+  }
+
+  main aside :is(.encouragement, .selected-summary, .distribution, .scale-markers) {
+    display: none;
+  }
+
+  main aside .reflection-prompt,
+  main aside .class-counts {
+    display: none;
+  }
+
+  main aside .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    padding: 0;
+  }
+
+  main aside .stats div {
+    align-items: center;
+    padding: 7px;
+    gap: 4px;
+  }
+
+  main aside .stage-option,
+  main aside .achievement-card {
+    min-height: 9vh;
+  }
+
+  main aside .panel-intro {
+    font-size: 16px;
+    line-height: 1.25;
+  }
+
+  main .mountain-stage {
+    aspect-ratio: auto;
+  }
+
+  main .class-size-setting {
+    margin-bottom: 6px;
+  }
+
+  main .panel-heading h2 {
+    text-wrap: balance;
+  }
+
+  main aside .show-results,
+  main aside .actions button {
+    min-height: 46px;
+  }
+
+  .page-bar button,
+  main aside :is(.show-results, .actions button, .reset-button, .again-button, .primary-button, .secondary-button) {
+    min-height: clamp(46px, 5.6vh, 80px);
+    font-size: clamp(16px, 1.9vh, 30px);
+  }
+
+  main .choices strong,
+  main .slider-value-row label {
+    font-size: clamp(18px, 2.3vh, 34px);
+  }
+
+  main .choices small,
+  main .stats div,
+  main .feedback {
+    font-size: clamp(15px, 1.85vh, 26px);
+  }
+
+  body > .toast {
+    left: 27%;
+    width: min(46vw, 540px);
+  }
+
+  main .chest-scene {
+    min-height: 0;
+  }
+
+  main .chest-wrap {
+    width: min(88%, 53vh);
+  }
+
+  main .tree-art {
+    width: min(74%, 65vh);
+  }
+
+  main .battery-illustration {
+    width: min(86%, 72vh);
+    height: 26vh;
+  }
+
+  main .stage:has(.chest-scene) {
+    padding: 1.6vh 2vh;
+  }
+}
+
+@media (max-width: 899px) {
+  .page-bar {
+    width: calc(100% - 12px);
+    padding: 4px 6px;
+    margin: 5px auto 10px;
+    font-size: 14px;
+  }
+
+  .page-bar a span {
+    display: none;
+  }
+
+  .page-bar button {
+    padding: 5px;
+  }
+
+  body main > section[aria-label] {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+  }
+}
+
+@media (min-width: 900px) and (min-height: 600px) and (max-height: 700px) {
+  main .stats,
+  main .panel-intro,
+  main .progress-note,
+  main .selection-advice p,
+  main .stage-option__copy small,
+  main .achievement-copy small,
+  main .question-caption {
+    display: none;
+  }
+
+  main .class-progress,
+  main .reflection-question {
+    margin: 0;
+  }
+
+  main .achievement-list .achievement-card {
+    min-height: 60px;
+  }
+
+  main .panel .actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  main .panel .actions button {
+    padding: 6px;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-bar {
+    gap: 4px;
+  }
+
+  .page-bar a {
+    font-size: 0;
+  }
+
+  .page-bar a::before {
+    content: '← Назад';
+    font-size: 14px;
+  }
+
+  .page-controls {
+    gap: 4px;
+  }
+}

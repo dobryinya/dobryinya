@@ -4,22 +4,26 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Таёжный путь — Уроки с Добрыней</title>
-  <meta name="description" content="Логическая мини-игра Таёжный путь для проекта Уроки с Добрыней.">
+  <meta name="description" content="Поворачивайте мостки, чтобы проложить безопасный путь от избушки до лабаза. Головоломка из раздела о народах Западной Сибири.">
+  <link rel="canonical" href="https://xn--90afejibyddpgiv5j.xn--p1ai/taiga.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="/images/fav.png">
-  <link rel="stylesheet" href="css/biggame/games.css">
-  <link rel="stylesheet" href="css/core/launch.css">
+  <link rel="stylesheet" href="shared/css/games.css">
+  <link rel="stylesheet" href="sections/biggame/games/taiga/style.css">
+  <link rel="stylesheet" href="shared/css/launch.css">
+  <link rel="stylesheet" href="shared/css/navigation.css">
+  <link rel="stylesheet" href="shared/css/play.css">
 </head>
 <body class="taiga-page-body">
   <div class="page-bg"></div>
 
-  <script src="js/core/navigation.js"></script>
+  <script defer src="shared/js/navigation.js"></script>
 
   <main class="game-page taiga-page">
     <section class="launch card game-card taiga-start" id="taiga-start">
-      <img class="taiga-start__icon" src="/images/taiga/start.png" alt="Игра Таёжный путь" draggable="false">
+      <img class="taiga-start__icon" src="/images/taiga/start.webp" alt="Игра Таёжный путь" draggable="false">
       <p class="game-label">Игра народов Западной Сибири</p>
       <h1>Таёжный путь</h1>
       <p class="taiga-start__text">Поворачивай деревянные мостки и собери безопасную тропу через болотистую тайгу от избушки до лабаза.</p>
@@ -47,7 +51,7 @@
       <div class="taiga-field-wrap">
         <div class="taiga-field" id="taiga-field" aria-label="Игровое поле Таёжный путь">
           <div class="taiga-grid" id="taiga-grid"></div>
-          <img class="taiga-walker" id="taiga-walker" src="/images/taiga/win.png" alt="Охотник идёт по мосту" draggable="false" hidden>
+          <img class="taiga-walker" id="taiga-walker" src="/images/taiga/win.webp" alt="Охотник идёт по мосту" draggable="false" hidden>
           <div class="taiga-message" id="taiga-message" hidden>Путь найден!</div>
         </div>
       </div>
@@ -104,7 +108,8 @@
   <footer class="footer">
     <p>© <span id="year"></span> Уроки с Добрыней</p>
   </footer>
-  <script src="js/core/game-ui.js"></script>
-  <script src="js/biggame/taiga.js"></script>
+  <script defer src="shared/js/game-ui.js"></script>
+  <script defer src="sections/biggame/shared/audio.js"></script>
+  <script defer src="sections/biggame/games/taiga/main.js"></script>
 </body>
 </html>

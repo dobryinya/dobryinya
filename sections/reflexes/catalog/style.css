@@ -1,0 +1,188 @@
+.workshop {
+  width: min(1100px, calc(100% - 32px));
+  margin: 20px auto 36px;
+  color: #173d64;
+}
+.workshop header {
+  margin: 0 0 24px;
+}
+.workshop h1,
+.workshop h2 {
+  font-family: Comfortaa, Onest, sans-serif;
+  line-height: 1.18;
+}
+.workshop h1 {
+  font-size: clamp(26px, 4vw, 40px);
+  margin: 0 0 8px;
+}
+.workshop p {
+  line-height: 1.45;
+  color: #385471;
+  margin: 0;
+}
+.workshop header p {
+  font-size: 18px;
+}
+.workshop-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 20px;
+}
+.workshop-item {
+  --wash: #dcf5da;
+  --ink: #216842;
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  background: white;
+  border-radius: 24px;
+  color: inherit;
+  text-decoration: none;
+  box-shadow:
+    0 4px 0 #25487314,
+    0 8px 18px #204a7612;
+  transition: box-shadow 0.18s;
+}
+.workshop-item:is(:hover, :focus-visible) {
+  box-shadow: 0 0 0 3px var(--ink);
+}
+.workshop-item[data-theme='treasure'] {
+  --wash: #ffebc5;
+  --ink: #8d490f;
+}
+.workshop-item[data-theme='sky'] {
+  --wash: #d6f1ff;
+  --ink: #155e9b;
+}
+.workshop-item[data-theme='mountain'] {
+  --wash: #e4e6ff;
+  --ink: #584898;
+}
+.workshop-item[data-theme='energy'] {
+  --wash: #ffeadf;
+  --ink: #9c4122;
+}
+.workshop-art {
+  display: grid;
+  place-items: center;
+  height: 144px;
+  background: linear-gradient(150deg, var(--wash), #fffaf5);
+  overflow: hidden;
+  border-radius: 16px;
+}
+.workshop-art img {
+  width: 100%;
+  height: 144px;
+  object-fit: contain;
+}
+.workshop-item[data-theme='mountain'] img {
+  object-fit: cover;
+}
+.workshop-copy {
+  padding: 14px 10px 8px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.workshop-topic {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+}
+.workshop-item h2 {
+  margin: 8px 0;
+  font-size: 22px;
+}
+.workshop-action {
+  margin-top: auto;
+  padding-top: 16px;
+  color: var(--ink);
+  font-weight: 700;
+}
+.charge-icon {
+  width: 52%;
+  max-width: 100px;
+  aspect-ratio: 1.9;
+  transform: rotate(-12deg);
+  border: 5px solid #33716b;
+  border-radius: 12px;
+  position: relative;
+  padding: 5px;
+  background:
+    linear-gradient(90deg, #4ac494 74%, white 74%) content-box,
+    white;
+}
+.charge-icon::after {
+  content: '';
+  position: absolute;
+  right: -12px;
+  top: 26%;
+  height: 48%;
+  width: 7px;
+  background: #33716b;
+  border-radius: 0 5px 5px 0;
+}
+@media (min-width: 901px) {
+  .workshop-item:nth-child(n + 4) {
+    grid-column: span 3;
+    flex-direction: row;
+  }
+  .workshop-item:nth-child(n + 4) .workshop-art {
+    height: auto;
+    width: 34%;
+    margin-right: 8px;
+    position: relative;
+  }
+  .workshop-item:nth-child(n + 4) img {
+    position: absolute;
+    height: 100%;
+  }
+}
+@media (max-width: 900px) {
+  .workshop-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .workshop-item {
+    grid-column: auto;
+  }
+}
+@media (max-width: 660px) {
+  .workshop {
+    width: calc(100% - 20px);
+    margin-top: 10px;
+  }
+  .workshop-grid {
+    grid-template-columns: 1fr;
+  }
+  .workshop-item {
+    flex-direction: row;
+    align-items: center;
+    padding: 10px;
+  }
+  .workshop-art {
+    width: 27%;
+    height: 108px;
+  }
+  .workshop-art img {
+    height: 108px;
+  }
+  .workshop-copy {
+    padding: 4px 2px 4px 12px;
+  }
+  .workshop h2 {
+    font-size: 18px;
+  }
+  .workshop p {
+    font-size: 15px;
+  }
+  .workshop-action {
+    padding-top: 8px;
+  }
+  .charge-icon {
+    width: 70%;
+    border-width: 3px;
+    padding: 3px;
+  }
+}

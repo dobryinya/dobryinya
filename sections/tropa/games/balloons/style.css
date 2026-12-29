@@ -1,0 +1,383 @@
+/* ===== Тропа Добра: игра «Распредели шарики малышам» ===== */
+
+.balloons-page {
+  overflow-x: hidden;
+}
+
+.balloons-page-wrap {
+  width: min(1180px, calc(100% - 150px));
+  margin: 14px auto 42px;
+  display: grid;
+}
+
+.balloons-screen {
+  display: none;
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius, 28px);
+  border: 1px solid var(--line, rgba(62, 132, 200, 0.33));
+  background:
+    radial-gradient(circle at 16% 18%, rgba(54, 198, 255, 0.18), transparent 36%),
+    radial-gradient(circle at 82% 20%, rgba(255, 227, 107, 0.28), transparent 38%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(246, 253, 255, 0.9));
+  box-shadow: var(--shadow, 0 18px 45px rgba(37, 91, 143, 0.2));
+  padding: clamp(22px, 4vw, 38px);
+}
+
+.balloons-screen::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 7px;
+  background: linear-gradient(90deg, #2f8df6, #36c6ff, #7ed957, #ffe36b, #ff8da0);
+}
+
+.balloons-screen.is-active {
+  display: grid;
+}
+
+.balloons-start,
+.balloons-result {
+  min-height: calc(100vh - 170px);
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+  gap: 16px;
+}
+
+.balloons-start__icon,
+.balloons-result__image {
+  width: clamp(130px, 18vw, 220px);
+  max-height: 220px;
+  object-fit: contain;
+  filter: drop-shadow(0 14px 22px rgba(24, 53, 79, 0.16));
+}
+
+.balloons-badge {
+  margin: 0;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ffd7b7, #fff2d5);
+  color: #344f70;
+  font-weight: 800;
+  font-size: clamp(16px, 1.8vw, 22px);
+}
+
+.balloons-screen h1,
+.balloons-screen h2 {
+  margin: 0;
+  max-width: 900px;
+  font-family: 'Comfortaa', 'Onest', sans-serif;
+  font-size: clamp(38px, 5.4vw, 76px);
+  line-height: 1.08;
+  color: #2b6ab8;
+}
+
+.balloons-lead,
+.balloons-screen p {
+  max-width: 860px;
+  margin: 0;
+  color: #365877;
+  font-size: clamp(18px, 2.1vw, 24px);
+}
+
+.balloons-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.balloons-btn {
+  min-height: 52px;
+  border: 0;
+  border-radius: 16px;
+  padding: 13px 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Onest', 'Segoe UI', sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
+}
+
+.balloons-btn:hover {
+  transform: translateY(-2px);
+}
+
+.balloons-btn--primary {
+  background: linear-gradient(130deg, #2f8df6, #36c6ff, #58e4b5);
+  color: #fff;
+  box-shadow: 0 10px 22px rgba(47, 141, 246, 0.35);
+}
+
+.balloons-btn--ghost {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(220, 247, 255, 0.9));
+  color: #205992;
+  border: 1px solid rgba(47, 141, 246, 0.32);
+  box-shadow: 0 8px 18px rgba(37, 91, 143, 0.12);
+}
+
+.balloons-game {
+  gap: 18px;
+}
+
+.balloons-hud {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.balloons-hud__item {
+  min-width: 170px;
+  border: 1px solid rgba(47, 141, 246, 0.24);
+  border-radius: 20px;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.76);
+  box-shadow: 0 10px 22px rgba(37, 91, 143, 0.1);
+}
+
+.balloons-hud__item--wide {
+  flex: 1;
+}
+
+.balloons-hud__item span {
+  display: block;
+  color: #4f6f8e;
+  font-weight: 800;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.balloons-hud__item strong {
+  display: block;
+  margin-top: 3px;
+  font-family: 'Comfortaa', 'Onest', sans-serif;
+  color: #1f5b96;
+  font-size: clamp(20px, 2.4vw, 28px);
+}
+
+.balloons-game-hint {
+  justify-self: center;
+  max-width: 760px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(47, 141, 246, 0.18);
+  color: #365877;
+  font-weight: 700;
+  text-align: center;
+}
+
+.balloons-field {
+  --tube-width: clamp(116px, 10vw, 150px);
+  --tube-height: calc(var(--tube-width) * 2.82);
+  --ball-size: calc(var(--tube-width) * 0.5);
+  --ball-left: 50%;
+  --ball-bottom: calc(var(--tube-width) * 0.2);
+  --ball-step: calc(var(--ball-size) * 0.98);
+
+  min-height: 620px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(110px, 1fr));
+  gap: clamp(18px, 4vw, 44px);
+  align-items: end;
+  justify-items: center;
+  padding: clamp(24px, 4vw, 48px);
+  border-radius: 28px;
+  border: 1px solid rgba(47, 141, 246, 0.22);
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 227, 107, 0.22), transparent 34%),
+    radial-gradient(circle at 78% 24%, rgba(54, 198, 255, 0.2), transparent 36%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(238, 250, 255, 0.68));
+}
+
+.balloons-tube {
+  position: relative;
+  width: var(--tube-width);
+  height: var(--tube-height);
+  border: 0;
+  background: transparent;
+  padding: 0;
+  overflow: visible;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  transition:
+    transform 0.2s ease,
+    filter 0.2s ease;
+}
+
+.balloons-tube::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--tube-width) * 0.24);
+  width: calc(var(--tube-width) * 0.72);
+  height: calc(var(--tube-height) * 0.7);
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  z-index: 1;
+}
+
+.balloons-tube:hover {
+  transform: translateY(-5px);
+}
+
+.balloons-tube.is-selected {
+  filter: drop-shadow(0 0 18px rgba(255, 184, 77, 0.95));
+}
+
+.balloons-tube.is-complete {
+  filter: drop-shadow(0 0 14px rgba(126, 217, 87, 0.52));
+}
+
+.balloons-tube__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.balloons-tube__balls {
+  position: absolute;
+
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.balloons-ball {
+  position: absolute;
+  left: var(--ball-left);
+  bottom: calc(var(--ball-bottom) + (var(--slot) * var(--ball-step)));
+  width: var(--ball-size);
+  height: var(--ball-size);
+  transform: translateX(-50%);
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 8px rgba(24, 53, 79, 0.14));
+  animation: balloons-ball-pop 0.18s ease both;
+}
+
+.balloons-lesson {
+  padding: 16px 20px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(210, 255, 232, 0.8), rgba(255, 246, 215, 0.86));
+  border: 1px solid rgba(126, 217, 87, 0.28);
+}
+
+.balloons-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: none;
+  place-items: center;
+  padding: 20px;
+}
+
+.balloons-modal.is-open {
+  display: grid;
+}
+
+.balloons-modal__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(24, 53, 79, 0.38);
+  backdrop-filter: blur(4px);
+}
+
+.balloons-modal__card {
+  position: relative;
+  z-index: 2;
+  width: min(540px, 100%);
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 82% 14%, rgba(255, 227, 107, 0.26), transparent 34%),
+    linear-gradient(145deg, #fff, #f1fbff);
+  box-shadow: 0 20px 50px rgba(24, 53, 79, 0.28);
+  padding: 30px;
+}
+
+.balloons-modal__card h2 {
+  margin: 0 0 14px;
+  font-family: 'Comfortaa', 'Onest', sans-serif;
+  color: #2b6ab8;
+  font-size: 32px;
+}
+
+.balloons-modal__card p {
+  margin: 0 0 12px;
+  color: #365877;
+  font-size: 18px;
+}
+
+.balloons-modal__close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff2d5;
+  color: #1f5b96;
+  font-size: 30px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+@keyframes balloons-ball-pop {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.82) translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(-50%) scale(1) translateY(0);
+  }
+}
+
+@media (max-width: 760px) {
+  .balloons-page-wrap {
+    width: calc(100% - 16px);
+  }
+
+  .balloons-screen {
+    border-radius: 22px;
+    padding: 20px;
+  }
+
+  .balloons-field {
+    --tube-width: min(19vw, 90px);
+    min-height: auto;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px 4px;
+    padding: 12px 4px;
+  }
+
+  .balloons-hud__item,
+  .balloons-hud .balloons-btn {
+    width: 100%;
+  }
+
+  .balloons-btn {
+    width: 100%;
+  }
+}

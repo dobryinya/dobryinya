@@ -1,0 +1,673 @@
+/* ===== Тропа Добра: игра «Башня дружбы» ===== */
+
+.tower-page {
+  overflow-x: hidden;
+}
+
+.tower-layout {
+  width: min(1180px, calc(100% - 32px));
+  margin: 14px auto 42px;
+  display: grid;
+}
+
+/* Экраны */
+
+.tower-screen {
+  display: none;
+  position: relative;
+  overflow: hidden;
+
+  padding: clamp(22px, 4vw, 38px);
+
+  border: 1px solid var(--line, rgba(62, 132, 200, 0.33));
+  border-radius: var(--radius, 28px);
+
+  background:
+    radial-gradient(circle at 15% 18%, rgba(54, 198, 255, 0.17), transparent 36%),
+    radial-gradient(circle at 84% 20%, rgba(255, 227, 107, 0.28), transparent 38%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(246, 253, 255, 0.91));
+
+  box-shadow: var(--shadow, 0 18px 45px rgba(37, 91, 143, 0.2));
+}
+
+.tower-screen::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 7px;
+
+  background: linear-gradient(90deg, #2f8df6, #36c6ff, #7ed957, #ffe36b, #ff8da0);
+}
+
+.tower-screen.is-active {
+  display: grid;
+}
+
+.tower-screen--start,
+.tower-screen--result {
+  min-height: calc(100vh - 170px);
+
+  align-content: center;
+  justify-items: center;
+
+  gap: 16px;
+  text-align: center;
+}
+
+/* Старт и результат */
+
+.tower-start-icon,
+.tower-result-image {
+  width: clamp(140px, 20vw, 245px);
+  max-height: 245px;
+
+  object-fit: contain;
+
+  filter: drop-shadow(0 15px 24px rgba(24, 53, 79, 0.17));
+}
+
+.tower-badge {
+  margin: 0;
+  padding: 9px 18px;
+
+  border-radius: 999px;
+
+  background: linear-gradient(90deg, #ffd7b7, #fff2d5);
+
+  color: #344f70;
+
+  font-size: clamp(16px, 1.8vw, 22px);
+  font-weight: 800;
+}
+
+.tower-screen h1,
+.tower-screen h2 {
+  max-width: 920px;
+  margin: 0;
+
+  color: #2b6ab8;
+
+  font-family: 'Comfortaa', 'Onest', sans-serif;
+  font-size: clamp(38px, 5.2vw, 74px);
+  line-height: 1.08;
+}
+
+.tower-screen p {
+  max-width: 870px;
+  margin: 0;
+
+  color: #365877;
+
+  font-size: clamp(18px, 2.1vw, 24px);
+}
+
+/* Кнопки */
+
+.tower-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.tower-btn,
+.tower-choice {
+  min-height: 52px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 13px 22px;
+
+  border: 0;
+  border-radius: 16px;
+
+  font-family: 'Onest', 'Segoe UI', sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1;
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    filter 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.tower-btn:hover,
+.tower-choice:hover {
+  transform: translateY(-2px);
+}
+
+.tower-btn--primary {
+  color: #ffffff;
+
+  background: linear-gradient(130deg, #2f8df6, #36c6ff, #58e4b5);
+
+  box-shadow: 0 10px 22px rgba(47, 141, 246, 0.35);
+}
+
+.tower-btn--ghost {
+  color: #205992;
+
+  border: 1px solid rgba(47, 141, 246, 0.32);
+
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(220, 247, 255, 0.9));
+
+  box-shadow: 0 8px 18px rgba(37, 91, 143, 0.12);
+}
+
+/* HUD */
+
+.tower-screen--game {
+  gap: 18px;
+}
+
+.tower-hud {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap: 12px;
+}
+
+.tower-hud__item {
+  min-width: 155px;
+
+  padding: 11px 15px;
+
+  border: 1px solid rgba(47, 141, 246, 0.24);
+
+  border-radius: 19px;
+
+  background: rgba(255, 255, 255, 0.8);
+
+  box-shadow: 0 10px 22px rgba(37, 91, 143, 0.1);
+}
+
+.tower-hud__item--hint {
+  flex: 1 1 330px;
+}
+
+.tower-hud__item span {
+  display: block;
+
+  color: #4f6f8e;
+
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.tower-hud__item strong {
+  display: block;
+
+  margin-top: 3px;
+
+  color: #1f5b96;
+
+  font-family: 'Comfortaa', 'Onest', sans-serif;
+  font-size: clamp(17px, 1.8vw, 24px);
+}
+
+/* Игровое поле */
+
+.tower-field {
+  position: relative;
+  overflow: hidden;
+
+  width: 100%;
+  min-height: 560px;
+  aspect-ratio: 16 / 9;
+
+  border: 1px solid rgba(47, 141, 246, 0.24);
+
+  border-radius: 28px;
+
+  background: #f4fbff;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    0 16px 34px rgba(24, 53, 79, 0.14);
+
+  user-select: none;
+  touch-action: manipulation;
+}
+
+/* Фон с параллаксом камеры */
+
+.tower-bg {
+  position: absolute;
+  inset: -12% 0;
+
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.1)),
+    url('/images/tropa/tower/bg.webp') center center / cover no-repeat;
+
+  transform: translateY(var(--camera-bg-y, 0px)) scale(1.04);
+
+  transform-origin: center center;
+
+  transition: transform 0.45s cubic-bezier(0.22, 0.8, 0.3, 1);
+
+  will-change: transform;
+}
+
+/* Область, в которой строится башня */
+
+.tower-stage {
+  position: absolute;
+  inset: 0 0 90px;
+
+  overflow: hidden;
+}
+
+/* Вся поставленная башня */
+.tower-stack {
+  position: absolute;
+
+  left: 50%;
+  bottom: 4%;
+
+  width: 100%;
+  height: 88%;
+
+  transform: translateX(calc(-50% + var(--tower-sway-x, 0px))) translateY(var(--camera-y, 0px));
+
+  transform-origin: 50% 100%;
+
+  will-change: transform;
+
+  pointer-events: none;
+}
+
+/* Основание башни */
+
+.tower-base {
+  position: absolute;
+
+  left: 50%;
+  bottom: 0;
+
+  width: clamp(170px, 22vw, 270px);
+  height: 22px;
+
+  transform: translateX(-50%);
+
+  border-radius: 999px 999px 12px 12px;
+
+  background: linear-gradient(180deg, #d99b52, #9c622c);
+
+  box-shadow: 0 9px 18px rgba(69, 44, 20, 0.25);
+}
+
+/* Общие стили блоков */
+
+.tower-placed-block,
+.tower-moving-block {
+  position: absolute;
+
+  width: clamp(150px, 19vw, 230px);
+  aspect-ratio: 3.2 / 1;
+
+  padding: 0;
+
+  border: 0;
+
+  background: transparent;
+}
+
+/* Движущийся блок */
+
+.tower-moving-block {
+  top: 5%;
+  left: 0;
+
+  z-index: 30;
+
+  cursor: pointer;
+
+  filter: drop-shadow(0 12px 14px rgba(24, 53, 79, 0.22));
+}
+
+.tower-moving-block[hidden] {
+  display: none !important;
+}
+
+/* Поставленные блоки */
+
+.tower-placed-block {
+  z-index: 15;
+
+  transform: translateX(-50%);
+
+  filter: drop-shadow(0 8px 10px rgba(24, 53, 79, 0.16));
+}
+
+.tower-placed-block img,
+.tower-moving-block img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  pointer-events: none;
+}
+
+/* Слова поверх блоков */
+
+.tower-placed-block span,
+.tower-moving-block span {
+  position: absolute;
+  inset: 0;
+
+  display: grid;
+  place-items: center;
+
+  padding: 0 6%;
+
+  color: #214665;
+
+  font-family: 'Comfortaa', 'Onest', sans-serif;
+  font-size: clamp(11px, 1.4vw, 18px);
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
+
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+
+  pointer-events: none;
+}
+
+.tower-placed-block.is-bad span,
+.tower-moving-block.is-bad span {
+  color: #7a2f38;
+}
+
+/* Блок во время морального выбора */
+
+.tower-moving-block.is-deciding {
+  left: 50% !important;
+  top: 7%;
+
+  transform: translateX(-50%);
+
+  animation: tower-preview 1.2s ease-in-out infinite;
+}
+
+/* Сообщения */
+
+.tower-feedback {
+  position: absolute;
+
+  left: 50%;
+  top: 23%;
+
+  z-index: 50;
+
+  min-width: 220px;
+  max-width: min(520px, 84%);
+
+  padding: 10px 16px;
+
+  border-radius: 999px;
+
+  color: #214665;
+  background: rgba(255, 255, 255, 0.91);
+
+  box-shadow: 0 10px 24px rgba(24, 53, 79, 0.16);
+
+  text-align: center;
+  font-weight: 800;
+
+  opacity: 0;
+
+  transform: translate(-50%, -50%);
+
+  pointer-events: none;
+
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.tower-feedback.is-visible {
+  opacity: 1;
+
+  transform: translate(-50%, -50%) scale(1.03);
+}
+
+/* Кнопки выбора */
+
+.tower-controls {
+  position: absolute;
+
+  left: 50%;
+  bottom: 18px;
+
+  z-index: 60;
+
+  display: flex;
+  gap: 14px;
+
+  transform: translateX(-50%);
+}
+
+.tower-choice {
+  min-width: 150px;
+
+  color: #ffffff;
+}
+
+.tower-choice--place {
+  background: linear-gradient(130deg, #4ebf69, #7ed957);
+
+  box-shadow: 0 10px 22px rgba(78, 191, 105, 0.32);
+}
+
+.tower-choice--remove {
+  background: linear-gradient(130deg, #ff9474, #ff657d);
+
+  box-shadow: 0 10px 22px rgba(255, 101, 125, 0.3);
+}
+
+.tower-controls.is-drop-mode .tower-choice {
+  display: none;
+}
+
+/* Финальная плашка */
+
+.tower-lesson {
+  padding: 16px 20px;
+
+  border: 1px solid rgba(126, 217, 87, 0.28);
+
+  border-radius: 18px;
+
+  background: linear-gradient(135deg, rgba(210, 255, 232, 0.8), rgba(255, 246, 215, 0.86));
+}
+
+/* Окно помощи */
+
+.tower-modal {
+  position: fixed;
+  inset: 0;
+
+  z-index: 2000;
+
+  display: none;
+  place-items: center;
+
+  padding: 20px;
+}
+
+.tower-modal.is-open {
+  display: grid;
+}
+
+.tower-modal__overlay {
+  position: absolute;
+  inset: 0;
+
+  background: rgba(24, 53, 79, 0.38);
+
+  backdrop-filter: blur(4px);
+}
+
+.tower-modal__card {
+  position: relative;
+
+  z-index: 2;
+
+  width: min(570px, 100%);
+
+  padding: 30px;
+
+  border-radius: 28px;
+
+  background:
+    radial-gradient(circle at 82% 14%, rgba(255, 227, 107, 0.26), transparent 34%),
+    linear-gradient(145deg, #ffffff, #f1fbff);
+
+  box-shadow: 0 20px 50px rgba(24, 53, 79, 0.28);
+}
+
+.tower-modal__card h2 {
+  margin: 0 0 14px;
+
+  color: #2b6ab8;
+
+  font-family: 'Comfortaa', 'Onest', sans-serif;
+  font-size: 32px;
+}
+
+.tower-modal__card p {
+  margin: 0 0 12px;
+
+  color: #365877;
+
+  font-size: 18px;
+}
+
+.tower-modal__close {
+  position: absolute;
+
+  top: 12px;
+  right: 14px;
+
+  width: 40px;
+  height: 40px;
+
+  border: 0;
+  border-radius: 50%;
+
+  color: #1f5b96;
+  background: #fff2d5;
+
+  font-size: 30px;
+  line-height: 1;
+
+  cursor: pointer;
+}
+
+/* Анимация блока во время выбора */
+
+@keyframes tower-preview {
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  50% {
+    transform: translateX(-50%) translateY(-5px);
+  }
+}
+
+/* Планшеты */
+
+@media (max-width: 900px) {
+  .tower-field {
+    min-height: 620px;
+    aspect-ratio: auto;
+  }
+
+  .tower-stage {
+    inset: 0 0 104px;
+  }
+
+  .tower-placed-block,
+  .tower-moving-block {
+    width: clamp(145px, 28vw, 210px);
+  }
+}
+
+/* Телефоны */
+
+@media (max-width: 760px) {
+  .tower-layout {
+    width: calc(100% - 16px);
+  }
+
+  .tower-screen {
+    padding: 18px;
+    border-radius: 22px;
+  }
+
+  .tower-field {
+    min-height: 560px;
+    aspect-ratio: auto;
+    border-radius: 22px;
+  }
+
+  .tower-stage {
+    inset: 0 0 104px;
+  }
+
+  .tower-controls {
+    width: calc(100% - 24px);
+
+    gap: 8px;
+  }
+
+  .tower-choice {
+    min-width: 0;
+    flex: 1;
+
+    padding-inline: 12px;
+  }
+
+  .tower-hud__item,
+  .tower-hud .tower-btn {
+    width: 100%;
+  }
+
+  .tower-placed-block,
+  .tower-moving-block {
+    width: clamp(138px, 47vw, 190px);
+  }
+
+  .tower-placed-block span,
+  .tower-moving-block span {
+    font-size: clamp(10px, 3.3vw, 15px);
+  }
+
+  .tower-feedback {
+    top: 27%;
+
+    min-width: 180px;
+    max-width: 88%;
+
+    font-size: 14px;
+  }
+}

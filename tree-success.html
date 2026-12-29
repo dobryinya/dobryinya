@@ -4,33 +4,33 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Дерево успеха — Уроки с Добрыней</title>
+  <link rel="canonical" href="https://xn--90afejibyddpgiv5j.xn--p1ai/tree-success.html">
   <meta name="description" content="Классная рефлексия: вырасти общее дерево успеха вместе с Добрыней.">
   <link rel="icon" href="/images/fav.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/reflexes/tree-success.css">
-  <script defer src="/js/reflexes/tree-success.js"></script>
+  <link rel="stylesheet" href="sections/reflexes/games/tree-success/style.css">
+  <link rel="stylesheet" href="sections/reflexes/shared/game.css">
+  <script defer src="sections/reflexes/shared/results.js"></script>
+  <script defer src="sections/reflexes/games/tree-success/main.js"></script>
+  <script defer src="sections/reflexes/shared/fullscreen.js"></script>
 </head>
 <body>
-  <header class="bar">
-    <a href="reflexes.html">← Мастерская рефлексии</a>
-    <div class="controls">
+  <header class="page-bar">
+    <a href="reflexes.html">← Мастерская<span> рефлексии</span></a>
+    <div class="page-controls">
       <button id="sound" type="button" aria-pressed="false">🔇 Звуки</button>
       <button id="music" type="button" aria-pressed="false">♫ Музыка</button>
     </div>
   </header>
   <main>
-    <div class="heading">
-      <span class="badge">🌳 Рефлексия с Добрыней</span>
-      <h1>Дерево успеха</h1>
-      <p>Выбери листочек, который расскажет о твоей работе на уроке. Вместе вырастим дерево нашего класса!</p>
-    </div>
+    <div class="board-title"><h1>Дерево успеха</h1></div>
     <section class="game" aria-label="Игра Дерево успеха">
       <div class="stage">
         <div class="sky-deco" aria-hidden="true">✦　☀　✦</div>
         <div class="tree-art" id="tree" aria-label="Дерево успеха класса">
-          <img class="tree-base" src="/images/reflexes/tree-empty.png" alt="Пустое сказочное дерево с раскидистыми ветвями">
+          <img class="tree-base" src="/images/reflexes/tree-empty.webp" alt="Пустое сказочное дерево с раскидистыми ветвями">
           <div class="leaves" id="leaves" aria-hidden="true"></div>
         </div>
         <div class="ground" aria-hidden="true"></div>
@@ -40,9 +40,9 @@
         <h2>Как прошёл урок?</h2>
         <p>Нажми на подходящий листочек</p>
         <div class="choices">
-          <button type="button" data-color="green"><img class="leaf-icon" src="/images/reflexes/leaf-green.png" alt=""><strong>Всё получилось!</strong><small>Я справился с заданиями</small></button>
-          <button type="button" data-color="yellow"><img class="leaf-icon" src="/images/reflexes/leaf-yellow.png" alt=""><strong>Были трудности</strong><small>Но я старался</small></button>
-          <button type="button" data-color="orange"><img class="leaf-icon" src="/images/reflexes/leaf-orange.png" alt=""><strong>Нужна тренировка</strong><small>Я хочу разобраться лучше</small></button>
+          <button type="button" data-color="green"><img class="leaf-icon" src="/images/reflexes/leaf-green.webp" alt=""><strong>Всё получилось!</strong><small>Я справился с заданиями</small></button>
+          <button type="button" data-color="yellow"><img class="leaf-icon" src="/images/reflexes/leaf-yellow.webp" alt=""><strong>Были трудности</strong><small>Но я старался</small></button>
+          <button type="button" data-color="orange"><img class="leaf-icon" src="/images/reflexes/leaf-orange.webp" alt=""><strong>Нужна тренировка</strong><small>Я хочу разобраться лучше</small></button>
         </div>
         <p class="feedback" id="feedback" role="status">Каждый ответ помогает нам понять, как прошёл урок.</p>
         <div class="stats" aria-live="polite">

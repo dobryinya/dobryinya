@@ -3,15 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Добрыня-эрудит — Уроки с Добрыней</title>
-  <meta name="description" content="Образовательные игры и тренажёры проекта Уроки с Добрыней.">
+  <title>Добрыня-эрудит — тренажёры и викторины для начальной школы</title>
+  <meta name="description" content="Тренируйте устный счёт, таблицу умножения и решение задач. В каталоге есть математические ребусы, викторина по сказкам Пушкина и зимние задания.">
+  <link rel="canonical" href="https://xn--90afejibyddpgiv5j.xn--p1ai/erudit.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Уроки с Добрыней">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Добрыня-эрудит — тренажёры и викторины для начальной школы">
+  <meta property="og:description" content="Тренируйте устный счёт, таблицу умножения и решение задач. В каталоге есть математические ребусы, викторина по сказкам Пушкина и зимние задания.">
+  <meta property="og:url" content="https://xn--90afejibyddpgiv5j.xn--p1ai/erudit.html">
+  <meta property="og:image" content="https://xn--90afejibyddpgiv5j.xn--p1ai/images/fhero.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="/images/fav.png">
-  <link rel="stylesheet" href="css/erudit/erudit.css">
-  <link rel="stylesheet" href="css/erudit/catalog.css">
-  <script defer src="js/erudit/catalog.js"></script>
+  <link rel="stylesheet" href="shared/css/base.css">
+  <link rel="stylesheet" href="sections/erudit/shared/style.css">
+  <link rel="stylesheet" href="sections/erudit/catalog/style.css">
+  <script defer src="sections/erudit/catalog/main.js"></script>
+  <link rel="stylesheet" href="shared/css/navigation.css">
 </head>
 <body class="erudit-body">
   <!-- Yandex.Metrika counter -->
@@ -29,7 +39,7 @@
 <!-- /Yandex.Metrika counter -->
   <div class="page-bg"></div>
 
-  <script src="js/core/navigation.js"></script>
+  <script defer src="shared/js/navigation.js"></script>
 
   <main class="catalog">
     <header class="catalog-title">
@@ -56,7 +66,7 @@
       <ul class="activities">
         <li data-keywords="викторина сказки команды">
           <a class="activity" href="winter-tree.html">
-            <span class="activity-art" aria-hidden="true"><img src="images/erudit/wintergame/tree/bauble-red.webp" alt=""></span>
+            <span class="activity-art" aria-hidden="true"><img src="images/erudit/thumbs/bauble-red.webp" alt=""></span>
             <h3>Ёлочка с секретом</h3>
             <p>Зажги ёлку, ответив на 15 вопросов о зиме.</p>
             <span class="activity-start">Играть</span>
@@ -64,7 +74,7 @@
         </li>
         <li data-keywords="загадки почтальон">
           <a class="activity" href="winter-mail.html">
-            <span class="activity-art" aria-hidden="true"><img src="images/erudit/wintergame/mail/envelope-closed.webp" alt=""></span>
+            <span class="activity-art" aria-hidden="true"><img src="images/erudit/thumbs/envelope-closed.webp" alt=""></span>
             <h3>Почта Деда Мороза</h3>
             <p>Разнеси девять писем и собери слово из марок.</p>
             <span class="activity-start">Играть</span>
@@ -72,7 +82,7 @@
         </li>
         <li data-keywords="поиск предметов внимание сова">
           <a class="activity" href="winter-detective.html">
-            <span class="activity-art" aria-hidden="true"><img src="images/erudit/wintergame/detective/owl.webp" alt=""></span>
+            <span class="activity-art" aria-hidden="true"><img src="images/erudit/thumbs/owl.webp" alt=""></span>
             <h3>Новогодний детектив</h3>
             <p>Найди 22 нелепости на трёх зимних картинках.</p>
             <span class="activity-start">Играть</span>
@@ -80,7 +90,7 @@
         </li>
         <li data-keywords="правда или выдумка верю">
           <a class="activity" href="winter-snowman.html">
-            <span class="activity-art" aria-hidden="true"><img src="images/erudit/wintergame/snowman/talking.webp" alt=""></span>
+            <span class="activity-art" aria-hidden="true"><img src="images/erudit/thumbs/talking.webp" alt=""></span>
             <h3>Снеговик хвастается</h3>
             <p>Реши, в каких историях снеговик приврал.</p>
             <span class="activity-start">Играть</span>
@@ -88,7 +98,7 @@
         </li>
         <li data-keywords="финал приключения созвездия">
           <a class="activity" href="winter-finale.html">
-            <span class="activity-art" aria-hidden="true"><img src="images/erudit/wintergame/tree/gifts.webp" alt=""></span>
+            <span class="activity-art" aria-hidden="true"><img src="images/erudit/thumbs/gifts.webp" alt=""></span>
             <h3>Операция «Новый год»</h3>
             <p>Уложи подарки и проложи путь для саней.</p>
             <span class="activity-start">Играть</span>
@@ -126,7 +136,7 @@
         </li>
         <li data-keywords="впр рубли задачи деньги">
           <a class="activity" href="vpr-shop.html">
-            <span class="activity-art" aria-hidden="true"><img src="images/erudit/vpr-shop/apple.png" alt="" loading="lazy"></span>
+            <span class="activity-art" aria-hidden="true"><img src="images/erudit/thumbs/apple.webp" alt="" loading="lazy"></span>
             <h3>Математический магазин</h3>
             <p>Посчитай стоимость покупок и проверь сдачу.</p>
             <span class="activity-start">Играть</span>
@@ -134,7 +144,7 @@
         </li>
         <li data-keywords="геометрия прямоугольник">
           <a class="activity" href="area-perimeter.html">
-            <span class="activity-art" aria-hidden="true"><img src="images/erudit/vpr-shop/ruler.png" alt="" loading="lazy"></span>
+            <span class="activity-art" aria-hidden="true"><img src="images/erudit/vpr-shop/ruler.webp" alt="" loading="lazy"></span>
             <h3>Площадь и периметр</h3>
             <p>Считай клетки и измеряй стороны фигур.</p>
             <span class="activity-start">Играть</span>
@@ -158,7 +168,7 @@
         </li>
         <li data-keywords="величины кг граммы метры">
           <a class="activity" href="measures.html">
-            <span class="activity-art" aria-hidden="true"><img src="images/erudit/measures/scales-balanced.png" alt="" loading="lazy"></span>
+            <span class="activity-art" aria-hidden="true"><img src="images/erudit/thumbs/scales-balanced.webp" alt="" loading="lazy"></span>
             <h3>Меры длины и массы</h3>
             <p>Переведи единицы измерения и уравновесь весы.</p>
             <span class="activity-start">Играть</span>
@@ -172,7 +182,7 @@
       <ul class="activities">
         <li data-keywords="лодка логическая задача">
           <a class="activity" href="river-puzzle.html">
-            <span class="activity-art" aria-hidden="true"><img src="images/erudit/koza/koza.png" alt="" loading="lazy"></span>
+            <span class="activity-art" aria-hidden="true"><img src="images/erudit/thumbs/koza.webp" alt="" loading="lazy"></span>
             <h3>Умная переправа</h3>
             <p>Перевези волка, козу и капусту через реку.</p>
             <span class="activity-start">Играть</span>
@@ -180,7 +190,7 @@
         </li>
         <li data-keywords="равенства математика">
           <a class="activity" href="math-rebus.html">
-            <span class="activity-art" aria-hidden="true"><img src="images/erudit/vpr-shop/blocks.png" alt="" loading="lazy"></span>
+            <span class="activity-art" aria-hidden="true"><img src="images/erudit/vpr-shop/blocks.webp" alt="" loading="lazy"></span>
             <h3>Математический ребус</h3>
             <p>Вычисли, какие числа спрятаны за картинками.</p>
             <span class="activity-start">Играть</span>
@@ -192,11 +202,11 @@
     <section class="subject subject--literature" aria-labelledby="erudit-literature-title" data-topic="literature" data-label="Литература">
       <h2 id="erudit-literature-title">Литература</h2>
       <ul class="activities">
-        <li data-keywords="александр сергеевич стихи викторина память">
+        <li data-keywords="александр сергеевич пушкин сказки лукоморье литература">
           <a class="activity" href="pushkin-quiz.html">
-            <span class="activity-art" aria-hidden="true"><img src="images/erudit/vpr-shop/notebook.png" alt="" loading="lazy"></span>
-            <h3>Лукоморье</h3>
-            <p>Продолжи строки из поэмы Пушкина «Руслан и Людмила».</p>
+            <span class="activity-art" aria-hidden="true"><img src="images/erudit/thumbs/notebook.webp" alt="" loading="lazy"></span>
+            <h3>Викторина по сказкам Пушкина</h3>
+            <p>Две команды, 15 туров и вопросы о героях сказок Пушкина.</p>
             <span class="activity-start">Играть</span>
           </a>
         </li>

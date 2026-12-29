@@ -3,14 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Тропа Добра — Уроки с Добрыней</title>
-  <meta name="description" content="Интерактивный квест Тропа Добра для детского образовательного проекта Уроки с Добрыней.">
+  <title>Тропа Добра — интерактивный квест о дружбе и добрых делах</title>
+  <meta name="description" content="Девять заданий о заботе, дружбе и взаимопомощи для младших школьников. Пройдите с Добрыней по карте добрых дел и скачайте материалы для печати.">
+  <link rel="canonical" href="https://xn--90afejibyddpgiv5j.xn--p1ai/tropa.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Уроки с Добрыней">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Тропа Добра — интерактивный квест о дружбе и добрых делах">
+  <meta property="og:description" content="Девять заданий о заботе, дружбе и взаимопомощи для младших школьников. Пройдите с Добрыней по карте добрых дел и скачайте материалы для печати.">
+  <meta property="og:url" content="https://xn--90afejibyddpgiv5j.xn--p1ai/tropa.html">
+  <meta property="og:image" content="https://xn--90afejibyddpgiv5j.xn--p1ai/images/fhero.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="/images/fav.png">
-  <link rel="stylesheet" href="css/tropa/tropa.css">
-  <script src="js/tropa/tropa-map.js" defer></script>
+  <link rel="stylesheet" href="sections/tropa/shared/style.css">
+  <link rel="stylesheet" href="sections/tropa/catalog/style.css">
+  <script defer src="sections/tropa/catalog/main.js"></script>
+  <link rel="stylesheet" href="shared/css/map-view.css">
+  <script defer src="shared/js/map-view.js"></script>
+  <link rel="stylesheet" href="shared/css/navigation.css">
 </head>
 <body class="tropa-page-body">
   <!-- Yandex.Metrika counter -->
@@ -28,7 +40,7 @@
 <!-- /Yandex.Metrika counter -->
   <div class="page-bg"></div>
 
-  <script src="js/core/navigation.js"></script>
+  <script defer src="shared/js/navigation.js"></script>
 
   <main class="tropa-page">
     <header class="tropa-hero">
@@ -47,14 +59,20 @@
             <p class="tropa-map-head__label">Карта квеста</p>
             <h2>Выбери станцию</h2>
           </div>
-          <p>Все игры открыты сразу. Нажми на иконку, чтобы узнать задание.</p>
+          <p>Нажми на станцию на карте или выбери игру из списка.</p>
         </div>
 
-        <div class="tropa-map-wrap">
-          <img src="/images/tropa/tropa-map.png" alt="Карта Тропы Добра" class="tropa-map" draggable="false">
+        <div class="map-switch" role="group" aria-label="Вид каталога" hidden>
+          <button type="button" aria-pressed="true" data-view="map">Карта</button>
+          <button type="button" aria-pressed="false" data-view="list">Список</button>
+        </div>
+        <div class="map-list" hidden></div>
+
+        <div data-map class="tropa-map-wrap">
+          <img src="/images/tropa/tropa-map.webp" alt="Карта Тропы Добра" class="tropa-map" width="1280" height="720" fetchpriority="high" draggable="false">
 
           <a class="station-point" href="balloons.html" data-station="balloons" aria-label="Распредели шарики малышам">
-            <img src="/images/tropa/icons/balloons.png" alt="" draggable="false">
+            <img src="/images/tropa/icons/balloons.webp" alt="" draggable="false">
           </a>
 
           <a class="station-point" href="puppy.html" data-station="puppy" aria-label="Спаси щенка от дождя">
@@ -62,23 +80,23 @@
           </a>
 
           <a class="station-point" href="wordsearch.html" data-station="wordsearch" aria-label="Филворд Добрые слова">
-            <img src="/images/tropa/icons/wordsearch.png" alt="" draggable="false">
+            <img src="/images/tropa/icons/wordsearch.webp" alt="" draggable="false">
           </a>
 
           <a class="station-point" href="vase.html" data-station="vase" aria-label="Собери разбитую вазу">
-            <img src="/images/tropa/icons/vase.png" alt="" draggable="false">
+            <img src="/images/tropa/icons/vase.webp" alt="" draggable="false">
           </a>
 
           <a class="station-point" href="granny.html" data-station="granny" aria-label="Перенеси бабушке сумки">
-            <img src="/images/tropa/icons/granny.png" alt="" draggable="false">
+            <img src="/images/tropa/icons/granny.webp" alt="" draggable="false">
           </a>
 
           <a class="station-point" href="tower.html" data-station="tower" aria-label="Башня дружбы">
-            <img src="/images/tropa/icons/tower.png" alt="" draggable="false">
+            <img src="/images/tropa/icons/tower.webp" alt="" draggable="false">
           </a>
 
           <a class="station-point" href="dishes.html" data-station="dishes" aria-label="Помоги маме рассортировать посуду">
-            <img src="/images/tropa/icons/dishes.png" alt="" draggable="false">
+            <img src="/images/tropa/icons/dishes.webp" alt="" draggable="false">
           </a>
 
           <a class="station-point" href="bridge.html" data-station="bridge" aria-label="Мост примирения">
@@ -86,7 +104,7 @@
           </a>
 
           <a class="station-point" href="backpack.html" data-station="backpack" aria-label="Собери рюкзак добрых дел">
-            <img src="/images/tropa/icons/backpack.png" alt="" draggable="false">
+            <img src="/images/tropa/icons/backpack.webp" alt="" draggable="false">
           </a>
         </div>
       </div>

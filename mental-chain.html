@@ -4,18 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Цепочка действий — Добрыня-эрудит</title>
+  <link rel="canonical" href="https://xn--90afejibyddpgiv5j.xn--p1ai/mental-chain.html">
   <meta name="description" content="Тренажёр устного счёта: последовательные арифметические действия.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="/images/fav.png">
-  <link rel="stylesheet" href="css/erudit/erudit.css">
-  <link rel="stylesheet" href="css/erudit/mental-chain.css">
+  <link rel="stylesheet" href="shared/css/base.css">
+  <link rel="stylesheet" href="sections/erudit/shared/style.css">
+  <link rel="stylesheet" href="sections/erudit/games/mental-chain/style.css">
+  <link rel="stylesheet" href="sections/erudit/shared/trainer-layout.css">
+  <link rel="stylesheet" href="shared/css/navigation.css">
 </head>
 <body class="erudit-body mental-chain-page">
   <div class="page-bg"></div>
 
-  <script src="js/core/navigation.js"></script>
+  <script defer src="shared/js/navigation.js"></script>
 
   <main class="trainer-page">
     <section class="trainer-shell" aria-live="polite">
@@ -31,7 +35,7 @@
           </p>
         </header>
 
-        <div class="chain-settings-grid">
+        <div class="settings-grid quick-settings">
           <section class="setting-card setting-card--wide">
             <div class="setting-card__head">
               <div><span class="setting-number">1</span><h2>Числа</h2></div>
@@ -41,18 +45,23 @@
 
           <section class="setting-card">
             <div class="setting-card__head">
-              <div><span class="setting-number">2</span><h2>Длина цепочки</h2></div>
-            </div>
-            <div class="choice-grid chain-length-picker" data-role="length-picker"></div>
-          </section>
-
-          <section class="setting-card">
-            <div class="setting-card__head">
-              <div><span class="setting-number">3</span><h2>Количество заданий</h2></div>
+              <div><span class="setting-number">2</span><h2>Количество заданий</h2></div>
             </div>
             <div class="choice-grid choice-grid--count" data-role="count-picker"></div>
           </section>
         </div>
+
+        <details class="advanced-settings">
+          <summary>Дополнительные настройки</summary>
+          <div class="settings-grid">
+            <section class="setting-card">
+              <div class="setting-card__head">
+                <div><span class="setting-number">3</span><h2>Длина цепочки</h2></div>
+              </div>
+              <div class="choice-grid chain-length-picker" data-role="length-picker"></div>
+            </section>
+          </div>
+        </details>
 
         <div class="settings-footer chain-settings-footer">
           <p class="selection-summary" data-role="selection-summary"></p>
@@ -126,7 +135,9 @@
 
   <footer class="footer"><p>© <span id="year"></span> Уроки с Добрыней</p></footer>
 
-  <script src="js/erudit/mental-chain.js"></script>
+  <script defer src="sections/erudit/shared/random.js"></script>
+  <script defer src="sections/erudit/shared/trainer.js"></script>
+  <script defer src="sections/erudit/games/mental-chain/main.js"></script>
   <script>
     document.getElementById('year')?.replaceChildren(String(new Date().getFullYear()));
   </script>

@@ -4,22 +4,26 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Куреш — Уроки с Добрыней</title>
+  <link rel="canonical" href="https://xn--90afejibyddpgiv5j.xn--p1ai/kuresh.html">
   <meta name="description" content="Мини-игра Куреш: перетяни соперника и выведи его из равновесия.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="/images/fav.png">
-  <link rel="stylesheet" href="css/biggame/games.css">
-  <link rel="stylesheet" href="css/core/launch.css">
+  <link rel="stylesheet" href="shared/css/games.css">
+  <link rel="stylesheet" href="sections/biggame/games/kuresh/style.css">
+  <link rel="stylesheet" href="shared/css/launch.css">
+  <link rel="stylesheet" href="shared/css/navigation.css">
+  <link rel="stylesheet" href="shared/css/play.css">
 </head>
 <body>
   <div class="page-bg"></div>
 
-  <script src="js/core/navigation.js"></script>
+  <script defer src="shared/js/navigation.js"></script>
 
   <main class="game-page kuresh-page">
     <section class="launch card game-start kuresh-start" id="kuresh-start">
-      <img class="game-start__icon" src="/images/fighter1.png" alt="Куреш" draggable="false">
+      <img class="game-start__icon" src="/images/fighter1.webp" alt="Куреш" draggable="false">
       <p class="game-start__label">Игра народов Урала</p>
       <h1>Куреш: выведи из равновесия</h1>
       <p>Кликай по игровому полю после удара гонга, чтобы тянуть сильнее соперника. Бот будет сопротивляться и делать рывки.</p>
@@ -38,7 +42,7 @@
           <strong id="kuresh-time">00:40</strong>
         </div>
         <div class="kuresh-stat">
-          <span>Положение</span>
+          <span>Перевес</span>
           <strong id="kuresh-position">0%</strong>
         </div>
         <button class="btn btn--secondary kuresh-restart" id="kuresh-restart-btn" type="button">Заново</button>
@@ -58,13 +62,13 @@
       <div class="kuresh-field" id="kuresh-field" role="button" tabindex="0" aria-label="Игровое поле. Кликайте, чтобы тянуть сильнее">
         <div class="kuresh-overlay" id="kuresh-overlay">Жди гонга...</div>
         <div class="kuresh-tug" id="kuresh-tug">
-          <img class="kuresh-fighter kuresh-fighter--left" id="kuresh-fighter-left" src="/images/fighter1.png" alt="Игрок" draggable="false">
-          <img class="kuresh-rope" id="kuresh-rope" src="/images/tros.png" alt="Трос" draggable="false">
-          <img class="kuresh-fighter kuresh-fighter--right" id="kuresh-fighter-right" src="/images/fighter2.png" alt="Соперник" draggable="false">
+          <img class="kuresh-fighter kuresh-fighter--left" id="kuresh-fighter-left" src="/images/fighter1.webp" alt="Игрок" draggable="false">
+          <span class="kuresh-rope" id="kuresh-rope" aria-hidden="true"></span>
+          <img class="kuresh-fighter kuresh-fighter--right" id="kuresh-fighter-right" src="/images/fighter2.webp" alt="Соперник" draggable="false">
         </div>
       </div>
 
-      <p class="kuresh-hint" id="kuresh-hint">После гонга быстро кликай по полю. Соперник тянет сам и иногда делает рывок.</p>
+      <p class="kuresh-hint" id="kuresh-hint">Тяни ленту влево. Нажимай на поле в ровном ритме и ускоряйся после рывка соперника.</p>
     </section>
 
     <section class="card game-result kuresh-result" id="kuresh-result" hidden>
@@ -103,16 +107,10 @@
 
             <li>Нажми <strong>«Начать игру»</strong>.</li>
 
-            <li>Как можно быстрее нажимай на экран, чтобы тянуть соперника к себе.</li>
-
-            <li>Каждое правильное нажатие приближает твоего борца к победе.</li>
-
-            <li>Компьютер тоже сопротивляется, поэтому не останавливайся!</li>
-
-            <li>Следи за полосой борьбы и старайся перетянуть соперника на свою сторону.</li>
-
-            <li>Победи до окончания времени и стань сильнейшим!</li>
-
+            <li>После гонга нажимай на поле, пробел или Enter. Ты играешь за борца слева.</li>
+            <li>Тяни красную ленту влево. Плюс на табло означает твой перевес, минус — перевес соперника.</li>
+            <li>Сила зависит от последних нажатий. Если уступаешь, ускорься, чтобы перехватить преимущество.</li>
+            <li>Набери 100% перевеса или удержи преимущество до конца 40 секунд.</li>
           </ul>
 
           <p>
@@ -141,7 +139,7 @@
   <footer class="footer">
     <p>© <span id="year"></span> Уроки с Добрыней</p>
   </footer>
-  <script src="js/core/game-ui.js"></script>
-  <script src="js/biggame/kuresh.js"></script>
+  <script defer src="shared/js/game-ui.js"></script>
+  <script defer src="sections/biggame/games/kuresh/main.js"></script>
 </body>
 </html>

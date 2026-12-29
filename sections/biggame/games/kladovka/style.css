@@ -1,0 +1,469 @@
+/* ===== Игра «Кладовая стойбища» ===== */
+.kladovka-page {
+  width: min(1120px, calc(100% - 32px));
+  margin: 14px auto 42px;
+  display: grid;
+  gap: 16px;
+}
+
+.kladovka-start,
+.kladovka-result {
+  min-height: calc(100vh - 170px);
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 18px;
+  text-align: center;
+  background:
+    radial-gradient(circle at 88% 14%, rgba(199, 146, 83, 0.22), transparent 34%),
+    radial-gradient(circle at 12% 88%, rgba(105, 139, 112, 0.18), transparent 42%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(251, 244, 230, 0.92));
+}
+
+.kladovka-start::before,
+.kladovka-shell::before,
+.kladovka-result::before {
+  background: linear-gradient(90deg, #a96f3c, #e4b56f, #7fa36f, #5faec0);
+}
+
+.kladovka-start__icon {
+  width: clamp(120px, 21vw, 220px);
+  max-height: 230px;
+  object-fit: contain;
+  filter: drop-shadow(0 16px 22px rgba(89, 58, 31, 0.2));
+}
+
+.kladovka-start h1,
+.kladovka-result h2 {
+  margin: 0;
+  font-family: 'Comfortaa', 'Onest', sans-serif;
+  font-size: clamp(36px, 5vw, 64px);
+  line-height: 1.08;
+  color: #7a4a25;
+}
+
+.kladovka-start__text,
+.kladovka-result__text,
+.kladovka-fact {
+  max-width: 780px;
+  margin: 0;
+  color: #574431;
+  font-size: clamp(18px, 2.1vw, 22px);
+}
+
+.kladovka-shell {
+  display: grid;
+  gap: 14px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(253, 247, 235, 0.92));
+}
+
+.kladovka-hud {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(130px, 1fr)) auto;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.kladovka-hud__item {
+  border: 1px solid rgba(151, 103, 58, 0.24);
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(252, 238, 211, 0.82));
+  padding: 12px 14px;
+  display: grid;
+  align-content: center;
+  gap: 4px;
+  min-height: 68px;
+}
+
+.kladovka-hud__item span {
+  color: #72563d;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.kladovka-hud__item strong {
+  font-family: 'Comfortaa', 'Onest', sans-serif;
+  color: #7a4a25;
+  font-size: clamp(23px, 3vw, 34px);
+  line-height: 1;
+}
+
+.kladovka-check {
+  align-self: center;
+  white-space: nowrap;
+}
+
+.kladovka-layout {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(230px, 280px);
+  gap: 14px;
+  align-items: start;
+}
+
+.kladovka-field-wrap {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.kladovka-field {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-height: min(74vh, 720px);
+  border-radius: 26px;
+  border: 1px solid rgba(151, 103, 58, 0.35);
+  background: #e8c894;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 16px 32px rgba(89, 58, 31, 0.16);
+  user-select: none;
+  touch-action: none;
+}
+
+.kladovka-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.kladovka-grid {
+  position: absolute;
+  z-index: 4;
+  left: var(--kladovka-grid-left, 12%);
+  top: var(--kladovka-grid-top, 16%);
+  width: var(--kladovka-grid-size, 76%);
+  height: var(--kladovka-grid-size, 76%);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 2.2%;
+}
+
+.kladovka-cell {
+  position: relative;
+  border-radius: 17px;
+  border: 1px dashed rgba(103, 72, 43, 0.22);
+  background: rgba(255, 248, 227, 0.16);
+  transition:
+    background 0.16s ease,
+    transform 0.16s ease,
+    border-color 0.16s ease;
+}
+
+.kladovka-cell.is-over {
+  background: rgba(255, 239, 179, 0.34);
+  border-color: rgba(122, 74, 37, 0.58);
+  transform: scale(1.02);
+}
+
+.kladovka-cell.is-wrong {
+  animation: kladovka-cell-wrong 0.42s ease both;
+}
+
+.kladovka-tray {
+  min-height: 112px;
+  padding: 10px;
+  border-radius: 22px;
+  border: 1px solid rgba(151, 103, 58, 0.24);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(252, 238, 211, 0.86));
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+}
+
+.kladovka-piece {
+  width: var(--kladovka-piece-size, 72px);
+  height: var(--kladovka-piece-size, 72px);
+  border: 0;
+  padding: 7px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 8px 16px rgba(89, 58, 31, 0.14);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  transition:
+    transform 0.16s ease,
+    box-shadow 0.16s ease,
+    opacity 0.16s ease;
+}
+
+.kladovka-piece img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  display: block;
+}
+
+.kladovka-piece:active,
+.kladovka-piece.is-dragging {
+  cursor: grabbing;
+  transform: scale(1.06);
+  box-shadow: 0 14px 24px rgba(89, 58, 31, 0.2);
+}
+
+.kladovka-piece.is-dragging {
+  position: fixed;
+  z-index: 1000;
+  pointer-events: none;
+  margin: 0;
+}
+
+.kladovka-piece.is-placed:not(.is-dragging) {
+  position: absolute;
+  inset: 5%;
+  width: 90%;
+  height: 90%;
+  padding: 8%;
+  border-radius: 16px;
+}
+
+.kladovka-piece.is-returning {
+  animation: kladovka-piece-return 0.22s ease both;
+}
+
+.kladovka-rules {
+  position: sticky;
+  top: 88px;
+  z-index: 25;
+  align-self: start;
+  opacity: 0.58;
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease;
+}
+
+.kladovka-rules:hover,
+.kladovka-rules:focus-within {
+  opacity: 1;
+}
+
+.kladovka-rules.is-collapsed {
+  transform: translateX(calc(100% - 48px));
+  opacity: 0.42;
+}
+
+.kladovka-rules__toggle {
+  position: absolute;
+  left: -10px;
+  top: 14px;
+  z-index: 2;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(151, 103, 58, 0.28);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  color: #7a4a25;
+  font-family: 'Comfortaa', 'Onest', sans-serif;
+  font-size: 0;
+  cursor: pointer;
+  box-shadow: 0 8px 16px rgba(89, 58, 31, 0.12);
+}
+
+.kladovka-rules__toggle::before {
+  content: '?';
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.kladovka-rules__content {
+  padding: 18px 18px 18px 24px;
+  border-radius: 22px;
+  border: 1px solid rgba(151, 103, 58, 0.26);
+  background: rgba(255, 250, 240, 0.96);
+  box-shadow: 0 14px 28px rgba(89, 58, 31, 0.14);
+}
+
+.kladovka-rules.is-collapsed .kladovka-rules__content {
+  visibility: hidden;
+}
+
+.kladovka-rules h2 {
+  margin: 0 0 10px;
+  color: #7a4a25;
+  font-family: 'Comfortaa', 'Onest', sans-serif;
+  font-size: 21px;
+}
+
+.kladovka-rules ol {
+  margin: 0;
+  padding-left: 22px;
+  display: grid;
+  gap: 9px;
+  color: #574431;
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+.kladovka-rule {
+  padding: 8px 10px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.56);
+  border: 1px solid rgba(151, 103, 58, 0.14);
+}
+
+.kladovka-rule.is-failed {
+  background: rgba(255, 224, 216, 0.9);
+  border-color: rgba(194, 73, 55, 0.34);
+  color: #9a2f22;
+}
+
+.kladovka-message {
+  position: absolute;
+  z-index: 50;
+  left: 50%;
+  top: 10%;
+  transform: translateX(-50%);
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(151, 103, 58, 0.24);
+  color: #7a4a25;
+  font-family: 'Comfortaa', 'Onest', sans-serif;
+  font-weight: 800;
+  font-size: clamp(17px, 2.5vw, 28px);
+  box-shadow: 0 12px 24px rgba(89, 58, 31, 0.16);
+  pointer-events: none;
+  text-align: center;
+}
+
+.kladovka-hint {
+  margin: 0;
+  color: #6d553d;
+  font-size: 16px !important;
+  text-align: center;
+}
+
+.kladovka-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.kladovka-actions--center {
+  justify-content: center;
+}
+
+.kladovka-fact {
+  margin-top: 6px !important;
+  padding: 14px 16px;
+  border-radius: 18px;
+  border: 1px solid rgba(151, 103, 58, 0.24);
+  background: rgba(253, 247, 235, 0.88);
+}
+
+@keyframes kladovka-cell-wrong {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+  75% {
+    transform: translateX(-3px);
+  }
+}
+
+@keyframes kladovka-piece-return {
+  0% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 900px) {
+  .kladovka-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .kladovka-rules {
+    position: static;
+    opacity: 1;
+    transform: none !important;
+    order: 2;
+  }
+
+  .kladovka-rules__toggle {
+    display: none;
+  }
+
+  .kladovka-rules.is-collapsed .kladovka-rules__content {
+    visibility: visible;
+  }
+}
+
+@media (max-width: 760px) {
+  .kladovka-page,
+  .footer {
+    width: calc(100% - 16px);
+  }
+
+  .kladovka-start,
+  .kladovka-result {
+    min-height: calc(100dvh - 128px);
+    align-content: center;
+  }
+
+  .kladovka-hud {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .kladovka-check {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  .kladovka-field {
+    border-radius: 20px;
+  }
+
+  .kladovka-grid {
+    left: var(--kladovka-grid-left-mobile, 10%);
+    top: var(--kladovka-grid-top-mobile, 15%);
+    width: var(--kladovka-grid-size-mobile, 80%);
+    height: var(--kladovka-grid-size-mobile, 80%);
+    gap: 1.8%;
+  }
+
+  .kladovka-cell {
+    border-radius: 12px;
+  }
+
+  .kladovka-tray {
+    min-height: 96px;
+    gap: 8px;
+  }
+
+  .kladovka-piece {
+    width: var(--kladovka-piece-size-mobile, 60px);
+    height: var(--kladovka-piece-size-mobile, 60px);
+    border-radius: 14px;
+  }
+
+  .kladovka-rules__content {
+    padding: 16px;
+  }
+
+  .kladovka-actions .btn,
+  .kladovka-btn {
+    width: 100%;
+  }
+}

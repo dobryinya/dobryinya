@@ -4,17 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Меры длины и массы — Добрыня-эрудит</title>
+  <link rel="canonical" href="https://xn--90afejibyddpgiv5j.xn--p1ai/measures.html">
   <meta name="description" content="Тренажёр по мерам длины и массы для начальной школы.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="/images/fav.png">
-  <link rel="stylesheet" href="css/erudit/erudit.css">
-  <link rel="stylesheet" href="css/erudit/measures.css">
+  <link rel="stylesheet" href="shared/css/base.css">
+  <link rel="stylesheet" href="sections/erudit/shared/style.css">
+  <link rel="stylesheet" href="sections/erudit/games/measures/style.css">
+  <link rel="stylesheet" href="sections/erudit/shared/trainer-layout.css">
+  <link rel="stylesheet" href="shared/css/navigation.css">
 </head>
 <body class="erudit-body measures-page">
   <div class="page-bg"></div>
-  <script src="js/core/navigation.js"></script>
+  <script defer src="shared/js/navigation.js"></script>
   <main class="trainer-page">
     <section class="trainer-shell" aria-live="polite">
       <div class="trainer-topline"></div>
@@ -77,7 +81,7 @@
     </section>
   </main>
   <footer class="footer"><p>© <span id="year"></span> Уроки с Добрыней</p></footer>
-  <script src="js/erudit/measures.js"></script>
+  <script defer src="sections/erudit/games/measures/main.js"></script>
   <script>
     document.getElementById('year')?.replaceChildren(String(new Date().getFullYear()));
   </script>

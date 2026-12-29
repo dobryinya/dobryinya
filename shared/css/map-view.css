@@ -1,0 +1,70 @@
+.map-switch {
+  display: flex;
+  width: fit-content;
+  margin: 0 auto 14px;
+  padding: 4px;
+  background: #e6f2ff;
+  border-radius: 18px;
+}
+
+.map-switch button {
+  min-height: 44px;
+  padding: 8px 24px;
+  border: none;
+  border-radius: 14px;
+  background: transparent;
+  color: #23537c;
+  cursor: pointer;
+  font: 700 16px Onest, sans-serif;
+}
+
+.map-switch [aria-pressed='true'] {
+  color: white;
+  background: #1566ba;
+}
+
+.map-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 12px;
+  width: min(100%, 1080px);
+  margin: 0 auto;
+}
+
+.map-list a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: white;
+  border: 1px solid #bfdefa;
+  border-radius: 18px;
+  padding: 12px;
+  color: #164c83;
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.map-list a:hover,
+.map-list a:focus-visible {
+  border-color: #1566ba;
+  background: #f0f8ff;
+}
+
+.map-list img {
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+.map-list small {
+  display: block;
+  color: #486786;
+}
+
+.map-switch[hidden],
+.map-list[hidden],
+[data-map][hidden] {
+  display: none;
+}

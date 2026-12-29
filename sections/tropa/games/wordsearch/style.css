@@ -1,0 +1,428 @@
+/* ===== Тропа Добра: игра «Филворд Добрые слова» ===== */
+
+.wordsearch-page {
+  overflow-x: hidden;
+}
+
+.wordsearch-layout {
+  width: min(1180px, calc(100% - 32px));
+  margin: 14px auto 42px;
+  display: grid;
+}
+
+.wordsearch-screen {
+  display: none;
+  border-radius: var(--radius, 28px);
+  border: 1px solid var(--line, rgba(62, 132, 200, 0.33));
+  background:
+    radial-gradient(circle at 14% 18%, rgba(54, 198, 255, 0.18), transparent 36%),
+    radial-gradient(circle at 84% 22%, rgba(255, 227, 107, 0.3), transparent 38%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(246, 253, 255, 0.9));
+  box-shadow: var(--shadow, 0 18px 45px rgba(37, 91, 143, 0.2));
+  padding: clamp(22px, 4vw, 38px);
+  position: relative;
+  overflow: hidden;
+}
+
+.wordsearch-screen::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 7px;
+  background: linear-gradient(90deg, #2f8df6, #36c6ff, #7ed957, #ffe36b, #ff8da0);
+}
+
+.wordsearch-screen.is-active {
+  display: grid;
+}
+
+.wordsearch-screen--start,
+.wordsearch-screen--result {
+  min-height: calc(100vh - 170px);
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+  gap: 16px;
+}
+
+.wordsearch-start-icon,
+.wordsearch-result-image {
+  width: clamp(130px, 18vw, 220px);
+  max-height: 220px;
+  object-fit: contain;
+  filter: drop-shadow(0 14px 22px rgba(24, 53, 79, 0.16));
+}
+
+.wordsearch-badge {
+  margin: 0;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ffd7b7, #fff2d5);
+  color: #344f70;
+  font-weight: 800;
+  font-size: clamp(16px, 1.8vw, 22px);
+}
+
+.wordsearch-screen h1,
+.wordsearch-screen h2 {
+  margin: 0;
+  max-width: 920px;
+  font-family: 'Comfortaa', 'Onest', sans-serif;
+  font-size: clamp(38px, 5.2vw, 74px);
+  line-height: 1.08;
+  color: #2b6ab8;
+}
+
+.wordsearch-screen p {
+  max-width: 860px;
+  margin: 0;
+  color: #365877;
+  font-size: clamp(18px, 2.1vw, 24px);
+}
+
+.wordsearch-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.wordsearch-btn {
+  min-height: 52px;
+  border: 0;
+  border-radius: 16px;
+  padding: 13px 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Onest', 'Segoe UI', sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
+}
+
+.wordsearch-btn:hover {
+  transform: translateY(-2px);
+}
+
+.wordsearch-btn--primary {
+  background: linear-gradient(130deg, #2f8df6, #36c6ff, #58e4b5);
+  color: #fff;
+  box-shadow: 0 10px 22px rgba(47, 141, 246, 0.35);
+}
+
+.wordsearch-btn--ghost {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(220, 247, 255, 0.9));
+  color: #205992;
+  border: 1px solid rgba(47, 141, 246, 0.32);
+  box-shadow: 0 8px 18px rgba(37, 91, 143, 0.12);
+}
+
+.wordsearch-screen--game {
+  gap: 20px;
+}
+
+.wordsearch-hud {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.wordsearch-hud__item {
+  min-width: 170px;
+  border: 1px solid rgba(47, 141, 246, 0.24);
+  border-radius: 20px;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 10px 22px rgba(37, 91, 143, 0.1);
+}
+
+.wordsearch-hud__item--hint {
+  flex: 1 1 340px;
+}
+
+.wordsearch-hud__item span {
+  display: block;
+  color: #4f6f8e;
+  font-weight: 800;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.wordsearch-hud__item strong {
+  display: block;
+  margin-top: 3px;
+  font-family: 'Comfortaa', 'Onest', sans-serif;
+  color: #1f5b96;
+  font-size: clamp(18px, 2vw, 26px);
+}
+
+.wordsearch-game-area {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 18px;
+  align-items: stretch;
+}
+
+.wordsearch-board-wrap,
+.wordsearch-words {
+  border-radius: 28px;
+  border: 1px solid rgba(47, 141, 246, 0.22);
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 227, 107, 0.18), transparent 34%),
+    radial-gradient(circle at 80% 24%, rgba(54, 198, 255, 0.18), transparent 36%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(238, 250, 255, 0.72));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.wordsearch-board-wrap {
+  padding: clamp(14px, 2.8vw, 28px);
+  display: grid;
+  place-items: center;
+  min-height: 640px;
+}
+
+.wordsearch-board {
+  --cell-size: clamp(32px, 5.2vw, 62px);
+  display: grid;
+  grid-template-columns: repeat(var(--cols), var(--cell-size));
+  grid-template-rows: repeat(var(--rows), var(--cell-size));
+  gap: clamp(5px, 0.7vw, 9px);
+  touch-action: none;
+  user-select: none;
+}
+
+.wordsearch-cell {
+  width: var(--cell-size);
+  height: var(--cell-size);
+  border: 2px solid rgba(47, 141, 246, 0.22);
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(225, 248, 255, 0.86));
+  color: #1f5b96;
+  font-family: 'Comfortaa', 'Onest', sans-serif;
+  font-size: clamp(20px, 2.4vw, 34px);
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 7px 14px rgba(37, 91, 143, 0.12);
+  transition:
+    transform 0.14s ease,
+    background 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.wordsearch-cell.is-hovered,
+.wordsearch-cell.is-selected {
+  transform: translateY(-2px) scale(1.04);
+  background: linear-gradient(145deg, #fff0ba, #ffd77a);
+  color: #794d00;
+  box-shadow: 0 10px 18px rgba(255, 184, 77, 0.28);
+}
+
+.wordsearch-cell.is-found {
+  background: linear-gradient(145deg, #d2ffe8, #88eaae);
+  color: #17623a;
+  border-color: rgba(126, 217, 87, 0.58);
+  box-shadow: 0 8px 18px rgba(126, 217, 87, 0.22);
+}
+
+.wordsearch-cell.is-wrong {
+  animation: wordsearch-wrong 0.32s ease both;
+}
+
+.wordsearch-words {
+  padding: 22px;
+}
+
+.wordsearch-words h2 {
+  margin: 0 0 14px;
+  font-family: 'Comfortaa', 'Onest', sans-serif;
+  font-size: 28px;
+  color: #2b6ab8;
+}
+
+.wordsearch-words ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.wordsearch-word {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-radius: 16px;
+  padding: 11px 13px;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(47, 141, 246, 0.18);
+  color: #365877;
+  font-size: 18px;
+  font-weight: 800;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    background 0.2s ease;
+}
+
+.wordsearch-word::after {
+  content: '';
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(47, 141, 246, 0.24);
+  flex: 0 0 auto;
+}
+
+.wordsearch-word.is-found {
+  color: #17623a;
+  background: linear-gradient(135deg, rgba(210, 255, 232, 0.92), rgba(255, 246, 215, 0.9));
+  text-decoration: line-through;
+  transform: translateX(2px);
+}
+
+.wordsearch-word.is-found::after {
+  background: #7ed957;
+  box-shadow: 0 0 0 4px rgba(126, 217, 87, 0.18);
+}
+
+.wordsearch-lesson {
+  padding: 16px 20px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(210, 255, 232, 0.8), rgba(255, 246, 215, 0.86));
+  border: 1px solid rgba(126, 217, 87, 0.28);
+}
+
+.wordsearch-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: none;
+  place-items: center;
+  padding: 20px;
+}
+
+.wordsearch-modal.is-open {
+  display: grid;
+}
+
+.wordsearch-modal__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(24, 53, 79, 0.38);
+  backdrop-filter: blur(4px);
+}
+
+.wordsearch-modal__card {
+  position: relative;
+  z-index: 2;
+  width: min(560px, 100%);
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 82% 14%, rgba(255, 227, 107, 0.26), transparent 34%),
+    linear-gradient(145deg, #fff, #f1fbff);
+  box-shadow: 0 20px 50px rgba(24, 53, 79, 0.28);
+  padding: 30px;
+}
+
+.wordsearch-modal__card h2 {
+  margin: 0 0 14px;
+  font-family: 'Comfortaa', 'Onest', sans-serif;
+  color: #2b6ab8;
+  font-size: 32px;
+}
+
+.wordsearch-modal__card p {
+  margin: 0 0 12px;
+  color: #365877;
+  font-size: 18px;
+}
+
+.wordsearch-modal__close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff2d5;
+  color: #1f5b96;
+  font-size: 30px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+@keyframes wordsearch-wrong {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}
+
+@media (max-width: 1080px) {
+  .wordsearch-game-area {
+    grid-template-columns: 1fr;
+  }
+
+  .wordsearch-board-wrap {
+    min-height: auto;
+  }
+
+  .wordsearch-words ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .wordsearch-layout {
+    width: calc(100% - 16px);
+  }
+
+  .wordsearch-screen {
+    border-radius: 22px;
+    padding: 18px;
+  }
+
+  .wordsearch-board-wrap {
+    padding: 6px;
+  }
+
+  .wordsearch-board {
+    --cell-size: min(calc((100vw - 90px) / var(--cols)), 44px);
+    gap: 3px;
+  }
+
+  .wordsearch-cell {
+    border-radius: 12px;
+    font-size: 18px;
+  }
+
+  .wordsearch-words ul {
+    grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  }
+
+  .wordsearch-hud__item,
+  .wordsearch-hud .wordsearch-btn {
+    width: 100%;
+  }
+}

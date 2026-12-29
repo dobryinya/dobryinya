@@ -4,17 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Таблица умножения — Добрыня-эрудит</title>
-  <meta name="description" content="Тренажёр таблицы умножения проекта Уроки с Добрыней.">
+  <meta name="description" content="Отрабатывайте таблицу умножения в онлайн-тренажёре по математике для начальной школы. Решайте примеры и проверяйте ответы.">
+  <link rel="canonical" href="https://xn--90afejibyddpgiv5j.xn--p1ai/multiplication.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="/images/fav.png">
-  <link rel="stylesheet" href="css/erudit/erudit.css">
+  <link rel="stylesheet" href="shared/css/base.css">
+  <link rel="stylesheet" href="sections/erudit/shared/style.css">
+  <link rel="stylesheet" href="sections/erudit/shared/trainer-layout.css">
+  <link rel="stylesheet" href="shared/css/navigation.css">
 </head>
 <body class="erudit-body multiplication-page">
   <div class="page-bg"></div>
 
-  <script src="js/core/navigation.js"></script>
+  <script defer src="shared/js/navigation.js"></script>
 
   <main class="trainer-page">
     <section class="trainer-shell" aria-live="polite">
@@ -27,7 +31,7 @@
           <p>Выбери таблицы, количество примеров и удобный способ ответа.</p>
         </header>
 
-        <div class="settings-grid">
+        <div class="settings-grid quick-settings">
           <section class="setting-card setting-card--wide setting-card--tables">
             <div class="setting-card__head">
               <div><span class="setting-number">1</span><h2>Какие таблицы тренируем?</h2></div>
@@ -43,21 +47,26 @@
             </div>
             <div class="choice-grid choice-grid--count" data-role="count-picker"></div>
           </section>
-
-          <section class="setting-card setting-card--mode">
-            <div class="setting-card__head">
-              <div><span class="setting-number">3</span><h2>Формат ответа</h2></div>
-            </div>
-            <div class="mode-picker" data-role="mode-picker"></div>
-          </section>
-
-          <section class="setting-card setting-card--wide setting-card--order">
-            <div class="setting-card__head">
-              <div><span class="setting-number">4</span><h2>Порядок примеров</h2></div>
-            </div>
-            <div class="choice-grid choice-grid--order" data-role="order-picker"></div>
-          </section>
         </div>
+
+        <details class="advanced-settings">
+          <summary>Дополнительные настройки</summary>
+          <div class="settings-grid">
+            <section class="setting-card setting-card--mode">
+              <div class="setting-card__head">
+                <div><span class="setting-number">3</span><h2>Формат ответа</h2></div>
+              </div>
+              <div class="mode-picker" data-role="mode-picker"></div>
+            </section>
+
+            <section class="setting-card setting-card--wide setting-card--order">
+              <div class="setting-card__head">
+                <div><span class="setting-number">4</span><h2>Порядок примеров</h2></div>
+              </div>
+              <div class="choice-grid choice-grid--order" data-role="order-picker"></div>
+            </section>
+          </div>
+        </details>
 
         <div class="settings-footer">
           <p class="selection-summary" data-role="selection-summary"></p>
@@ -114,7 +123,8 @@
 
   <footer class="footer"><p>© <span id="year"></span> Уроки с Добрыней</p></footer>
 
-  <script src="js/erudit/multiplication.js"></script>
+  <script defer src="sections/erudit/shared/random.js"></script>
+  <script defer src="sections/erudit/games/multiplication/main.js"></script>
   <script>
     document.getElementById('year')?.replaceChildren(String(new Date().getFullYear()));
   </script>

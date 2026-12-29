@@ -1,0 +1,462 @@
+/* Общая компоновка учебных тренажёров, без каталога. */
+.trainer-shell {
+  min-height: 0;
+}
+
+.trainer-header h1 {
+  font-size: clamp(24px, 7.6vw, 48px);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.quick-settings,
+.advanced-settings {
+  max-width: 900px;
+  margin-inline: auto;
+}
+
+.quick-settings > .setting-card {
+  grid-column: 1 / -1;
+}
+
+.advanced-settings {
+  margin-top: 12px;
+}
+
+.advanced-settings summary {
+  padding: 12px 16px;
+  color: #21517f;
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: 16px;
+  background: #e0f3ff;
+}
+
+.advanced-settings[open] summary {
+  margin-bottom: 12px;
+}
+
+.trainer-screen {
+  padding: clamp(12px, 2vw, 24px);
+}
+
+.trainer-header {
+  margin-bottom: 16px;
+}
+
+.settings-grid,
+.quick-settings {
+  gap: 12px;
+}
+
+.setting-card {
+  padding: 14px 18px;
+}
+
+.setting-card__head {
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.settings-footer {
+  margin-top: 12px;
+  padding: 12px;
+  gap: 10px;
+}
+
+.training-hud .hud-stat {
+  padding: 6px 12px;
+}
+
+.emoji-progress {
+  min-height: 0;
+  margin: 10px 0;
+  padding: 4px;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.exercise-card {
+  min-height: 0;
+  padding: clamp(14px, 2.5vw, 28px);
+}
+
+.exercise-card .feedback {
+  min-height: 1.5em;
+  margin-top: 8px;
+}
+
+.answer-area {
+  margin-top: 10px;
+}
+
+.answer-card {
+  min-height: 68px;
+}
+
+@media (max-width: 800px) {
+  .trainer-kicker {
+    display: none;
+  }
+
+  .trainer-header > p:last-child {
+    margin-top: 8px;
+    font-size: 16px;
+  }
+
+  .settings-grid,
+  .quick-settings {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .setting-card {
+    padding: 10px 12px;
+  }
+
+  .setting-card__head h2 {
+    font-size: 17px;
+  }
+
+  .setting-number {
+    width: 30px;
+    height: 30px;
+    flex-basis: 30px;
+    font-size: 16px;
+  }
+
+  .component-operation-card,
+  .chain-level-card,
+  .expressions-level-card,
+  .table-card,
+  .choice-card {
+    min-height: 46px;
+    padding: 8px 6px;
+  }
+
+  .component-operation-card strong {
+    font-size: 18px;
+  }
+
+  .component-operation-card span {
+    display: none;
+  }
+
+  .component-action-picker,
+  .table-picker,
+  .chain-level-picker {
+    gap: 6px;
+  }
+
+  .preset-row {
+    margin-top: 8px;
+    gap: 6px;
+  }
+
+  .preset-card {
+    padding: 6px 10px;
+  }
+
+  .selection-summary {
+    font-size: 15px;
+  }
+
+  .trainer-btn--large {
+    min-height: 50px;
+    padding: 10px;
+    font-size: 17px;
+  }
+
+  .training-hud {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+    gap: 4px;
+  }
+
+  .training-hud .hud-stat {
+    grid-column: auto;
+    padding: 6px 1px;
+    text-align: center;
+    border-radius: 12px;
+  }
+
+  .hud-stat span {
+    font-size: 11px;
+    letter-spacing: normal;
+    text-transform: none;
+  }
+
+  .hud-stat strong {
+    font-size: 16px;
+  }
+
+  .training-hud .trainer-btn {
+    grid-column: auto;
+    padding: 6px;
+    font-size: 13px;
+    min-height: 44px;
+  }
+
+  .emoji-progress {
+    font-size: 12px;
+    margin: 6px 0;
+    overflow-wrap: anywhere;
+  }
+
+  .exercise-card {
+    padding: 16px 10px;
+  }
+
+  .exercise-label {
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+
+  .exercise-expression {
+    font-size: clamp(26px, 8vw, 48px);
+    overflow-wrap: anywhere;
+  }
+
+  .component-table__cell {
+    grid-template-columns: 1fr auto;
+    min-height: 40px;
+    padding: 6px 12px;
+  }
+
+  .component-table__name {
+    justify-self: start;
+    font-size: 14px;
+  }
+
+  .answer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .answer-card {
+    min-height: 56px;
+    font-size: 24px;
+  }
+}
+
+.quick-settings .choice-grid--count {
+  grid-template-columns: repeat(auto-fit, minmax(44px, 1fr));
+  gap: 6px;
+}
+
+.quick-settings .setting-card--count .choice-card {
+  padding-inline: 3px;
+  font-size: 18px;
+}
+
+@media (max-width: 600px) {
+  .multiplication-page .trainer-header p {
+    display: none;
+  }
+
+  .multiplication-page .setting-card--tables .text-button {
+    font-size: 14px;
+    min-height: 36px;
+    padding: 6px 12px;
+  }
+}
+
+/* На невысоких экранах оставляем место для ответа под заданием. */
+@media (min-width: 801px) and (max-height: 1050px) {
+  .trainer-page:has([data-screen="training"].is-active) {
+    margin-top: 0;
+  }
+
+  [data-screen="training"] {
+    padding: 8px 14px;
+  }
+
+  .training-hud .hud-stat {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    min-height: 0;
+    padding: 5px;
+  }
+
+  .training-hud .hud-stat strong {
+    font-size: 22px;
+  }
+
+  .emoji-progress {
+    margin: 4px 0;
+    padding: 0;
+  }
+
+  .trainer-screen .exercise-card {
+    padding: 12px;
+    gap: 6px;
+    min-height: 0;
+  }
+
+  .exercise-card .exercise-label {
+    margin: 0;
+    font-size: 16px;
+  }
+
+  .exercise-card .exercise-expression {
+    font-size: clamp(32px, 7vh, 66px);
+  }
+
+  .exercise-card .feedback:empty {
+    display: none;
+  }
+
+  .exercise-card .answer-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .exercise-card .answer-card {
+    min-height: 58px;
+    padding: 8px;
+    font-size: 26px;
+  }
+
+  .exercise-card :is(.measures-task-text, .ap-task-text, .vpr-task-text) {
+    font-size: clamp(18px, 2.8vh, 24px);
+    line-height: 1.3;
+    margin: 0 auto 6px;
+  }
+
+  .exercise-card .scales-stage {
+    width: min(100%, 65vh);
+  }
+
+  .exercise-card .weight-picker {
+    margin-top: 0;
+  }
+
+  .exercise-card .weight-choice {
+    min-height: 52px;
+  }
+
+  .exercise-card .vpr-counter {
+    min-height: 0;
+    padding: 26px 12px;
+  }
+
+  .exercise-card :is(.vpr-counter-item, .vpr-product-card) img {
+    width: min(120px, 15vh);
+    height: min(120px, 15vh);
+  }
+
+  .exercise-card .vpr-product-card {
+    min-height: 0;
+    padding: 8px;
+  }
+
+  .exercise-card .ap-figure-wrap {
+    padding: 4px;
+  }
+
+  .exercise-card .ap-paper-note {
+    margin: 4px 0;
+  }
+
+  .exercise-card .rebus-board {
+    padding: 10px;
+    margin-top: 0;
+  }
+
+  .exercise-card .rebus-question-row {
+    margin-bottom: 6px;
+  }
+
+  .exercise-card .rebus-equations {
+    gap: 4px;
+  }
+
+  .exercise-card :is(.rebus-icon, .rebus-question-item img) {
+    width: clamp(38px, 7vh, 64px);
+    height: clamp(38px, 7vh, 64px);
+  }
+
+  .exercise-card .rebus-answer-area {
+    margin-top: 0;
+  }
+
+  .exercise-card .rebus-input-card {
+    padding: 6px;
+    grid-template-columns: 42px minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .exercise-card .rebus-input-card img {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (min-width: 801px) and (max-height: 710px) {
+  .exercise-card .chain-board {
+    zoom: 0.72;
+  }
+
+  .exercise-card .chain-note,
+  .exercise-card .ap-paper-note {
+    display: none;
+  }
+
+  .exercise-card .rebus-equation {
+    min-height: 40px;
+    font-size: 24px;
+  }
+
+  .exercise-card .rebus-question-row {
+    display: none;
+  }
+
+  .exercise-card .vpr-counter {
+    padding-block: 8px;
+  }
+
+  .exercise-card .vpr-product-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .exercise-card .scales-stage {
+    width: min(100%, 52vh);
+  }
+
+  .exercise-card :is(.vpr-scene, .measures-visual, .ap-figure-wrap) {
+    zoom: 0.8;
+  }
+}
+
+@media (max-width: 800px) {
+  .trainer-screen[data-screen="training"] {
+    padding: 8px;
+  }
+
+  .trainer-screen .exercise-card {
+    padding: 10px;
+    min-height: 0;
+    gap: 6px;
+  }
+
+  .exercise-card .feedback:empty {
+    display: none;
+  }
+
+  .exercise-card .chain-board {
+    zoom: 0.86;
+  }
+
+  .exercise-card :is(.measures-task-text, .vpr-task-text, .ap-task-text) {
+    font-size: 18px;
+    line-height: 1.3;
+    margin-bottom: 8px;
+  }
+
+  .exercise-card .weight-choice {
+    min-height: 50px;
+    padding: 6px;
+  }
+}
