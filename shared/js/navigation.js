@@ -8,8 +8,7 @@
     { page: 'erudit', title: 'Добрыня-эрудит',
       games: ['area-perimeter', 'components', 'expressions', 'math-rebus', 'measures', 'mental-chain',
         'multiplication', 'multiplication_division', 'pushkin-quiz', 'river-puzzle', 'vpr-shop'] },
-    { page: 'reflexes', title: 'Мастерская рефлексии' },
-    { page: 'holidays', title: 'Каникулы!', games: ['holiday-snowman', 'holiday-forest'] }
+    { page: 'reflexes', title: 'Мастерская рефлексии' }
   ];
 
   const current = location.pathname.split('/').pop().replace(/\.html$/, '') || 'index';
