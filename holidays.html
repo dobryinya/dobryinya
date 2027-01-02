@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Новогодние каникулы с Добрыней — 3–7 января 2027</title>
+  <meta name="description" content="Пять зимних приключений для младших школьников. Каждый день с 3 по 7 января открывается новый домик в деревне у бабушки.">
+  <link rel="canonical" href="https://xn--90afejibyddpgiv5j.xn--p1ai/holidays.html">
+  <link rel="icon" href="images/fav.png">
+  <link rel="stylesheet" href="sections/holidays/catalog/style.css">
+  <script defer src="sections/holidays/shared/audio.js"></script>
+  <script defer src="sections/holidays/catalog/main.js"></script>
+</head>
+<body>
+  <main>
+    <div class="snow" aria-hidden="true"></div>
+    <header>
+      <a class="pill" href="./">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg>
+        На главную
+      </a>
+      <button class="pill" id="diploma"><span aria-hidden="true">🏅</span> Мой диплом</button>
+      <button class="pill" id="sound" data-music="music/wintermusic.mp3" aria-label="Музыка и звуки" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M3 9h4l5-4v14l-5-4H3Z"/>
+          <path class="on" d="M16 8q3 4 0 8m3-11q6 7 0 14"/>
+          <path class="off" d="m16 9 6 6m0-6-6 6"/>
+        </svg>
+      </button>
+    </header>
+    <h1>Новогодние каникулы<br>с Добрыней</h1>
+    <p class="dates">3–7 января 2027</p>
+    <nav aria-label="Календарь приключений">
+      <button class="house" data-day="3">
+        <span class="sign">3 января<span>Мой снеговик</span></span>
+      </button>
+      <button class="house" data-day="4">
+        <span class="sign">4 января<span>Лесной фотограф</span></span>
+      </button>
+      <button class="house" data-day="5">
+        <span class="sign">5 января<span>Пряничная мастерская</span></span>
+      </button>
+      <button class="house" data-day="6">
+        <span class="sign">6 января<span>Зимняя рыбалка</span></span>
+      </button>
+      <button class="house" data-day="7">
+        <span class="sign">7 января<span>Пойдём колядовать!</span></span>
+      </button>
+    </nav>
+    <button class="pill" id="progress" aria-label="Прогресс марафона">
+      <span class="stars" aria-hidden="true"></span>
+      <span id="score">0 из 5</span>
+    </button>
+  </main>
+  <dialog aria-labelledby="name">
+    <form method="dialog">
+      <button class="close" aria-label="Закрыть">×</button>
+      <strong id="when"></strong>
+      <h2 id="name"></h2>
+      <p id="story"></p>
+      <div id="certificate" hidden>
+        <canvas width="1536" height="1024" aria-label="Диплом за пять зимних приключений"></canvas>
+        <label for="recipient">Имя на дипломе (по желанию)</label>
+        <input id="recipient" maxlength="40" autocomplete="off" placeholder="Например, Саша">
+        <button type="button" class="back" id="download" disabled>Скачать диплом</button>
+      </div>
+      <a class="back" id="play" href="holiday-snowman.html" hidden>Слепить снеговика</a>
+      <button class="back">В деревню</button>
+    </form>
+  </dialog>
+</body>
+</html>

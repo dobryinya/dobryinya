@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Мой снеговик — Новогодние каникулы с Добрыней</title>
+  <meta name="description" content="Слепи и наряди снеговика во дворе у бабушки, придумай ему имя и сохрани зимнюю открытку.">
+  <link rel="canonical" href="https://xn--90afejibyddpgiv5j.xn--p1ai/holiday-snowman.html">
+  <link rel="icon" href="images/fav.png">
+  <link rel="stylesheet" href="sections/holidays/games/snowman/style.css">
+  <link rel="stylesheet" href="sections/holidays/shared/restart.css">
+  <script defer src="sections/holidays/shared/audio.js"></script>
+  <script defer src="sections/holidays/games/snowman/main.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <a href="holidays.html" aria-label="В деревню">← <span>В деревню</span></a>
+      <button id="restart" title="Начать заново" aria-label="Начать заново">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/>
+        </svg>
+        <span>Заново</span>
+      </button>
+      <h1>Мой снеговик</h1>
+      <button id="sound" data-music="music/wintermusic4.mp3" aria-label="Музыка и звуки" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M3 9h4l5-4v14l-5-4H3Z"/>
+          <path class="on" d="M16 8q3 4 0 8m3-11q6 7 0 14"/>
+          <path class="off" d="m16 9 6 6m0-6-6 6"/>
+        </svg>
+      </button>
+      <button id="full" aria-label="Полный экран">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 8V3h5m8 0h5v5m0 8v5h-5M8 21H3v-5"/>
+        </svg>
+      </button>
+    </header>
+    <section class="yard" aria-label="Двор бабушки">
+      <canvas id="figure" width="860" height="900" aria-label="Снеговик"></canvas>
+      <div id="tools" hidden>
+        <button id="undo" aria-label="Отменить"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h10a6 6 0 1 1-5 9M4 9l5-5M4 9l5 5"/></svg>
+          <span>Отменить</span></button>
+        <button id="shuffle" aria-label="Случайный снеговик"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 8h.1M16 8h.1M12 12h.1M8 16h.1M16 16h.1"/></svg>
+          <span>Случайно</span></button>
+      </div>
+    </section>
+    <aside>
+      <section id="intro">
+        <h2>Слепим снеговика?</h2>
+        <p id="welcome">Загружаем снежный двор…</p>
+        <div id="start" hidden>
+          <div id="sizes"></div>
+          <button class="primary" id="roll">Давай лепить!</button>
+          <button id="skip">Сразу украсить</button>
+        </div>
+      </section>
+      <section id="rolling" hidden>
+        <h2 id="ball"></h2>
+        <p>Катай снежок пальцем или мышкой по двору. Можно просто нажимать на него.</p>
+        <progress max="1" value="0"></progress>
+        <button class="primary" id="finishRoll">Сразу украсить</button>
+      </section>
+      <section id="editor" hidden>
+        <div id="categories" aria-label="Что изменить"></div>
+        <div class="row">
+          <h2 id="category"></h2>
+          <button id="clear"></button>
+        </div>
+        <div id="choices" aria-labelledby="category"></div>
+        <button id="bring" class="primary">Оживить!</button>
+      </section>
+      <section id="result" hidden>
+        <h2 id="greeting"></h2>
+        <p id="message" role="status"></p>
+        <button id="download" class="primary">Скачать открытку</button>
+        <button id="edit">Переодеть</button>
+        <a href="holidays.html">В деревню</a>
+      </section>
+    </aside>
+  </main>
+  <dialog aria-labelledby="question">
+    <form>
+      <h2 id="question">Как зовут снеговика?</h2>
+      <input id="nickname" aria-labelledby="question" maxlength="20" placeholder="Снежик" autocomplete="off">
+      <button class="primary">Оживить!</button>
+      <button type="button" id="cancel">Вернуться</button>
+    </form>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,489 @@
+@font-face {
+  font-family: Nunito;
+  src: url("nunito.ttf");
+  font-weight: 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Shantell;
+  src: url("shantellsans.ttf");
+  font-weight: 800;
+  font-display: swap;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: #041139;
+  color: #0c1742;
+  font: 900 18px/1.1 Nunito, sans-serif;
+}
+
+main {
+  width: min(100%, 190svh);
+  height: min(100svh, 80vw);
+  position: relative;
+  container-type: size;
+  overflow: hidden;
+  text-align: center;
+  background: url("../../../images/holidays/village.webp") center / 100% 100% no-repeat;
+}
+
+button, a {
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 4px solid #1978ce;
+  outline-offset: 3px;
+}
+
+header {
+  position: absolute;
+  inset: 2.5% 2% auto;
+  display: flex;
+  gap: .9cqw;
+  pointer-events: none;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45em;
+  min-height: max(42px, 4.1cqw);
+  font-size: max(15px, 1.65cqw);
+  background: linear-gradient(white, #f8f6ff);
+  border-radius: 100px;
+  padding: 0 1em;
+  box-shadow: 0 3px 8px #08143c50, inset 0 -2px 2px #cbd4f3;
+  pointer-events: auto;
+}
+
+.pill:hover, .pill:focus-visible {
+  background: #fff3cc;
+}
+
+#diploma {
+  margin-left: auto;
+}
+
+#diploma span {
+  font-size: 1.35em;
+}
+
+#sound {
+  aspect-ratio: 1;
+  padding: 0;
+}
+
+svg {
+  width: 1.25em;
+  stroke: currentColor;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+[aria-pressed="true"] .off,
+[aria-pressed="false"] .on {
+  display: none;
+}
+
+h1 {
+  margin: 1.25cqh auto 0;
+  font: 800 min(3.98cqw, 6.28cqh)/.98 Shantell, sans-serif;
+  letter-spacing: -.05em;
+  color: #fff;
+  text-shadow: 0 3px 3px #01083d;
+}
+
+.dates {
+  color: #ffda7e;
+  font: bold 3.2cqh/1 Georgia, serif;
+  margin: .65cqh auto 0;
+  text-shadow: 0 2px 3px #00133e;
+}
+
+.dates::before, .dates::after {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  width: 1.55em;
+  height: 2px;
+  background: currentColor;
+  margin: 0 .4em;
+  border-radius: 100%;
+}
+
+/* Координаты привязаны к центру таблички и нижнему краю домика. */
+.house {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  translate: -50% -100%;
+  width: var(--w);
+  height: 20%;
+  display: flex;
+  justify-content: center;
+  align-items: end;
+}
+
+[data-day="3"] {
+  --x: 15%;
+  --y: 50%;
+  --w: 25%;
+  height: 26%;
+}
+
+[data-day="4"] {
+  --x: 36%;
+  --y: 37%;
+  --w: 16%;
+}
+
+[data-day="5"] {
+  --x: 71%;
+  --y: 37%;
+  --w: 18%;
+}
+
+[data-day="6"] {
+  --x: 90%;
+  --y: 55%;
+  --w: 20%;
+  height: 24%;
+}
+
+[data-day="7"] {
+  --x: 52%;
+  --y: 76%;
+  --w: 27%;
+  height: 24%;
+}
+
+.sign {
+  position: absolute;
+  top: 100%;
+  min-width: 15cqw;
+  font-size: 1.54cqw;
+  line-height: 1.1;
+  letter-spacing: -.035em;
+  white-space: nowrap;
+  padding: .38em 1.1em;
+  border: 2px solid #f5cb92;
+  border-radius: 1.15em .9em 1.15em .95em;
+  background:
+    linear-gradient(95deg, #f1b66866, transparent 14% 86%, #f1b66866),
+    repeating-linear-gradient(178deg, #fff5dc, #ffedcd 4px, #fff6e2 7px);
+  box-shadow: inset 0 0 0 2px #fff8df, 0 3px 0 #b57440, 0 5px 8px #30173865;
+  transition: transform .18s, filter .18s;
+}
+
+.sign span {
+  display: block;
+}
+
+[data-day="3"] .sign {
+  left: 48%;
+}
+
+[data-day="6"] .sign {
+  right: 12%;
+}
+
+.locked .sign::after, .done .sign::after {
+  content: "";
+  position: absolute;
+  top: .36em;
+  right: .56em;
+  width: .94em;
+  height: 1.1em;
+  background: url("lock.svg") center / contain no-repeat;
+}
+
+.done .sign::after {
+  content: "✓";
+  color: white;
+  width: 1.1em;
+  border-radius: 50%;
+  background: #509500;
+}
+
+.active .sign, .house:hover .sign, .house:focus-visible .sign {
+  filter: drop-shadow(0 0 3px gold) drop-shadow(0 0 7px #ffae00);
+  border-color: #fff;
+  transform: translateY(-4%);
+}
+
+.house:focus-visible {
+  outline: none;
+}
+
+.house:focus-visible .sign {
+  outline: 3px solid #145bbe;
+}
+
+#progress {
+  white-space: nowrap;
+  position: absolute;
+  bottom: 4%;
+  left: 50%;
+  translate: -50%;
+  gap: .85em;
+}
+
+.stars {
+  color: #b9700d;
+  font: bold 1.45em/1 Arial, sans-serif;
+}
+
+.snow, .snow::before {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 12% 32%, #ffffffe0 1px, transparent 2px),
+    radial-gradient(circle at 80% 75%, white 1px, transparent 1.8px),
+    radial-gradient(circle at 52% 12%, #ffffffe0 1.5px, transparent 3px);
+  background-size: 212px 246px;
+  animation: fall 13s linear infinite;
+}
+
+.snow::before {
+  content: "";
+  background-size: 333px 246px;
+  animation-duration: 8s;
+  opacity: .7;
+}
+
+@keyframes fall {
+  50% { background-position: 18px 123px; }
+  100% { background-position: 0 246px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow, .snow::before {
+    animation: none;
+  }
+}
+
+dialog {
+  width: min(92vw, 420px);
+  padding: 0;
+  border: 3px solid #ffdc93;
+  border-radius: 26px;
+  background: #fffaeb;
+  text-align: center;
+  color: inherit;
+}
+
+dialog::backdrop {
+  background: #03123799;
+  backdrop-filter: blur(4px);
+}
+
+form {
+  padding: 30px 22px 22px;
+}
+
+.close {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 44px;
+  height: 44px;
+  font-size: 28px;
+}
+
+strong {
+  font-size: 16px;
+  color: #924419;
+}
+
+h2 {
+  font: 800 26px/1.1 Shantell, sans-serif;
+  margin: 14px auto;
+}
+
+#story {
+  line-height: 1.45;
+}
+
+.back {
+  background: #183c83;
+  color: white;
+  border-radius: 40px;
+  padding: .75em 1.6em;
+}
+
+@media (orientation: portrait) {
+  main {
+    width: min(100%, 70svh);
+    height: min(225vw, 100svh);
+    max-height: none;
+    background-image: url("../../../images/holidays/village-mobile.webp");
+  }
+
+  header {
+    inset: 1.35% 3% auto;
+    gap: 1.5cqw;
+  }
+
+  .pill {
+    font-size: clamp(13px, 3.55cqw, 21px);
+    padding: 0 .72em;
+    min-height: max(40px, 9.5cqw);
+    gap: .25em;
+  }
+
+  h1 {
+    margin-top: max(56px, 8.1cqh);
+    font-size: min(7.6cqw, 4.8cqh);
+    line-height: 1.04;
+  }
+
+  .dates {
+    font-size: 2.5cqh;
+  }
+
+  .house {
+    width: 41%;
+    height: 14%;
+  }
+
+  [data-day="3"], [data-day="4"] {
+    --y: 39%;
+  }
+
+  [data-day="5"], [data-day="6"] {
+    --y: 59%;
+  }
+
+  [data-day="3"], [data-day="5"] {
+    --x: 25%;
+  }
+
+  [data-day="4"], [data-day="6"] {
+    --x: 75%;
+  }
+
+  [data-day="7"] {
+    --x: 68%;
+    --y: 82%;
+    width: 51%;
+  }
+
+  .house .sign {
+    left: auto;
+    right: auto;
+    min-width: 43cqw;
+    font-size: 3.68cqw;
+    min-height: 44px;
+    padding: .39em .7em;
+    display: grid;
+    place-content: center;
+  }
+
+  [data-day="5"] .sign {
+    letter-spacing: -.05em;
+    padding-inline: .4em;
+  }
+
+  #progress {
+    bottom: 2.5%;
+    left: 63%;
+    gap: .6em;
+    white-space: nowrap;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  #progress {
+    left: 76%;
+    bottom: 3%;
+    font-size: 13px;
+    min-height: 34px;
+  }
+
+  header .pill {
+    font-size: 1.95cqw;
+    min-height: 5.2cqw;
+  }
+
+  .sign {
+    font-size: 1.76cqw;
+    padding: .25em .6em;
+  }
+}
+
+.house[data-day="3"] {
+  background-repeat: no-repeat;
+  background-size: auto 65%;
+  background-position: 45% bottom;
+}
+
+@media (orientation: portrait) {
+  .house[data-day="3"] {
+    background-position: 25% bottom;
+  }
+}
+
+#play:not([hidden]) {
+  display: block;
+  background: #007151;
+  margin: 0 auto .6em;
+}
+
+dialog.complete {
+  width: min(94vw, 660px);
+  max-height: 94dvh;
+}
+
+.complete h2 {
+  font-size: clamp(20px, 3.2vmin, 28px);
+}
+
+#certificate canvas {
+  display: block;
+  width: min(100%, 65dvh);
+  height: auto;
+  margin: 0 auto 1em;
+}
+
+#certificate input {
+  display: block;
+  width: min(100%, 20em);
+  margin: .5em auto .8em;
+  padding: .6em;
+  border: 2px solid #aac2db;
+  border-radius: .75em;
+  color: inherit;
+  font: inherit;
+}
+
+#download {
+  background: #007151;
+  margin-bottom: .6em;
+}
+
+#download:disabled {
+  opacity: .6;
+}
