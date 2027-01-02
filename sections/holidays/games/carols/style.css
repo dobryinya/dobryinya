@@ -1,0 +1,724 @@
+@font-face {
+  font-family: Nunito;
+  src: url("../../catalog/nunito.ttf");
+  font-weight: 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Shantell;
+  src: url("../../catalog/shantellsans.ttf");
+  font-weight: 800;
+  font-display: swap;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: #112e57;
+  background: #04173f;
+  font: 900 clamp(16px, 2.45vmin, 28px)/1.25 Nunito, sans-serif;
+  text-align: center;
+}
+
+button, a {
+  font: inherit;
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  gap: .4em;
+  min-height: 44px;
+  padding: .5em 1em;
+  border-radius: 2em;
+  border: none;
+  background: linear-gradient(white, #f4f8ff);
+  box-shadow: inset 0 -3px #18346c20, 0 3px 8px #08143c40;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:active {
+  scale: .97;
+}
+
+:focus-visible {
+  outline: 4px solid #1485ec;
+  outline-offset: 3px;
+}
+
+[hidden], [aria-pressed="true"] .off, [aria-pressed="false"] .on {
+  display: none;
+}
+
+main {
+  --art: url("../../../../images/holidays/carols/street.webp");
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  isolation: isolate;
+  user-select: none;
+}
+
+main::before {
+  content: "";
+  position: absolute;
+  inset: -5%;
+  background: var(--art) center / cover;
+  filter: blur(15px) brightness(.68);
+  z-index: -1;
+}
+
+.street {
+  width: min(100vw, 198dvh);
+  aspect-ratio: 1672 / 941;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  background: var(--art) center / 100% auto no-repeat;
+  container-type: size;
+}
+
+header {
+  position: absolute;
+  z-index: 1;
+  inset: 2vmin 2vmin auto;
+  display: flex;
+  gap: .55em;
+  align-items: center;
+}
+
+header button {
+  width: max(44px, 2.3em);
+  aspect-ratio: 1;
+  padding: 0;
+}
+
+svg {
+  width: 1.3em;
+  fill: none;
+  stroke: currentColor;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-width: 2.6;
+}
+
+#sound {
+  margin-left: auto;
+}
+
+h1 {
+  position: absolute;
+  left: 51%;
+  translate: -50%;
+  margin: 0;
+  white-space: nowrap;
+  font: 800 min(3.55vw, 6.3dvh)/1.05 Shantell, sans-serif;
+}
+
+h1, #guide {
+  color: white;
+  text-shadow: 0 2px 6px #04133b, 0 0 12px #071934;
+}
+
+#guide {
+  position: absolute;
+  top: max(62px, 10.4dvh);
+  margin: 0;
+  width: 100%;
+  color: #ffe3a0;
+  pointer-events: none;
+  font-size: 1.14em;
+}
+
+nav button {
+  position: absolute;
+  width: 31%;
+  height: 46%;
+  top: 22%;
+  left: var(--x);
+  translate: -50%;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  align-items: flex-end;
+  border-radius: 36% 36% 1.5em 1.5em;
+}
+
+[data-house="grandma"] {
+  --x: 17.5%;
+}
+
+[data-house="grandpa"] {
+  --x: 50%;
+}
+
+[data-house="master"] {
+  --x: 83%;
+}
+
+nav span, .gold {
+  background: linear-gradient(#fff4ba, #ffbf50);
+  border: 2px solid #fff4c4;
+  color: #632907;
+  box-shadow: 0 4px #a85519, 0 7px 12px #35144466;
+}
+
+nav span {
+  padding: .38em 1.1em;
+  border-radius: 3em;
+  font-size: clamp(15px, 1.68cqw, 34px);
+  transition: transform .18s;
+}
+
+nav button.done span, .primary {
+  background: linear-gradient(#128469, #046453);
+  color: white;
+  box-shadow: 0 4px #073f46, 0 6px 12px #00344838;
+}
+
+nav button.done span::before {
+  content: "✓ ";
+  color: #ffea91;
+}
+
+#bag {
+  position: absolute;
+  bottom: 5%;
+  left: 50%;
+  translate: -50%;
+  background: #fff9eb;
+  border: 3px solid white;
+  box-shadow: 0 4px #d69a58, 0 9px 22px #122c665c;
+  text-align: left;
+  padding: .35em 1em .35em .6em;
+  gap: .7em;
+  white-space: nowrap;
+}
+
+#bag strong {
+  display: block;
+  color: #964620;
+  font-size: .9em;
+}
+
+#bag > img {
+  width: 3em;
+  margin-block: -.65em;
+}
+
+#treats {
+  display: flex;
+  gap: .25em;
+}
+
+#treats span {
+  background: #f3e7d0;
+  border: 2px dashed #ca9957;
+  width: 2.7em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #976239;
+}
+
+#treats img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+#treats span:has(img) {
+  border: 0;
+  background: transparent;
+}
+
+.snow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 12% 53%, white 1px, transparent 2px),
+    radial-gradient(circle at 70% 81%, #fffa 1.5px, transparent 3px),
+    radial-gradient(circle at 90% 25%, #fffc 1px, transparent 2px);
+  background-size: 148px 180px;
+}
+
+dialog {
+  width: min(94vw, 52em);
+  max-width: 96vw;
+  max-height: 94dvh;
+  padding: 0;
+  border: 3px solid #ffe4a0;
+  border-radius: 1.5em;
+  background: linear-gradient(#fff6db, #fffdfa 58%, #fff4d6);
+  color: inherit;
+  box-shadow: 0 16px 60px #03173c88;
+  overscroll-behavior: contain;
+}
+
+dialog[open] {
+  display: grid;
+  grid-template-columns: 39% 1fr;
+  align-items: center;
+}
+
+dialog.simple {
+  width: min(94vw, 31em);
+  grid-template-columns: 1fr;
+}
+
+dialog.simple #picture {
+  display: none;
+}
+
+dialog::backdrop {
+  background: #021637a8;
+  backdrop-filter: blur(5px);
+}
+
+#close {
+  position: absolute;
+  z-index: 2;
+  right: .4em;
+  top: .4em;
+  padding: 0;
+  width: 44px;
+  font-size: 24px;
+}
+
+#picture {
+  position: relative;
+  height: 100%;
+  min-height: min(21em, 60dvh);
+  border-radius: 0;
+  overflow: hidden;
+  background: #351709;
+  padding: 0;
+}
+
+#picture img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 57%;
+}
+
+.door {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+}
+
+section {
+  min-width: 0;
+  padding: 1.45em 1.65em;
+}
+
+small {
+  display: block;
+  color: #954515;
+  padding: 0 2em;
+}
+
+h2 {
+  font: 800 1.55em/1.12 Shantell, sans-serif;
+  margin: .45em 0;
+  outline: none;
+}
+
+p {
+  margin: .55em auto;
+}
+
+#actions, .choices, .prizes {
+  display: flex;
+  justify-content: center;
+  gap: .55em;
+  flex-wrap: wrap;
+  margin-top: .9em;
+}
+
+#actions:empty, #feedback:empty {
+  display: none;
+}
+
+#feedback {
+  color: #9c3816;
+  font-size: .92em;
+}
+
+#game button {
+  border-radius: .85em;
+  padding: .5em .8em;
+}
+
+#game .wrong {
+  background: #ffe0d3;
+  color: #992e09;
+}
+
+.poem {
+  font: 800 1.12em/1.6 Shantell, sans-serif;
+  white-space: pre-line;
+  margin: .85em auto;
+  color: #173c70;
+}
+
+.gap {
+  display: inline-block;
+  color: #785437;
+  background: #ede3cb;
+  border-radius: .4em;
+  min-width: 4em;
+}
+
+.gap.current {
+  background: #ffda81;
+  box-shadow: inset 0 -2px #db920c;
+}
+
+.filled {
+  color: #00745e;
+}
+
+.lines {
+  display: grid;
+  gap: .4em;
+}
+
+.lines button {
+  justify-content: start;
+  text-align: left;
+  white-space: pre-line;
+  line-height: 1.27;
+}
+
+.lines button[data-number]::before {
+  content: attr(data-number);
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.65em;
+  height: 1.65em;
+  background: #e4effe;
+  color: #21589b;
+  border-radius: 50%;
+}
+
+.lines .placed {
+  background: #d7f6e8;
+  color: #075d4a;
+  box-shadow: none;
+  opacity: 1;
+  cursor: default;
+}
+
+.illustration {
+  display: block;
+  margin: 0 auto;
+  width: min(12em, 37vw);
+  height: min(20dvh, 10em);
+  object-fit: contain;
+  filter: drop-shadow(0 5px 5px #85472033);
+}
+
+.cookies {
+  display: flex;
+  justify-content: center;
+}
+
+.cookies img {
+  width: 36%;
+  margin: 0 -2%;
+  object-fit: contain;
+}
+
+.prizes {
+  flex-wrap: nowrap;
+}
+
+.prizes figure {
+  margin: 0;
+  width: 31%;
+}
+
+.prizes .illustration {
+  width: 100%;
+  height: min(16dvh, 7em);
+}
+
+.prizes figcaption {
+  font-size: .86em;
+  margin: .45em 0;
+}
+
+.prizes .cookies {
+  height: min(16dvh, 7em);
+  position: relative;
+}
+
+.prizes .cookies img {
+  position: absolute;
+  width: 65%;
+  height: 65%;
+  filter: drop-shadow(0 3px 4px #7f44053d);
+}
+
+.prizes .cookies img:first-child {
+  left: -3%;
+  rotate: -10deg;
+}
+
+.prizes .cookies img:nth-child(2) {
+  right: -3%;
+  rotate: 12deg;
+}
+
+.prizes .cookies img:last-child {
+  bottom: 0;
+}
+
+.finale h2 {
+  color: #a8391b;
+  font-size: 1.85em;
+}
+
+@media (hover: hover) {
+  button:hover:not(:disabled), a:hover {
+    filter: brightness(1.055);
+  }
+
+  nav button:hover span {
+    transform: translateY(-.3em);
+  }
+}
+
+@media (orientation: portrait) {
+  main {
+    --art: url("../../../../images/holidays/carols/street-mobile.webp");
+  }
+
+  .street {
+    width: min(100vw, 65dvh);
+    aspect-ratio: 911 / 1726;
+  }
+
+  nav button {
+    top: 18%;
+    width: 46%;
+    height: 21%;
+  }
+
+  [data-house="grandma"] {
+    --x: 26.5%;
+  }
+
+  [data-house="grandpa"] {
+    --x: 74%;
+  }
+
+  [data-house="master"] {
+    --x: 67%;
+    top: 41%;
+    width: 60%;
+    height: 28%;
+  }
+
+  nav span {
+    font-size: clamp(15px, 4.65cqw, 28px);
+    padding: .42em .86em;
+  }
+
+  #guide {
+    font-size: clamp(15px, 4.25vw, 24px);
+  }
+}
+
+@media (max-width: 610px), (orientation: portrait) {
+  #bag {
+    font-size: min(4.4vw, 2.45dvh);
+  }
+
+  dialog[open] {
+    grid-template-columns: 1fr;
+    width: min(94vw, 31em);
+  }
+
+  #picture {
+    min-height: 0;
+    height: min(20dvh, 36vw);
+  }
+
+  #picture img {
+    object-position: center 60%;
+  }
+
+  .knocking #picture {
+    height: min(42dvh, 80vw);
+  }
+
+  section {
+    padding: 1em .75em 1.2em;
+  }
+
+  h2 {
+    font-size: 1.32em;
+  }
+
+  #game {
+    font-size: clamp(14px, 4.25vw, 21px);
+  }
+
+  .simple small {
+    padding-inline: 3em;
+  }
+}
+
+@media (max-height: 680px) {
+  section {
+    padding-block: .8em;
+  }
+
+  .lines {
+    gap: .3em;
+  }
+
+  #actions, .choices, .poem {
+    margin-block: .55em;
+  }
+}
+
+@media (max-width: 375px) and (orientation: portrait) {
+  dialog:not(.knocking) #picture {
+    height: 16dvh;
+  }
+
+  #picture img {
+    object-position: center 56%;
+  }
+
+  #game .lines button {
+    line-height: 1.2;
+    padding: .36em .55em;
+  }
+
+  #feedback {
+    font-size: .85em;
+  }
+
+  .lines .placed::before {
+    width: 1.25em;
+    height: 1.25em;
+  }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  #guide {
+    top: 54px;
+    font-size: 14px;
+  }
+
+  #bag {
+    font-size: 13px;
+  }
+
+  dialog[open]:not(.simple) {
+    width: min(96vw, 56em);
+    grid-template-columns: 28% 1fr;
+    font-size: 14px;
+  }
+
+  dialog:not(.simple) #picture {
+    min-height: 100%;
+  }
+
+  #game {
+    font-size: 14px;
+  }
+
+  dialog:not(.simple) #close {
+    left: .2em;
+    top: .2em;
+  }
+
+  dialog:not(.simple) section {
+    padding: .3em .7em;
+  }
+
+  dialog:not(.simple) small {
+    display: none;
+  }
+
+  h2 {
+    margin: .25em auto;
+    font-size: 1.25em;
+  }
+
+  .lines {
+    gap: 3px;
+  }
+
+  #game .lines button {
+    line-height: 1.12;
+    padding: .25em .6em;
+    min-height: clamp(34px, 10.6dvh, 44px);
+  }
+
+  #feedback {
+    margin-block: .22em;
+  }
+
+  .poem {
+    margin-block: .3em;
+    line-height: 1.35;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .snow {
+    animation: fall 12s linear infinite;
+  }
+
+  #picture img, .illustration, .cookies {
+    animation: appear .35s ease-out;
+  }
+
+  @keyframes fall {
+    to { background-position: 0 180px; }
+  }
+
+  @keyframes appear {
+    from { opacity: .3; transform: scale(.93); }
+  }
+
+  .finale figure {
+    animation: unpack .5s backwards;
+  }
+
+  .finale figure:nth-child(2) {
+    animation-delay: .14s;
+  }
+
+  .finale figure:nth-child(3) {
+    animation-delay: .28s;
+  }
+
+  @keyframes unpack {
+    from { opacity: 0; transform: translateY(28px) scale(.5); }
+    70% { transform: translateY(-4px) scale(1.05); }
+  }
+}

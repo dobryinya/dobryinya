@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Лесной фотограф — Новогодние каникулы с Добрыней</title>
+  <meta name="description" content="Сфотографируй пять обитателей зимнего леса и собери свой фотоальбом вместе с Добрыней и дедушкой.">
+  <link rel="canonical" href="https://xn--90afejibyddpgiv5j.xn--p1ai/holiday-forest.html">
+  <link rel="icon" href="images/fav.png">
+  <link rel="stylesheet" href="sections/holidays/games/forest/style.css">
+  <link rel="stylesheet" href="sections/holidays/shared/restart.css">
+  <script defer src="sections/holidays/shared/audio.js"></script>
+  <script defer src="sections/holidays/games/forest/main.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <a href="holidays.html" aria-label="В деревню">← <span>В деревню</span></a>
+      <button id="restart" title="Начать заново" aria-label="Начать заново">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/>
+        </svg>
+        <span>Заново</span>
+      </button>
+      <h1>Лесной фотограф</h1>
+      <button id="sound" data-music="music/wintermusic2.mp3" aria-label="Музыка и звуки" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M3 9h4l5-4v14l-5-4H3Z"/>
+          <path class="on" d="M16 8q3 4 0 8m3-11q6 7 0 14"/>
+          <path class="off" d="m16 9 6 6m0-6-6 6"/>
+        </svg>
+      </button>
+      <button id="full" aria-label="Полный экран">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 8V3h5m8 0h5v5m0 8v5h-5M8 21H3v-5"/>
+        </svg>
+      </button>
+    </header>
+    <canvas id="forest" aria-label="Зимний лес. Двигай камеру стрелками или пальцем, нажми пробел для снимка."></canvas>
+    <div id="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <p id="tip" role="status">Идём в зимний лес…</p>
+    <footer>
+      <button id="album">
+        <span id="prints"></span>
+        <span>Альбом <b id="count">0 из 5</b></span>
+      </button>
+      <button id="shoot" aria-label="Сфотографировать" disabled>
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path fill="currentColor" fill-rule="evenodd" stroke="none" d="M5 9h4l3-4h8l3 4h4q4 0 4 4v11q0 4-4 4H5q-4 0-4-4V13q0-4 4-4M16 11a7 7 0 1 0 0 14 7 7 0 1 0 0-14m0 3a4 4 0 1 1 0 8 4 4 0 1 1 0-8"/>
+        </svg>
+      </button>
+      <div id="zoom">
+        <button id="minus" aria-label="Отдалить">−</button>
+        <output id="level">1×</output>
+        <button id="plus" aria-label="Приблизить">+</button>
+      </div>
+    </footer>
+  </main>
+  <dialog aria-labelledby="title">
+    <button id="close" aria-label="Закрыть">×</button>
+    <h2 id="title"></h2>
+    <div id="photos"></div>
+    <p id="text"></p>
+    <div id="actions"></div>
+  </dialog>
+</body>
+</html>
